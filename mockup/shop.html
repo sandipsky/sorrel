@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop all clothing — Sorrel</title>
+  <meta name="description" content="Browse the full Autumn / Winter collection: outerwear, knitwear, shirting, trousers and accessories.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/shop.css">
+</head>
+<body data-page="shop">
+  <a class="skip-link" href="#results">Skip to products</a>
+  <div data-slot="header"></div>
+
+  <main id="main">
+    <div class="container">
+
+      <!-- Title block -->
+      <header class="page-head">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol data-crumbs>
+            <li><a href="index.html">Home</a></li>
+            <li><span aria-current="page">Shop all</span></li>
+          </ol>
+        </nav>
+        <div class="page-head__row">
+          <h1 class="display-l page-head__title"><span data-title>All clothing</span><sup class="num" data-total>25</sup></h1>
+        </div>
+      </header>
+
+      <!-- Category quick-nav -->
+      <nav class="subcats" aria-label="Categories" data-cats></nav>
+
+      <!-- Toolbar -->
+      <div class="toolbar" data-toolbar>
+        <button class="toolbar__filter" data-toggle-filters aria-expanded="true" aria-controls="filters">
+          <svg class="icon icon--sm"><use href="#i-sliders"/></svg>
+          <span data-filter-toggle-label>Hide filters</span>
+          <span class="toolbar__filter-count num" data-active-count hidden></span>
+        </button>
+        <div class="toolbar__active" data-active aria-live="polite"></div>
+        <div class="toolbar__end">
+          <span class="small muted hide-mobile"><span class="num" data-result-count>25</span> pieces</span>
+          <label class="toolbar__sort">
+            <span class="small muted hide-mobile">Sort by</span>
+            <select class="select select--bare" data-sort aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="new">Newest</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="rating">Top rated</option>
+            </select>
+          </label>
+          <div class="toolbar__view hide-tablet" role="group" aria-label="Grid density">
+            <button class="icon-btn icon-btn--sm" data-cols="2" aria-pressed="false" aria-label="2 columns"><svg class="icon icon--sm"><use href="#i-grid-2"/></svg></button>
+            <button class="icon-btn icon-btn--sm" data-cols="3" aria-pressed="true" aria-label="3 columns"><svg class="icon icon--sm"><use href="#i-grid-3"/></svg></button>
+            <button class="icon-btn icon-btn--sm" data-cols="4" aria-pressed="false" aria-label="4 columns"><svg class="icon icon--sm"><use href="#i-grid-4"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listing -->
+      <div class="plp" data-plp>
+        <div class="plp__scrim" data-toggle-filters></div>
+
+        <aside class="filters" id="filters" aria-label="Filters">
+          <div class="filters__head">
+            <h2 class="h4">Filters</h2>
+            <button class="icon-btn" data-toggle-filters aria-label="Close filters"><svg class="icon"><use href="#i-close"/></svg></button>
+          </div>
+
+          <form class="filters__body" data-filters>
+            <details class="accordion__item" open>
+              <summary>Department <span class="accordion__icon"></span></summary>
+              <div class="accordion__panel filters__list">
+                <label class="check"><input type="checkbox" name="gender" value="women"> Women <span class="check__count num" data-n="gender:women"></span></label>
+                <label class="check"><input type="checkbox" name="gender" value="men"> Men <span class="check__count num" data-n="gender:men"></span></label>
+                <label class="check"><input type="checkbox" name="gender" value="unisex"> Unisex <span class="check__count num" data-n="gender:unisex"></span></label>
+              </div>
+            </details>
+
+            <details class="accordion__item" open>
+              <summary>Size <span class="accordion__icon"></span></summary>
+              <div class="accordion__panel">
+                <div class="size-list" data-size-filter>
+                  <label><input class="visually-hidden" type="checkbox" name="size" value="XS"><span class="size size--sm">XS</span></label>
+                  <label><input class="visually-hidden" type="checkbox" name="size" value="S"><span class="size size--sm">S</span></label>
+                  <label><input class="visually-hidden" type="checkbox" name="size" value="M"><span class="size size--sm">M</span></label>
+                  <label><input class="visually-hidden" type="checkbox" name="size" value="L"><span class="size size--sm">L</span></label>
+                  <label><input class="visually-hidden" type="checkbox" name="size" value="XL"><span class="size size--sm">XL</span></label>
+                </div>
+                <p class="small muted mt-3">Only shows pieces in stock in your size.</p>
+              </div>
+            </details>
+
+            <details class="accordion__item" open>
+              <summary>Price <span class="accordion__icon"></span></summary>
+              <div class="accordion__panel filters__list">
+                <label class="check"><input type="checkbox" name="price" value="0-50"> Under $50 <span class="check__count num" data-n="price:0-50"></span></label>
+                <label class="check"><input type="checkbox" name="price" value="50-100"> $50 – $100 <span class="check__count num" data-n="price:50-100"></span></label>
+                <label class="check"><input type="checkbox" name="price" value="100-200"> $100 – $200 <span class="check__count num" data-n="price:100-200"></span></label>
+                <label class="check"><input type="checkbox" name="price" value="200-9999"> $200 and over <span class="check__count num" data-n="price:200-9999"></span></label>
+              </div>
+            </details>
+
+            <div class="filters__switches">
+              <label class="switch"><input type="checkbox" name="sale" value="1"> <span>On sale</span></label>
+              <label class="switch"><input type="checkbox" name="stock" value="1"> <span>Hide sold out</span></label>
+            </div>
+          </form>
+
+          <div class="filters__foot">
+            <button class="btn btn--secondary" data-clear>Clear all</button>
+            <button class="btn" data-toggle-filters>Show <span class="num" data-result-count>25</span> pieces</button>
+          </div>
+        </aside>
+
+        <section class="plp__main" id="results" aria-label="Products">
+          <div class="product-grid" style="--cols:3" data-grid></div>
+
+          <div class="empty hide" data-empty>
+            <div class="empty__icon"><svg class="icon icon--lg"><use href="#i-hanger"/></svg></div>
+            <h2 class="h3">Nothing matches those filters</h2>
+            <p>Try removing a size or price range — or clear everything and start again.</p>
+            <button class="btn" data-clear>Clear all filters</button>
+          </div>
+
+          <div class="plp__more" data-more>
+            <p class="small muted">You’ve seen <span class="num" data-shown>12</span> of <span class="num" data-result-count>25</span> pieces</p>
+            <div class="progress" aria-hidden="true"><div class="progress__bar" data-more-bar></div></div>
+            <button class="btn btn--secondary btn--lg" data-load-more>Load more</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Recently viewed -->
+    <section class="section section--rule mt-16" aria-labelledby="recent-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__title">
+            <span class="eyebrow">Pick up where you left off</span>
+            <h2 class="h2" id="recent-title">Recently <em>viewed</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <div class="rail-nav">
+              <button class="icon-btn icon-btn--bordered" data-rail="#recent-rail" data-dir="-1" aria-label="Previous"><svg class="icon"><use href="#i-arrow-left"/></svg></button>
+              <button class="icon-btn icon-btn--bordered" data-rail="#recent-rail" data-dir="1" aria-label="Next"><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="rail" style="--per:6" id="recent-rail" data-products="ids:belted-wool-trench,canvas-daypack,shawl-collar-pullover,straight-leg-jean,woven-handle-bag,chambray-work-shirt,washed-twill-cap" data-compact></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* ==========================================================================
+   SORREL ADMIN — documentation pages only
+   Used by admin/design-system.html and admin/css-guide.html to show admin
+   components inside the design-system page frame. Never loaded by a screen.
+   ========================================================================== */
+
+/* ---- Specimen frame ------------------------------------------------------ */
+
+/* .adm is normally the full-page shell grid. Inside a specimen it only needs
+   to turn on the admin's density and scoped control sizes. */
+.adm.adm-demo { display: block; min-height: 0; font-size: 0.875rem; line-height: 1.5; }
+.adm-demo .adm-kpis { margin-bottom: 0; }
+.adm-demo .adm-head { margin-bottom: 0; }
+.adm-demo .adm-back { margin-bottom: var(--sp-3); }
+
+/* Fixed and sticky parts sit still inside a specimen */
+.adm-demo .adm-side { position: static; width: var(--adm-side); height: 500px; transform: none; }
+.adm-demo .adm-top { position: static; }
+.adm-demo .adm-top__burger { display: none; }
+.adm-demo .adm-savebar { position: static; margin: 0; border: 1px solid var(--border); border-radius: var(--radius-1); }
+
+/* ---- Shell specimen ------------------------------------------------------ */
+
+.adm-demo-shell { display: grid; grid-template-columns: var(--adm-side) minmax(0, 1fr); border: 1px solid var(--border); overflow: hidden; }
+.adm-demo-shell__main { display: flex; flex-direction: column; min-width: 0; background: var(--surface-sunken); }
+.adm-demo-shell__page { flex: 1; display: grid; place-items: center; padding: var(--sp-6); color: var(--text-subtle); font-size: var(--fs-sm); }
+
+@media (max-width: 720px) {
+  .adm-demo-shell { grid-template-columns: minmax(0, 1fr); }
+  .adm-demo-shell .adm-side { width: auto; height: auto; }
+}
+
+/* ---- Small layout helpers for specimens ---------------------------------- */
+
+.adm-demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4) var(--sp-5); }
+.adm-demo-narrow { max-width: 420px; }
+.adm-demo-slot { display: grid; place-items: center; min-height: 72px; padding: var(--sp-4); color: var(--text-subtle); font-size: var(--fs-sm); background: var(--surface); border: 1px dashed var(--c-sand); border-radius: var(--radius-1); }
+.adm-demo-modal { max-width: 480px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-pop); }

@@ -1,0 +1,105 @@
+/* ==========================================================================
+   SORREL — Home page
+   Order: hero · press strip · trending · best selling · collection banner ·
+   reviews · promo tiles · why choose us
+   ========================================================================== */
+
+.section--flush-bottom { padding-bottom: 0; }
+
+/* ---- Hero: one framed photograph, copy bottom-left ----------------------- */
+
+.hero { padding-inline: var(--sp-5); }
+.hero__frame {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  min-height: min(calc(100svh - var(--header-h) - var(--announce-h)), 760px);
+  background: var(--c-ink); color: var(--c-white);
+}
+.hero__img, .banner__img, .tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__frame::after, .banner::after, .tile::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(27, 26, 22, 0.62) 0%, rgba(27, 26, 22, 0.34) 45%, rgba(27, 26, 22, 0.06) 100%);
+}
+.hero__body {
+  position: relative; z-index: 1;
+  display: grid; justify-items: start; gap: var(--sp-5);
+  max-width: 40rem;
+  padding: var(--sp-16) clamp(1.25rem, 5vw, 5rem);
+}
+.hero__body .eyebrow, .banner__body .eyebrow, .tile__body .eyebrow { color: inherit; }
+.hero__lead { font-family: var(--font-display); font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.35; max-width: 30rem; }
+.hero__body .btn { margin-top: var(--sp-3); }
+
+/* ---- Press strip: six bordered tiles ------------------------------------- */
+
+.press { padding: var(--sp-5) var(--sp-5) 0; }
+.press__list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-5); }
+.press__item {
+  display: grid; place-items: center;
+  height: 108px; padding-inline: var(--sp-3);
+  border: 1px solid var(--border);
+  font-size: 1.125rem; color: var(--c-ink); text-align: center; white-space: nowrap;
+}
+.press__item--serif { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.03em; }
+.press__item--italic { font-family: var(--font-display); font-style: italic; font-size: 1.375rem; }
+.press__item--wide { font-weight: var(--fw-semibold); font-size: 0.875rem; letter-spacing: 0.28em; }
+.press__item--mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9375rem; letter-spacing: 0.06em; }
+
+/* ---- Centred section heading --------------------------------------------- */
+
+.home-head { display: grid; justify-items: center; gap: var(--sp-3); margin-bottom: clamp(1.75rem, 3.4vw, 3rem); text-align: center; }
+.home-more { margin-top: var(--sp-12); text-align: center; }
+
+/* ---- Collection banner: full-bleed photograph ---------------------------- */
+
+.banner { position: relative; overflow: hidden; display: flex; align-items: center; min-height: clamp(26rem, 45vw, 40rem); background: var(--c-ink); color: var(--c-white); }
+.banner__body { position: relative; z-index: 1; display: grid; justify-items: start; gap: var(--sp-5); padding-block: var(--sp-16); }
+.banner__body > * { max-width: 32rem; }
+.banner__body .btn { margin-top: var(--sp-2); }
+
+/* ---- Reviews: one large quote, three short ones -------------------------- */
+
+.voices { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-12) clamp(2rem, 7vw, 7rem); align-items: start; }
+.voices__lead { display: grid; gap: var(--sp-5); }
+.voices__list { display: grid; gap: var(--sp-10); }
+.voices__list li { display: grid; justify-items: start; gap: var(--sp-3); }
+.voices__list p { color: var(--text); }
+
+/* ---- Promo tiles: two photographs side by side --------------------------- */
+
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
+.tile { position: relative; overflow: hidden; display: flex; align-items: center; min-height: clamp(24rem, 35vw, 31rem); background: var(--c-ink); color: var(--c-white); }
+.tile > img { transition: transform 900ms var(--ease); }
+.tile:hover > img { transform: scale(1.04); }
+.tile__body { position: relative; z-index: 1; display: grid; justify-items: start; gap: var(--sp-3); max-width: 22rem; padding: var(--sp-10) clamp(1.25rem, 3vw, 2.5rem); }
+.tile__body p { font-family: var(--font-display); font-size: var(--fs-h4); }
+.tile__body .btn { margin-top: var(--sp-4); }
+
+/* ---- Why choose us ------------------------------------------------------- */
+
+.why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--sp-8) var(--gutter); align-items: start; }
+.why > .eyebrow { padding-top: 10px; }
+.why__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-10); }
+.why__list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-4); align-items: start; }
+.why__list .h4 { margin-bottom: var(--sp-2); line-height: 32px; }
+.why__icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-pill); background: var(--c-sorrel-100); color: var(--c-sorrel-700); }
+
+/* ---- Responsive ---------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .press__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .voices, .why { grid-template-columns: 1fr; }
+  .why > .eyebrow { padding-top: 0; }
+}
+@media (max-width: 720px) {
+  .hero, .press { padding-inline: 0; }
+  .press { padding-inline: var(--page-pad); }
+  .hero__frame { min-height: 34rem; align-items: flex-end; }
+  .hero__frame::after, .banner::after, .tile::after { background: linear-gradient(0deg, rgba(27, 26, 22, 0.7) 0%, rgba(27, 26, 22, 0.2) 70%, rgba(27, 26, 22, 0.1) 100%); }
+  .hero__body { padding-block: var(--sp-10); }
+  .press__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+  .press__item { height: 76px; }
+  .tiles, .why__list { grid-template-columns: 1fr; }
+  .tile, .banner { align-items: flex-end; }
+  .tile { min-height: 24rem; }
+}

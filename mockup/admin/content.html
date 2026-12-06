@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Content — Sorrel Admin</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body data-admin="content">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="adm">
+    <aside class="adm-side" data-admin-nav></aside>
+    <div class="adm-scrim"></div>
+    <div class="adm__main">
+      <header class="adm-top" data-admin-top></header>
+      <main class="adm__page" id="main">
+        <div class="adm-head">
+          <div class="adm-head__title"><h1>Content</h1><p class="adm-head__sub">What shoppers see on the home page and in the announcement bar. Changes go live when you publish.</p></div>
+          <div class="adm-head__actions"><a class="btn btn--ghost" href="../index.html" target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-eye"/></svg> Preview</a><button class="btn" data-admin-save-btn="Home page published.">Publish</button></div>
+        </div>
+        <div class="adm-cols">
+          <div>
+            <section class="adm-card"><div class="adm-card__head"><div><h2>Home page sections</h2><p>Drag to reorder. Switch a section off to hide it without losing its content.</p></div></div>
+              <ul class="adm-rows">
+                <li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Hero</strong><small>The Autumn Collection · 1 image · 1 button</small></span><label class="switch"><input type="checkbox" role="switch" checked><span class="visually-hidden">Show Hero</span></label><button class="icon-btn icon-btn--sm" aria-label="Edit Hero" data-admin-toast="This section would open in the editor on the right."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li>
+                <li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Press strip</strong><small>6 logos</small></span><label class="switch"><input type="checkbox" role="switch" checked><span class="visually-hidden">Show Press strip</span></label><button class="icon-btn icon-btn--sm" aria-label="Edit Press strip" data-admin-toast="This section would open in the editor on the right."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li>
+                <li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Trending now</strong><small>Newest 4 products, automatic</small></span><label class="switch"><input type="checkbox" role="switch" checked><span class="visually-hidden">Show Trending now</span></label><button class="icon-btn icon-btn--sm" aria-label="Edit Trending now" data-admin-toast="This section would open in the editor on the right."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li>
+                <li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Best selling</strong><small>Top 4 by units sold, automatic</small></span><label class="switch"><input type="checkbox" role="switch" checked><span class="visually-hidden">Show Best selling</span></label><button class="icon-btn icon-btn--sm" aria-label="Edit Best selling" data-admin-toast="This section would open in the editor on the right."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li>
+                <li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Collection banner</strong><small>Knitwear that gets better with age</small></span><label class="switch"><input type="checkbox" role="switch" checked><span class="visually-hidden">Show Collection banner</span></label><button class="icon-btn icon-btn--sm" aria-label="Edit Collection banner" data-admin-toast="This section would open in the editor on the right."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li>
+                <li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Reviews</strong><small>1 featured quote · 3 short reviews</small></span><label class="switch"><input type="checkbox" role="switch" checked><span class="visually-hidden">Show Reviews</span></label><button class="icon-btn icon-btn--sm" aria-label="Edit Reviews" data-admin-toast="This section would open in the editor on the right."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li>
+                <li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Promo tiles</strong><small>Women · Men</small></span><label class="switch"><input type="checkbox" role="switch" checked><span class="visually-hidden">Show Promo tiles</span></label><button class="icon-btn icon-btn--sm" aria-label="Edit Promo tiles" data-admin-toast="This section would open in the editor on the right."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li>
+                <li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Why choose us</strong><small>Fast delivery · Free shipping · Easy returns</small></span><label class="switch"><input type="checkbox" role="switch" checked><span class="visually-hidden">Show Why choose us</span></label><button class="icon-btn icon-btn--sm" aria-label="Edit Why choose us" data-admin-toast="This section would open in the editor on the right."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li>
+                <li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Journal</strong><small>No articles yet</small></span><label class="switch"><input type="checkbox" role="switch" ><span class="visually-hidden">Show Journal</span></label><button class="icon-btn icon-btn--sm" aria-label="Edit Journal" data-admin-toast="This section would open in the editor on the right."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li>
+              </ul>
+            </section>
+            <section class="adm-card">
+            <div class="adm-card__head"><div><h2>Announcement bar</h2></div></div>
+            <div class="adm-card__body"><div class="adm-stack adm-stack--tight"><label class="field "><span class="field__label">Message 1</span><input class="input" value="Free standard shipping on orders over $150"></label><label class="field "><span class="field__label">Message 2</span><input class="input" value="The Autumn Edit has landed — shop new arrivals"></label><label class="field "><span class="field__label">Message 3</span><input class="input" value="Free 30-day returns, always"><span class="field__hint">Messages rotate every 4.5 seconds.</span></label></div></div>
+          </section>
+            <section class="adm-card">
+            <div class="adm-card__head"><div><h2>Navigation</h2><p>The links in the centre of the header, in order.</p></div></div>
+            <div class="adm-card__body"><ul class="adm-rows" style="margin:calc(var(--sp-5) * -1)"><li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Shop</strong><small class="adm-code">/shop</small></span><button class="icon-btn icon-btn--sm" aria-label="Edit Shop" data-admin-toast="A link editor would open here."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li><li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Women</strong><small class="adm-code">/shop?gender=women</small></span><button class="icon-btn icon-btn--sm" aria-label="Edit Women" data-admin-toast="A link editor would open here."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li><li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Men</strong><small class="adm-code">/shop?gender=men</small></span><button class="icon-btn icon-btn--sm" aria-label="Edit Men" data-admin-toast="A link editor would open here."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li><li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Accessories</strong><small class="adm-code">/shop?category=Accessories</small></span><button class="icon-btn icon-btn--sm" aria-label="Edit Accessories" data-admin-toast="A link editor would open here."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li><li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Our story</strong><small class="adm-code">/about</small></span><button class="icon-btn icon-btn--sm" aria-label="Edit Our story" data-admin-toast="A link editor would open here."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li></ul></div>
+          </section>
+          </div>
+          <div>
+            <section class="adm-card"><div class="adm-card__head"><div><h2>Hero</h2><p>Editing</p></div></div><div class="adm-card__body"><div class="adm-stack adm-stack--tight">
+              <div class="adm-preview"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=640&h=360&q=70" alt=""><div class="adm-preview__body"><small data-live-out="eyebrow">New in store</small><strong data-live-out="title">The Autumn Collection</strong><p data-live-out="text">Wool, waxed cotton and heavyweight knits in the colours of late October.</p><span data-live-out="button">Shop now</span></div></div>
+              <button class="btn btn--secondary btn--sm" data-admin-toast="The media library would open here.">Replace image</button>
+              <label class="field "><span class="field__label">Eyebrow</span><input class="input" value="New in store" data-live="eyebrow"></label>
+              <label class="field "><span class="field__label">Headline</span><input class="input" value="The Autumn Collection" data-live="title"><span class="field__hint">Aim for five words or fewer.</span></label>
+              <label class="field "><span class="field__label">Text</span><textarea class="textarea" rows="3" data-live="text">Wool, waxed cotton and heavyweight knits in the colours of late October.</textarea></label>
+              <div class="adm-form-grid"><label class="field "><span class="field__label">Button label</span><input class="input" value="Shop now" data-live="button"></label><label class="field "><span class="field__label">Button link</span><input class="input adm-code" value="/shop?sort=new"></label></div>
+              <label class="field "><span class="field__label">Image description</span><input class="input" value="A rail of coats and knitwear in a quiet shop interior"><span class="field__hint">Read aloud by screen readers.</span></label>
+            </div></div></section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

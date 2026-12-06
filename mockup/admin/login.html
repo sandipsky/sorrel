@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — Sorrel Admin</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body data-admin="login">
+  <main class="adm-login" id="main">
+    <form class="adm-login__card stack" action="index.html">
+      <div><span class="logo logo--lg">Sorrel<i>.</i></span></div>
+      <h1>Sign in to the admin</h1>
+      <label class="field "><span class="field__label">Work email</span><input class="input" type="email" value="sam@sorrel.example" autocomplete="username"></label>
+      <label class="field "><span class="field__label">Password</span><input class="input" type="password" value="mockup-only" autocomplete="current-password"></label>
+      <label class="field "><span class="field__label">Authenticator code</span><input class="input num" inputmode="numeric" placeholder="6 digits" autocomplete="one-time-code"><span class="field__hint">Staff accounts need two-step sign-in.</span></label>
+      <button class="btn btn--block">Sign in</button>
+      <p class="small muted text-center">Staff only. Shoppers sign in on the <a class="link" href="../login.html">store</a>.</p>
+    </form>
+  </main>
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

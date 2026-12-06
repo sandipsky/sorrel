@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS guide — Sorrel</title>
+  <meta name="description" content="How CSS is written in the Sorrel storefront: files, tokens, naming, formatting, responsive rules and a review checklist.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/design-system.css">
+</head>
+<body data-page="css-guide">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="ds">
+    <aside class="ds-side">
+      <div class="ds-side__brand">
+        <a class="logo" href="index.html" aria-label="Sorrel — storefront home">Sorrel<i>.</i></a>
+        <span>CSS guide · v1.0</span>
+      </div>
+      <nav class="ds-nav" aria-label="CSS guide sections">
+        <div>
+          <h2 class="label">Guide</h2>
+          <a href="#overview"><i>00</i>Overview</a>
+          <a href="#files"><i>01</i>Where a rule goes</a><a href="#tokens"><i>02</i>Tokens first</a><a href="#naming"><i>03</i>Naming classes</a><a href="#anatomy"><i>04</i>Anatomy of a component</a><a href="#values"><i>05</i>Units &amp; values</a><a href="#layout"><i>06</i>Layout</a><a href="#responsive"><i>07</i>Responsive</a><a href="#states"><i>08</i>States, focus &amp; motion</a><a href="#specificity"><i>09</i>Specificity</a><a href="#react"><i>10</i>Moving to React</a><a href="#checklist"><i>11</i>Review checklist</a>
+        </div>
+        <div>
+          <h2 class="label">Related</h2>
+          <a href="design-system.html"><i>→</i>Design system</a>
+        </div>
+      </nav>
+      <div class="ds-side__foot">
+        <a class="link-arrow" href="index.html">View storefront <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </aside>
+
+    <main class="ds-main" id="main">
+      <header class="ds-cover" id="overview">
+        <span class="eyebrow">Sorrel CSS guide</span>
+        <h1 class="display-l">How we write <em>CSS</em>.</h1>
+        <p class="lead">The conventions every stylesheet in this project follows. Read it before adding a rule; use the checklist at the end before calling a change done. What things look like is on the <a class="link" href="design-system.html">design-system page</a> — this page is about how they are written.</p>
+
+        <dl class="ds-meta">
+          <div><dt class="label">Approach</dt><dd>Plain CSS · custom properties · no preprocessor</dd></div>
+          <div><dt class="label">Naming</dt><dd>Block, element, modifier, state</dd></div>
+          <div><dt class="label">Breakpoints</dt><dd>1024 · 900 · 720 · 560</dd></div>
+          <div><dt class="label">Source of truth</dt><dd><code class="ds-code">assets/css/tokens.css</code></dd></div>
+        </dl>
+
+        <div class="ds-principles">
+          <div class="ds-principle"><span class="index">01</span><div><h2 class="h4">Tokens, not values</h2><p>If a number or colour exists in <code class="ds-code">tokens.css</code>, use the token. If it doesn’t and you need it twice, add one.</p></div></div>
+          <div class="ds-principle"><span class="index">02</span><div><h2 class="h4">One class, one job</h2><p>A class names a component, a part of it, a variant or a state. Selectors stay flat so any rule can be overridden by the next one.</p></div></div>
+          <div class="ds-principle"><span class="index">03</span><div><h2 class="h4">The parent owns the space</h2><p>Components have no outside margin. Grids and stacks space their children with <code class="ds-code">gap</code>.</p></div></div>
+          <div class="ds-principle"><span class="index">04</span><div><h2 class="h4">CSS for looks, data- for behaviour</h2><p>Classes are never JavaScript hooks and <code class="ds-code">data-</code> attributes are never styling hooks, so either can change without breaking the other.</p></div></div>
+        </div>
+      </header>
+
+      <section class="ds-section" id="files">
+        <header class="ds-section__head">
+          <span class="ds-section__num">01</span>
+          <h2 class="h1">Where a rule <em>goes</em></h2>
+          <p class="lead">Five kinds of stylesheet, loaded in this order. Each later file may use what the earlier ones define, never the other way round.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Files</h3></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>File</th><th>Holds</th><th>Put a rule here when…</th></tr></thead><tbody><tr><td><code class="ds-code">tokens.css</code></td><td>Custom properties only: colour, type, space, shape, motion, layers</td><td>it is a value that more than one rule will share</td></tr><tr><td><code class="ds-code">base.css</code></td><td>Reset, element defaults, type classes, layout primitives, utilities</td><td>it styles a bare element or is useful on any page</td></tr><tr><td><code class="ds-code">components.css</code></td><td>One block per reusable component — button, field, badge, product card, drawer…</td><td>the thing appears on two or more screens</td></tr><tr><td><code class="ds-code">layout.css</code></td><td>Site chrome: announcement bar, header, mobile menu, search, bag drawer, footer</td><td>it belongs to the frame around every page</td></tr><tr><td><code class="ds-code">pages/*.css</code></td><td>Sections that exist on one screen only</td><td>nothing outside that page will ever use it</td></tr></tbody></table></div><p class="ds-block__note">A page links the first four files plus its own page file. If a page-only rule turns out to be needed elsewhere, move it to <code>components.css</code> — don’t link a second page file.</p></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Inside a file</h3></div><pre class="ds-pre"><code>/* ==========================================================================
+   SORREL — Components
+   One block per component. Each maps 1:1 to a React component.
+   ========================================================================== */
+
+/* ---- Button -------------------------------------------------------------- */
+
+.btn { … }
+.btn:hover { … }
+.btn--secondary { … }
+
+/* ---- Icon button --------------------------------------------------------- */</code></pre><p class="ds-block__note">Every file opens with a banner saying what it holds. Every component gets one dashed heading, padded to column 80, and all of its rules — variants, states and media queries — stay under that heading.</p></div>
+      </section>
+      <section class="ds-section" id="tokens">
+        <header class="ds-section__head">
+          <span class="ds-section__num">02</span>
+          <h2 class="h1">Tokens <em>first</em></h2>
+          <p class="lead">A colour, size or timing is written once, in <code>tokens.css</code>. Everything else refers to it by name, so a change there reaches every page and the design-system page at once.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Two layers</h3></div><pre class="ds-pre"><code>/* Primitives — what the colour is */
+--c-ink: #1b1a16;
+--c-sorrel-600: #a44a28;
+
+/* Semantic — what the colour is for. Components use these. */
+--text: var(--c-ink);
+--accent-strong: var(--c-sorrel-600);
+--border: rgba(27, 26, 22, 0.14);</code></pre><div class="ds-rules"><div class="ds-rule"><h4 class="label"><svg class="icon icon--sm"><use href="#i-check"/></svg> Do</h4><ul><li>Use a semantic token when one fits: <code>color: var(--text-muted)</code>.</li><li>Use a primitive when the meaning is the colour itself, such as a brand-coloured badge.</li><li>Add a new token when the same raw value is about to appear a second time.</li><li>Name tokens by role and scale: <code>--sp-6</code>, <code>--fs-h2</code>, <code>--dur-fast</code>.</li></ul></div><div class="ds-rule ds-rule--dont"><h4 class="label"><svg class="icon icon--sm"><use href="#i-close"/></svg> Don’t</h4><ul><li>Write a hex or rgb colour outside <code>tokens.css</code>.</li><li>Invent an in-between spacing value because the scale “almost” fits.</li><li>Name a token after where it is used (<code>--footer-green</code>).</li><li>Redefine a global token inside a component to get a one-off look.</li></ul></div></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">What has a token</h3></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Group</th><th>Prefix</th><th>Example</th></tr></thead><tbody><tr><td>Colour</td><td><code class="ds-code">--c-*</code> and semantic names</td><td><code class="ds-code">var(--surface-sunken)</code></td></tr><tr><td>Type</td><td><code class="ds-code">--font-* · --fs-* · --lh-* · --fw-* · --tracking-*</code></td><td><code class="ds-code">font-size: var(--fs-sm)</code></td></tr><tr><td>Space</td><td><code class="ds-code">--sp-1 … --sp-32</code> on a 4px base</td><td><code class="ds-code">gap: var(--sp-6)</code></td></tr><tr><td>Layout</td><td><code class="ds-code">--container · --gutter · --page-pad · --section · --header-h</code></td><td><code class="ds-code">padding-inline: var(--page-pad)</code></td></tr><tr><td>Shape</td><td><code class="ds-code">--radius-* · --shadow-*</code></td><td><code class="ds-code">border-radius: var(--radius-1)</code></td></tr><tr><td>Motion</td><td><code class="ds-code">--dur-* · --ease</code></td><td><code class="ds-code">transition: color var(--dur-fast) var(--ease)</code></td></tr><tr><td>Layers</td><td><code class="ds-code">--z-*</code></td><td><code class="ds-code">z-index: var(--z-drawer)</code></td></tr></tbody></table></div></div>
+      </section>
+      <section class="ds-section" id="naming">
+        <header class="ds-section__head">
+          <span class="ds-section__num">03</span>
+          <h2 class="h1">Naming <em>classes</em></h2>
+          <p class="lead">One naming scheme, four kinds of name. Reading a class should tell you what it is and which file it lives in.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">The pattern</h3></div><pre class="ds-pre"><code>.product-card              /* block     — the component                     */
+.product-card__media       /* element   — a part that only exists inside it */
+.product-card--compact     /* modifier  — a variant of the whole block      */
+.is-loading                /* state     — changes while the page is used    */</code></pre><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Kind</th><th>Form</th><th>Becomes in React</th></tr></thead><tbody><tr><td>Block</td><td><code class="ds-code">.btn</code> <code class="ds-code">.line-item</code></td><td>A component</td></tr><tr><td>Element</td><td><code class="ds-code">.block__part</code></td><td>Markup inside that component</td></tr><tr><td>Modifier</td><td><code class="ds-code">.block--variant</code></td><td>A prop: <code>variant="secondary"</code></td></tr><tr><td>State</td><td><code class="ds-code">.is-open</code> <code class="ds-code">.is-invalid</code> <code class="ds-code">.is-current</code></td><td>A prop or internal state toggling the same class</td></tr><tr><td>Utility</td><td><code class="ds-code">.mt-6</code> <code class="ds-code">.hide-mobile</code> <code class="ds-code">.visually-hidden</code></td><td>Used as they are</td></tr><tr><td>Context</td><td><code class="ds-code">.on-dark</code> <code class="ds-code">.on-bone</code></td><td>A wrapper that re-colours what is inside it</td></tr></tbody></table></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Rules</h3></div><div class="ds-rules"><div class="ds-rule"><h4 class="label"><svg class="icon icon--sm"><use href="#i-check"/></svg> Do</h4><ul><li>Lowercase words joined by hyphens: <code>.order-summary</code>.</li><li>One level of element only: <code>.card__title</code>, never <code>.card__body__title</code>.</li><li>Style ARIA state directly when it exists: <code>[aria-selected="true"]</code>, <code>[aria-current]</code>, <code>[aria-pressed]</code>.</li><li>Hook behaviour to <code>data-</code> attributes: <code>data-open="cart-drawer"</code>.</li></ul></div><div class="ds-rule ds-rule--dont"><h4 class="label"><svg class="icon icon--sm"><use href="#i-close"/></svg> Don’t</h4><ul><li>Style by <code>id</code>, or by tag inside a component when a class would be clearer.</li><li>Name a class after how it looks (<code>.red-text</code>, <code>.big-box</code>).</li><li>Select on a <code>data-</code> hook for styling, or on a class from JavaScript.</li><li>Prefix page-only classes with the page name — the file they are in already says that.</li></ul></div></div></div>
+      </section>
+      <section class="ds-section" id="anatomy">
+        <header class="ds-section__head">
+          <span class="ds-section__num">04</span>
+          <h2 class="h1">Anatomy of a <em>component</em></h2>
+          <p class="lead">The button is the model. Variants never repeat declarations — they only change the component’s own variables.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">The pattern</h3></div><pre class="ds-pre"><code>.btn {
+  /* 1. Local variables — the knobs variants are allowed to turn */
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-paper);
+  --btn-bd: var(--c-ink);
+  --btn-bg-h: var(--c-sorrel-600);
+
+  /* 2. Layout   */  display: inline-flex; align-items: center; gap: 10px;
+  /* 3. Box      */  height: 48px; padding: 0 28px;
+  /* 4. Type     */  font-size: 0.75rem; font-weight: var(--fw-semibold);
+  /* 5. Paint    */  background: var(--btn-bg); color: var(--btn-fg);
+                     border: 1px solid var(--btn-bd); border-radius: var(--radius-1);
+  /* 6. Motion   */  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.btn:hover { background: var(--btn-bg-h); }
+
+/* A variant is a new set of values, nothing else */
+.btn--secondary { --btn-bg: transparent; --btn-fg: var(--c-ink); --btn-bg-h: var(--c-ink); }
+
+/* Sizes change the box only */
+.btn--lg { height: 56px; padding: 0 36px; }
+
+/* States last */
+.btn.is-loading { color: transparent; pointer-events: none; }</code></pre><p class="ds-block__note">Order inside a block: base rule, pseudo-classes, child elements, modifiers, states, then media queries. Order inside a rule: local variables, layout, box, type, paint, motion.</p></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Formatting</h3></div><div class="ds-rules"><div class="ds-rule"><h4 class="label"><svg class="icon icon--sm"><use href="#i-check"/></svg> Do</h4><ul><li>One declaration per line for a component’s main rule.</li><li>A single line is fine for a short rule: <code>.btn--block { width: 100%; }</code>.</li><li>Related declarations may share a line: <code>display: flex; align-items: center; gap: 8px;</code>.</li><li>Two-space indent, a space after the colon, a semicolon after every declaration.</li></ul></div><div class="ds-rule ds-rule--dont"><h4 class="label"><svg class="icon icon--sm"><use href="#i-close"/></svg> Don’t</h4><ul><li>Leave commented-out rules behind. Delete them.</li><li>Write a comment that repeats the selector. Say why, or say nothing.</li><li>Nest selectors more than two levels deep.</li><li>Alphabetise declarations — keep them grouped by purpose.</li></ul></div></div></div>
+      </section>
+      <section class="ds-section" id="values">
+        <header class="ds-section__head">
+          <span class="ds-section__num">05</span>
+          <h2 class="h1">Units &amp; <em>values</em></h2>
+          <p class="lead">Which unit depends on what the value has to follow: the reader’s font size, the screen, or nothing at all.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Units</h3></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Use</th><th>For</th><th>Example</th></tr></thead><tbody><tr><td><code class="ds-code">rem</code> through tokens</td><td>Type sizes, spacing, anything that should grow with the reader’s font setting</td><td><code class="ds-code">padding: var(--sp-6)</code></td></tr><tr><td><code class="ds-code">px</code></td><td>Hairlines, icon sizes, control heights, small fixed gaps</td><td><code class="ds-code">border: 1px solid var(--border)</code></td></tr><tr><td>Unitless</td><td>Line height</td><td><code class="ds-code">line-height: 1.6</code></td></tr><tr><td><code class="ds-code">em</code></td><td>Letter-spacing, so it scales with the text it is on</td><td><code class="ds-code">letter-spacing: 0.08em</code></td></tr><tr><td><code class="ds-code">clamp()</code></td><td>Values that should move smoothly between phone and desktop</td><td><code class="ds-code">font-size: clamp(2.25rem, 3.7vw, 3.5rem)</code></td></tr><tr><td><code class="ds-code">%</code> / <code class="ds-code">fr</code></td><td>Widths inside a grid or flex row</td><td><code class="ds-code">grid-template-columns: repeat(4, minmax(0, 1fr))</code></td></tr><tr><td><code class="ds-code">svh</code> / <code class="ds-code">dvh</code></td><td>Full-height areas on phones, where the address bar comes and goes</td><td><code class="ds-code">max-height: 100dvh</code></td></tr></tbody></table></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Colour and shape</h3></div><div class="ds-rules"><div class="ds-rule"><h4 class="label"><svg class="icon icon--sm"><use href="#i-check"/></svg> Do</h4><ul><li>Translucent borders so they sit on any background: <code>var(--border)</code>.</li><li>Corners are square or 2px. Only selections — swatches, chips, counters — are fully round.</li><li>Shadows on overlays only: drawers, modals, menus.</li><li>Images always sit in a <code>.media</code> frame with a ratio, so nothing jumps when they load.</li></ul></div><div class="ds-rule ds-rule--dont"><h4 class="label"><svg class="icon icon--sm"><use href="#i-close"/></svg> Don’t</h4><ul><li>Use pure <code>#000</code> for text; <code>--c-ink</code> is the black.</li><li>Add a drop shadow to separate cards — use a hairline or the sunken grey.</li><li>Introduce a third radius.</li><li>Set a fixed height on anything that contains text.</li></ul></div></div></div>
+      </section>
+      <section class="ds-section" id="layout">
+        <header class="ds-section__head">
+          <span class="ds-section__num">06</span>
+          <h2 class="h1">Layout</h2>
+          <p class="lead">Grid for anything with columns, flex for a single row of things, and <code>gap</code> for the space between them.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Primitives you already have</h3></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Class</th><th>Does</th></tr></thead><tbody><tr><td><code class="ds-code">.container</code> · <code class="ds-code">--narrow</code> · <code class="ds-code">--text</code></td><td>Centres content, caps its width, adds side padding</td></tr><tr><td><code class="ds-code">.section</code> · <code class="ds-code">--tight</code> · <code class="ds-code">--flush-top</code> · <code class="ds-code">--rule</code></td><td>Vertical rhythm between page sections</td></tr><tr><td><code class="ds-code">.section-head</code></td><td>Eyebrow + title on the left, a link or controls on the right</td></tr><tr><td><code class="ds-code">.product-grid</code> with <code class="ds-code">--cols</code></td><td>Product columns; set the count with the variable, not a new class</td></tr><tr><td><code class="ds-code">.stack</code> · <code class="ds-code">.row</code> · <code class="ds-code">.grow</code></td><td>Small vertical and horizontal groupings</td></tr><tr><td><code class="ds-code">.media</code> · <code class="ds-code">.media--4x5</code> …</td><td>A fixed-ratio frame for a photograph</td></tr></tbody></table></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Rules</h3></div><pre class="ds-pre"><code>/* Columns that can shrink without overflowing */
+.voices { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-12); }
+
+/* A per-instance value is a variable on the element, not a new modifier */
+&lt;div class=&quot;product-grid&quot; style=&quot;--cols: 4&quot;&gt;</code></pre><div class="ds-rules"><div class="ds-rule"><h4 class="label"><svg class="icon icon--sm"><use href="#i-check"/></svg> Do</h4><ul><li>Write grid tracks as <code>minmax(0, 1fr)</code> so long words can’t push a column wider.</li><li>Space siblings with <code>gap</code> on the parent.</li><li>Use logical properties for page padding: <code>padding-inline</code>, <code>padding-block</code>.</li><li>Let content set the height; use <code>min-height</code> when a floor is needed.</li></ul></div><div class="ds-rule ds-rule--dont"><h4 class="label"><svg class="icon icon--sm"><use href="#i-close"/></svg> Don’t</h4><ul><li>Put margins on a component’s outer edge — the parent decides spacing.</li><li>Use <code>float</code>, or absolute positioning for layout.</li><li>Add spacer elements or empty <code>&lt;div&gt;</code>s.</li><li>Reach for a utility margin when the parent could use <code>gap</code>.</li></ul></div></div></div>
+      </section>
+      <section class="ds-section" id="responsive">
+        <header class="ds-section__head">
+          <span class="ds-section__num">07</span>
+          <h2 class="h1">Responsive</h2>
+          <p class="lead">The CSS is written desktop-first: the default rule is the wide layout, and <code>max-width</code> queries simplify it as the screen narrows.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Breakpoints</h3></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Query</th><th>Meaning</th><th>Typical change</th></tr></thead><tbody><tr><td><code class="ds-code">@media (max-width: 1024px)</code></td><td>Tablet and below</td><td>Navigation becomes the burger; filters move into a drawer; two-column layouts stack</td></tr><tr><td><code class="ds-code">@media (max-width: 900px)</code></td><td>Small tablet</td><td>Four-up grids drop to two; editorial splits stack</td></tr><tr><td><code class="ds-code">@media (max-width: 720px)</code></td><td>Phone</td><td>Single column; modals become bottom sheets; header height shrinks</td></tr><tr><td><code class="ds-code">@media (max-width: 560px)</code></td><td>Narrow phone</td><td>Rare — last-resort fixes for tight rows</td></tr><tr><td><code class="ds-code">@media (hover: hover)</code></td><td>A real pointer</td><td>Hover-only reveals such as quick-add on product cards</td></tr><tr><td><code class="ds-code">@media (prefers-reduced-motion: reduce)</code></td><td>Reader asked for less motion</td><td>Handled once in tokens and base — durations collapse to 1ms</td></tr></tbody></table></div><p class="ds-block__note">Custom properties can’t be used inside a media query condition, so these four widths are written as numbers. Use only these four.</p></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Rules</h3></div><pre class="ds-pre"><code>/* ---- Promo tiles --------------------------------------------------------- */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
+
+@media (max-width: 720px) {
+  .tiles { grid-template-columns: 1fr; }
+}</code></pre><div class="ds-rules"><div class="ds-rule"><h4 class="label"><svg class="icon icon--sm"><use href="#i-check"/></svg> Do</h4><ul><li>Keep a component’s media queries directly under it, or grouped at the end of a page file.</li><li>Prefer fluid values — <code>clamp()</code>, <code>minmax()</code>, <code>auto-fit</code> — so fewer queries are needed.</li><li>Show and hide with <code>.hide-mobile</code>, <code>.show-mobile</code>, <code>.hide-tablet</code>, <code>.show-tablet</code>.</li><li>Check every change at 390, 900 and 1440 pixels wide.</li></ul></div><div class="ds-rule ds-rule--dont"><h4 class="label"><svg class="icon icon--sm"><use href="#i-close"/></svg> Don’t</h4><ul><li>Add a new breakpoint for one component.</li><li>Mix <code>min-width</code> and <code>max-width</code> queries for the same component.</li><li>Hide content on phones that people need to complete a purchase.</li><li>Depend on hover for anything essential — touch screens have none.</li></ul></div></div></div>
+      </section>
+      <section class="ds-section" id="states">
+        <header class="ds-section__head">
+          <span class="ds-section__num">08</span>
+          <h2 class="h1">States, focus &amp; <em>motion</em></h2>
+          <p class="lead">Every interactive thing has five states to think about: default, hover, focus, active, disabled. Many also have loading, selected or invalid.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Rules</h3></div><pre class="ds-pre"><code>/* Focus is defined once, globally. Components inherit it. */
+:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--inverse-text); }
+
+/* Transition named properties with the motion tokens */
+.chip { transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }</code></pre><div class="ds-rules"><div class="ds-rule"><h4 class="label"><svg class="icon icon--sm"><use href="#i-check"/></svg> Do</h4><ul><li>Leave the global focus ring alone. If a component must replace it, give it another clearly visible focus style.</li><li>Pair every hover style with the same change on <code>:focus-visible</code> when it reveals something.</li><li>Text needs 4.5:1 contrast against its background; large headings and icons need 3:1. The design-system page computes these live.</li><li>Animate <code>opacity</code> and <code>transform</code>; use <code>--dur-fast</code> for feedback, <code>--dur</code> for movement.</li></ul></div><div class="ds-rule ds-rule--dont"><h4 class="label"><svg class="icon icon--sm"><use href="#i-close"/></svg> Don’t</h4><ul><li>Write <code>transition: all</code>.</li><li>Show state by colour alone — add an icon, a border or text.</li><li>Disable with opacity only; also block the pointer and set the attribute.</li><li>Hard-code a duration or an easing curve.</li></ul></div></div></div>
+      </section>
+      <section class="ds-section" id="specificity">
+        <header class="ds-section__head">
+          <span class="ds-section__num">09</span>
+          <h2 class="h1">Specificity</h2>
+          <p class="lead">Keep every selector as weak as it can be. If two rules fight, fix the structure — not the weight.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Rules</h3></div><pre class="ds-pre"><code>.field .input { … }                 /* fine — one class inside another        */
+.field.is-invalid .input { … }      /* fine — a state on the block            */
+.on-dark .link-arrow:hover { … }    /* fine — a context wrapper               */
+
+#checkout .panel &gt; div p { … }      /* no — id, tag chain, breaks on any edit */</code></pre><div class="ds-rules"><div class="ds-rule"><h4 class="label"><svg class="icon icon--sm"><use href="#i-check"/></svg> Do</h4><ul><li>One class per selector where possible; two when a state or context is involved.</li><li>Let source order decide ties: base, then modifiers, then states.</li><li>Override a component from outside by setting its variables: <code>style="--cols: 3"</code>.</li></ul></div><div class="ds-rule ds-rule--dont"><h4 class="label"><svg class="icon icon--sm"><use href="#i-close"/></svg> Don’t</h4><ul><li>Reach for <code>!important</code>. It is reserved for rules whose whole job is to win: utilities such as <code>.hide</code>, and the responsive overrides that must beat an inline variable like <code>--cols</code>.</li><li>Style one component from inside another component’s block.</li><li>Add an inline <code>style</code> for anything except a per-instance variable.</li></ul></div></div></div>
+      </section>
+      <section class="ds-section" id="react">
+        <header class="ds-section__head">
+          <span class="ds-section__num">10</span>
+          <h2 class="h1">Moving to <em>React</em></h2>
+          <p class="lead">The class names survive the move unchanged. Only the files are cut up differently.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">What changes</h3></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>In the mockup</th><th>In the React app</th></tr></thead><tbody><tr><td><code class="ds-code">tokens.css</code> and <code class="ds-code">base.css</code></td><td>Imported once in <code>main.tsx</code>, as they are</td></tr><tr><td>A block in <code class="ds-code">components.css</code></td><td><code class="ds-code">components/ui/Button/Button.css</code>, imported by <code class="ds-code">Button.tsx</code></td></tr><tr><td>A modifier class</td><td>A prop that adds the same class</td></tr><tr><td>A state class</td><td>State or a prop that toggles the same class</td></tr><tr><td><code class="ds-code">pages/home.css</code></td><td>CSS files next to that page’s section components</td></tr></tbody></table></div><p class="ds-block__note">Because the names don’t change, any React page can be compared with its mockup page by screenshot. The full mapping is in <code>docs/IMPLEMENTATION_PLAN.md</code>.</p></div>
+      </section>
+      <section class="ds-section" id="checklist">
+        <header class="ds-section__head">
+          <span class="ds-section__num">11</span>
+          <h2 class="h1">Review <em>checklist</em></h2>
+          <p class="lead">Run through this before a CSS change is considered finished.</p>
+        </header>
+        <div class="ds-block"><ul class="ds-check"><li><svg class="icon icon--sm"><use href="#i-check"/></svg><span>It uses tokens — no raw colours, no off-scale spacing</span></li><li><svg class="icon icon--sm"><use href="#i-check"/></svg><span>The class follows block / element / modifier / state naming</span></li><li><svg class="icon icon--sm"><use href="#i-check"/></svg><span>It sits under the right heading in the right file</span></li><li><svg class="icon icon--sm"><use href="#i-check"/></svg><span>No <code>id</code> selectors, no new <code>!important</code>, no selector deeper than two levels</span></li><li><svg class="icon icon--sm"><use href="#i-check"/></svg><span>Hover, focus, disabled and (where relevant) loading and invalid states exist</span></li><li><svg class="icon icon--sm"><use href="#i-check"/></svg><span>It works at 390, 900 and 1440 pixels wide, using only the four breakpoints</span></li><li><svg class="icon icon--sm"><use href="#i-check"/></svg><span>It works on <code>.on-dark</code> if the component can appear there</span></li><li><svg class="icon icon--sm"><use href="#i-check"/></svg><span>Text contrast is at least 4.5:1</span></li><li><svg class="icon icon--sm"><use href="#i-check"/></svg><span>Transitions name their properties and use the motion tokens</span></li><li><svg class="icon icon--sm"><use href="#i-check"/></svg><span>The component is shown, with its states, on the design-system page</span></li></ul></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/design-system.js"></script>
+</body>
+</html>

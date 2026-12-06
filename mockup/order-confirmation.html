@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order confirmed — Sorrel</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/checkout.css">
+</head>
+<body data-page="confirmation">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-slot="header"></div>
+
+  <main id="main">
+    <div class="container">
+
+      <section class="confirm__hero" aria-labelledby="confirm-title">
+        <div class="confirm__hero-copy">
+          <div class="confirm__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></div>
+          <p class="label muted">Order <span class="num" data-o="number">SR-48213</span> &nbsp;·&nbsp; Confirmed <span data-o="date">5 Dec 2026</span></p>
+          <h1 class="display-l" id="confirm-title">Thank you, <em data-o="first">Maya</em>.</h1>
+          <p class="lead">Your order is in. We’ve sent the receipt to <strong data-o="email">maya.lindqvist@example.com</strong> and we’ll email tracking the moment it leaves the studio.</p>
+        </div>
+        <div class="confirm__hero-actions">
+          <a class="btn btn--lg" href="account.html#orders">Track this order</a>
+          <a class="btn btn--secondary btn--lg" href="shop.html">Continue shopping</a>
+          <button class="link small" onclick="window.print()" style="align-self:center"><svg class="icon icon--sm" style="display:inline;vertical-align:-3px"><use href="#i-download"/></svg> Print or save receipt</button>
+        </div>
+      </section>
+
+      <div class="confirm__grid">
+        <div class="confirm__main">
+
+          <section class="panel" aria-labelledby="track-title">
+            <div class="row row--between row--wrap">
+              <h2 class="h4" id="track-title">Estimated delivery <strong data-o="eta">Tue 9 – Thu 11 Dec</strong></h2>
+              <span class="status status--info">Preparing</span>
+            </div>
+            <ol class="tracker">
+              <li class="is-done"><strong>Confirmed</strong><span>Today, <span data-o="time">2:14 pm</span></span></li>
+              <li class="is-current"><strong>Packing</strong><span>Within 24 hours</span></li>
+              <li><strong>On its way</strong><span>Tracking by email</span></li>
+              <li><strong>Delivered</strong><span data-o="eta-short">By Thu 11 Dec</span></li>
+            </ol>
+          </section>
+
+          <section class="panel" aria-labelledby="items-title">
+            <div class="panel__head">
+              <h2 class="h4" id="items-title">What you ordered</h2>
+              <span class="small muted"><span class="num" data-o="count">2</span> items</span>
+            </div>
+            <div class="confirm__items" data-o-items></div>
+          </section>
+
+          <section class="panel confirm__facts" aria-label="Delivery and payment details">
+            <div><h3 class="label">Delivering to</h3><p data-o="address">Maya Lindqvist<br>2218 NW Kearney Street, Apt 4B<br>Portland, Oregon 97210</p></div>
+            <div><h3 class="label">Shipping method</h3><p data-o="method">Standard · Tracked<br>3–5 business days</p></div>
+            <div><h3 class="label">Paid with</h3><p data-o="pay">Visa ending 4242<br>Billing same as delivery</p></div>
+          </section>
+
+          <!-- Guest → account. Asked AFTER purchase, never before. -->
+          <section class="panel panel--sunken confirm__account" aria-labelledby="acc-title">
+            <div>
+              <span class="eyebrow">One more thing</span>
+              <h2 class="h3 mt-4" id="acc-title">Save your details for next time</h2>
+              <p class="muted mt-3">Add a password and this order moves into an account: track it, start a return in two clicks, and skip the address form next time.</p>
+            </div>
+            <form class="stack" data-demo-form="Account created — you’re signed in.">
+              <div class="field">
+                <label class="field__label" for="new-pw">Choose a password</label>
+                <div class="input-wrap">
+                  <input class="input" id="new-pw" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+                  <span class="input-wrap__end"><button type="button" class="icon-btn icon-btn--sm" data-toggle-password aria-label="Show password"><svg class="icon"><use href="#i-eye"/></svg></button></span>
+                </div>
+                <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Use at least 8 characters.</p>
+              </div>
+              <button class="btn btn--block" type="submit">Create account</button>
+            </form>
+          </section>
+        </div>
+
+        <aside class="confirm__aside">
+          <section class="panel" aria-labelledby="sum-title">
+            <h2 class="h4 mb-4" id="sum-title">Payment summary</h2>
+            <div data-o-totals></div>
+          </section>
+          <section class="panel">
+            <h2 class="h4 mb-4">Need to change something?</h2>
+            <nav class="confirm__help">
+              <a href="account.html#orders"><svg class="icon"><use href="#i-edit"/></svg> Edit address or cancel <span class="muted">· 1 hour left</span> <svg class="icon icon--sm"><use href="#i-chevron-right"/></svg></a>
+              <a href="help.html#returns"><svg class="icon"><use href="#i-returns"/></svg> How returns work <svg class="icon icon--sm"><use href="#i-chevron-right"/></svg></a>
+              <a href="help.html"><svg class="icon"><use href="#i-chat"/></svg> Chat with us <svg class="icon icon--sm"><use href="#i-chevron-right"/></svg></a>
+            </nav>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <section class="section section--rule" aria-labelledby="next-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__title">
+            <span class="eyebrow">While you wait</span>
+            <h2 class="h2" id="next-title">Pieces that go with your <em>order</em></h2>
+          </div>
+        </div>
+        <div class="product-grid" style="--cols:4" data-products="ids:washed-twill-cap,canvas-daypack,chambray-work-shirt,loopback-sweatshirt"></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/confirmation.js"></script>
+</body>
+</html>

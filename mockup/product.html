@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waxed Field Jacket — Sorrel</title>
+  <meta name="description" content="A four-pocket field jacket in British waxed cotton with a brushed flannel lining. Free shipping over $150 and free 30-day returns.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/product.css">
+</head>
+<body data-page="product">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-slot="header"></div>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb pdp__crumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html?gender=women" data-bind="genderLink">Women</a></li>
+          <li><a href="shop.html?category=Outerwear" data-bind="categoryLink">Outerwear</a></li>
+          <li><span aria-current="page" data-bind="name">Waxed Field Jacket</span></li>
+        </ol>
+      </nav>
+
+      <div class="pdp">
+
+        <!-- GALLERY ─────────────────────────────────────── -->
+        <section class="pdp__gallery" aria-label="Product images">
+          <div class="pdp__thumbs" role="tablist" aria-label="Choose image" data-thumbs></div>
+          <div class="pdp__stage">
+            <div class="media" data-stage>
+              <img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=1200&h=1500&q=72" alt="Waxed Field Jacket in olive, worn with a white tee and grey jeans" width="1200" height="1500" data-main fetchpriority="high">
+            </div>
+            <div class="pdp__stage-badges" data-bind="badge"><span class="badge">New</span></div>
+            <button class="icon-btn icon-btn--solid pdp__zoom" data-open="zoom" aria-label="Zoom image"><svg class="icon"><use href="#i-expand"/></svg></button>
+            <div class="pdp__stage-nav">
+              <button class="icon-btn icon-btn--solid" data-step="-1" aria-label="Previous image"><svg class="icon"><use href="#i-arrow-left"/></svg></button>
+              <span class="pdp__counter num"><span data-index>1</span> / <span data-total>4</span></span>
+              <button class="icon-btn icon-btn--solid" data-step="1" aria-label="Next image"><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- BUY BOX ─────────────────────────────────────── -->
+        <section class="pdp__info" aria-label="Product details">
+          <div class="pdp__meta">
+            <span class="label muted" data-bind="category">Outerwear</span>
+            <a class="rating" href="#reviews">
+              <span class="stars" style="--v:4.7" data-bind="stars" role="img" aria-label="Rated 4.7 out of 5"></span>
+              <span><span class="num" data-bind="rating">4.7</span> · <span class="link"><span class="num" data-bind="reviews">128</span> reviews</span></span>
+            </a>
+          </div>
+
+          <h1 class="h1 pdp__title" data-bind="name">Waxed Field Jacket</h1>
+          <p class="pdp__price" data-bind="price"><span class="price">$189</span></p>
+
+          <p class="pdp__desc">A four-pocket field jacket in British waxed cotton, lined in brushed flannel. It shrugs off rain, softens with wear and takes on creases that are entirely your own. Rewax it every couple of winters and it will see out the decade.</p>
+
+          <form class="pdp__form" data-buy novalidate>
+            <fieldset class="pdp__option">
+              <legend><span><span class="label">Colour</span> <span data-color-name>Olive</span></span></legend>
+              <div class="swatch-list" data-colors role="radiogroup" aria-label="Colour"></div>
+            </fieldset>
+
+            <fieldset class="pdp__option">
+              <legend>
+                <span><span class="label">Size</span> <span data-size-name class="muted">Select a size</span></span>
+                <button type="button" class="pdp__guide" data-open="size-guide"><svg class="icon icon--sm"><use href="#i-ruler"/></svg> Size guide</button>
+              </legend>
+              <div class="size-list" data-sizes role="radiogroup" aria-label="Size"></div>
+              <p class="field__error pdp__size-error" data-size-error><svg class="icon"><use href="#i-alert"/></svg> Please choose a size first.</p>
+              <p class="pdp__fit"><svg class="icon icon--sm"><use href="#i-info"/></svg> Runs slightly large — between sizes, take the smaller. Model is 5′9″ (175 cm) and wears a S.</p>
+            </fieldset>
+
+            <p class="notice notice--low pdp__stock" data-stock hidden><span class="notice__dot"></span><span data-stock-text>Only 3 left in this size</span></p>
+
+            <div class="pdp__buy">
+              <div class="qty" role="group" aria-label="Quantity">
+                <button type="button" data-qty="-1" aria-label="Decrease quantity"><svg class="icon"><use href="#i-minus"/></svg></button>
+                <input type="text" inputmode="numeric" value="1" aria-label="Quantity" data-qty-input readonly>
+                <button type="button" data-qty="1" aria-label="Increase quantity"><svg class="icon"><use href="#i-plus"/></svg></button>
+              </div>
+              <button type="submit" class="btn btn--lg pdp__add" data-add>Add to bag · <span data-add-price>$189</span></button>
+              <button type="button" class="icon-btn icon-btn--bordered pdp__wish" data-wish="waxed-field-jacket" aria-pressed="false" aria-label="Save to wishlist"><svg class="icon"><use href="#i-heart"/></svg></button>
+            </div>
+          </form>
+
+          <ul class="pdp__perks">
+            <li><svg class="icon"><use href="#i-truck"/></svg><span><strong>Arrives Tue 9 – Thu 11 Dec</strong><br><span class="muted">Order in the next <span class="num">4 h 12 min</span>. Free standard shipping over $150.</span></span></li>
+            <li><svg class="icon"><use href="#i-returns"/></svg><span><strong>Free 30-day returns</strong><br><span class="muted">Prepaid label in the box. Exchanges ship before we receive your return.</span></span></li>
+            <li><svg class="icon"><use href="#i-store"/></svg><span><strong>In stock at Tanner Row</strong><br><span class="muted">Reserve online, pick up in 2 hours. <a class="link" href="about.html#stores">Check other stores</a></span></span></li>
+          </ul>
+
+          <div class="accordion pdp__accordion">
+            <details class="accordion__item" open>
+              <summary>Details &amp; materials <span class="accordion__icon"></span></summary>
+              <div class="accordion__panel">
+                <ul class="pdp__bullets">
+                  <li>6oz British waxed cotton shell, brushed cotton flannel lining</li>
+                  <li>Four bellows pockets with storm flaps, two hand-warmer pockets</li>
+                  <li>Two-way brass zip under a snap placket; corduroy-lined collar</li>
+                  <li>Adjustable cuffs and an internal drawcord waist</li>
+                  <li>Cut and sewn in Porto, Portugal · Style no. <span class="num">SR-0842</span></li>
+                </ul>
+              </div>
+            </details>
+            <details class="accordion__item">
+              <summary>Size &amp; fit <span class="accordion__icon"></span></summary>
+              <div class="accordion__panel">
+                <p>Relaxed through the body with room for a mid-weight knit underneath. Hits at the hip. Sleeves are cut long so the cuff covers a glove.</p>
+                <div class="fit-scale" aria-label="Customers say this fits slightly large">
+                  <div class="fit-scale__track"><span class="fit-scale__dot" style="left:64%"></span></div>
+                  <div class="fit-scale__labels"><span>Runs small</span><span>True to size</span><span>Runs large</span></div>
+                </div>
+              </div>
+            </details>
+            <details class="accordion__item">
+              <summary>Care <span class="accordion__icon"></span></summary>
+              <div class="accordion__panel">
+                <p>Do not machine wash or dry clean — it strips the wax. Sponge with cold water and hang to dry. Rewax when the cloth starts to look dry; we sell tins, or send it to us and we’ll do it for $25.</p>
+              </div>
+            </details>
+            <details class="accordion__item">
+              <summary>Shipping &amp; returns <span class="accordion__icon"></span></summary>
+              <div class="accordion__panel">
+                <p>Standard (3–5 business days) is $6, free over $150. Express (1–2 business days) is $14. Returns are free within 30 days, unworn with tags attached. <a class="link" href="help.html#shipping">Full policy</a></p>
+              </div>
+            </details>
+          </div>
+
+          <div class="pdp__share">
+            <span class="small muted">Style no. <span class="num">SR-0842</span></span>
+            <button class="link small" data-share><svg class="icon icon--sm" style="display:inline;vertical-align:-3px"><use href="#i-share"/></svg> Share</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- COMPLETE THE LOOK ─────────────────────────────── -->
+    <section class="section section--rule pdp__section" aria-labelledby="pair-title">
+      <div class="container pair">
+        <div class="pair__intro">
+          <span class="eyebrow">Wear it with</span>
+          <h2 class="h1" id="pair-title">Complete the <em>look</em></h2>
+          <p class="lead">Three pieces our stylists reach for with the field jacket. Each one works on its own, too.</p>
+          <a class="link-arrow" href="shop.html">See the full edit <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+        </div>
+        <div class="product-grid pair__grid" style="--cols:3" data-products="ids:merino-crew-sweater,straight-leg-jean,canvas-daypack"></div>
+      </div>
+    </section>
+
+    <!-- REVIEWS ───────────────────────────────────────── -->
+    <section class="section section--rule" id="reviews" aria-labelledby="reviews-title">
+      <div class="container reviews">
+        <aside class="reviews__summary">
+          <span class="eyebrow">Reviews</span>
+          <h2 class="h1" id="reviews-title">What people <em>say</em></h2>
+
+          <div class="reviews__score">
+            <p class="display-l num">4.7</p>
+            <div>
+              <span class="stars stars--lg" style="--v:4.7" role="img" aria-label="4.7 out of 5 stars"></span>
+              <p class="small muted">Based on <span class="num">128</span> verified reviews</p>
+            </div>
+          </div>
+
+          <ul class="histogram" aria-label="Rating breakdown">
+            <li><span class="num">5</span><div class="progress"><div class="progress__bar" style="--p:75%"></div></div><span class="num muted">96</span></li>
+            <li><span class="num">4</span><div class="progress"><div class="progress__bar" style="--p:17%"></div></div><span class="num muted">22</span></li>
+            <li><span class="num">3</span><div class="progress"><div class="progress__bar" style="--p:5%"></div></div><span class="num muted">6</span></li>
+            <li><span class="num">2</span><div class="progress"><div class="progress__bar" style="--p:2%"></div></div><span class="num muted">3</span></li>
+            <li><span class="num">1</span><div class="progress"><div class="progress__bar" style="--p:1%"></div></div><span class="num muted">1</span></li>
+          </ul>
+
+          <div class="fit-scale" aria-label="Customers say this fits slightly large">
+            <p class="label muted mb-4">How it fits</p>
+            <div class="fit-scale__track"><span class="fit-scale__dot" style="left:64%"></span></div>
+            <div class="fit-scale__labels"><span>Runs small</span><span>True to size</span><span>Runs large</span></div>
+          </div>
+
+          <button class="btn btn--secondary btn--block mt-8" data-open="review-form">Write a review</button>
+        </aside>
+
+        <div class="reviews__list">
+          <div class="reviews__toolbar">
+            <div class="row row--wrap" style="gap:6px">
+              <button class="chip chip--sm is-active">All <sup class="num">128</sup></button>
+              <button class="chip chip--sm">With photos <sup class="num">14</sup></button>
+              <button class="chip chip--sm">5 stars</button>
+              <button class="chip chip--sm">Sizing</button>
+              <button class="chip chip--sm">Quality</button>
+            </div>
+            <select class="select select--bare" aria-label="Sort reviews">
+              <option>Most helpful</option><option>Newest</option><option>Highest rated</option><option>Lowest rated</option>
+            </select>
+          </div>
+
+          <article class="review">
+            <header class="review__head">
+              <span class="stars" style="--v:5" role="img" aria-label="5 out of 5 stars"></span>
+              <time class="small muted" datetime="2026-11-18">18 Nov 2026</time>
+            </header>
+            <h3 class="h4">Already looks like it’s mine</h3>
+            <p>Three months of daily wear and the wax has creased in exactly the places I move. Kept me dry through a properly wet week in Seattle. I sized down to a S on the advice here and it’s right with a jumper underneath.</p>
+            <footer class="review__foot">
+              <span><strong>Hannah R.</strong> <span class="status status--success">Verified buyer</span></span>
+              <span class="small muted">Bought: Olive, S · Height 5′7″ · Fit: slightly large</span>
+              <span class="review__helpful small"><span class="muted">Helpful?</span> <button class="link">Yes (24)</button> <button class="link">No (1)</button></span>
+            </footer>
+          </article>
+
+          <article class="review">
+            <header class="review__head">
+              <span class="stars" style="--v:5" role="img" aria-label="5 out of 5 stars"></span>
+              <time class="small muted" datetime="2026-11-02">2 Nov 2026</time>
+            </header>
+            <h3 class="h4">The pockets alone are worth it</h3>
+            <p>Phone, keys, dog bags, a paperback. Everything has a place and nothing bulges. The flannel lining is warmer than I expected — I’ve not needed a proper coat yet this year.</p>
+            <div class="review__photos">
+              <span class="media media--1x1"><img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=200&h=200&q=70&crop=focalpoint&fp-x=0.6&fp-y=0.55&fp-z=2.6" alt="Customer photo: pocket detail" loading="lazy"></span>
+              <span class="media media--1x1"><img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=200&h=200&q=70&crop=focalpoint&fp-x=0.45&fp-y=0.3&fp-z=2.2" alt="Customer photo: collar detail" loading="lazy"></span>
+            </div>
+            <footer class="review__foot">
+              <span><strong>Priya M.</strong> <span class="status status--success">Verified buyer</span></span>
+              <span class="small muted">Bought: Olive, M · Height 5′5″ · Fit: true to size</span>
+              <span class="review__helpful small"><span class="muted">Helpful?</span> <button class="link">Yes (17)</button> <button class="link">No (0)</button></span>
+            </footer>
+          </article>
+
+          <article class="review">
+            <header class="review__head">
+              <span class="stars" style="--v:4" role="img" aria-label="4 out of 5 stars"></span>
+              <time class="small muted" datetime="2026-10-21">21 Oct 2026</time>
+            </header>
+            <h3 class="h4">Lovely jacket, size down</h3>
+            <p>Beautifully made and the colour is exactly as pictured. It does run big — I exchanged the M for a S, which took four days door to door. Knocking off a star only because the wax smell took a week to fade.</p>
+            <footer class="review__foot">
+              <span><strong>Daniel K.</strong> <span class="status status--success">Verified buyer</span></span>
+              <span class="small muted">Bought: Camel, S · Height 5′10″ · Fit: runs large</span>
+              <span class="review__helpful small"><span class="muted">Helpful?</span> <button class="link">Yes (9)</button> <button class="link">No (2)</button></span>
+            </footer>
+            <div class="review__reply">
+              <p class="label">Reply from Sorrel</p>
+              <p class="small">Thanks Daniel — glad the exchange was quick. The wax scent is natural beeswax and fades fastest if you hang the jacket somewhere airy for a few days.</p>
+            </div>
+          </article>
+
+          <div class="reviews__more">
+            <p class="small muted">Showing <span class="num">3</span> of <span class="num">128</span> reviews</p>
+            <button class="btn btn--secondary">Show more reviews</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATED ───────────────────────────────────────── -->
+    <section class="section section--rule" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__title">
+            <span class="eyebrow">More like this</span>
+            <h2 class="h1" id="related-title">You may also <em>like</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <div class="rail-nav">
+              <button class="icon-btn icon-btn--bordered" data-rail="#related-rail" data-dir="-1" aria-label="Previous"><svg class="icon"><use href="#i-arrow-left"/></svg></button>
+              <button class="icon-btn icon-btn--bordered" data-rail="#related-rail" data-dir="1" aria-label="Next"><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="rail" style="--per:4" id="related-rail" data-related></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky add-to-bag (appears once the main button scrolls out of view) -->
+  <div class="buybar" data-buybar aria-hidden="true">
+    <div class="container buybar__inner">
+      <div class="buybar__product">
+        <span class="media media--4x5"><img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=96&h=120&q=70" alt="" data-buybar-img></span>
+        <div><p class="buybar__name" data-bind="name">Waxed Field Jacket</p><p class="small muted"><span data-buybar-variant>Olive</span> · <span data-bind="priceText">$189</span></p></div>
+      </div>
+      <div class="buybar__actions">
+        <select class="select buybar__size" aria-label="Size" data-buybar-size></select>
+        <button class="btn" data-buybar-add>Add to bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Size guide -->
+  <div class="modal" id="size-guide" role="dialog" aria-modal="true" aria-labelledby="sg-title" style="--modal-w: 760px">
+    <div class="scrim" data-close></div>
+    <div class="modal__dialog">
+      <div class="modal__head">
+        <h2 class="h3" id="sg-title">Size guide — Outerwear</h2>
+        <button class="icon-btn" data-close data-autofocus aria-label="Close size guide"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal__body">
+        <div class="row row--between row--wrap mb-6">
+          <div class="tabs tabs--bare" data-tabs="#size-guide" role="tablist">
+            <button class="tab" role="tab" aria-selected="true" data-tab="chart">Size chart</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="measure">How to measure</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="convert">International</button>
+          </div>
+          <div class="segmented" role="group" aria-label="Units" data-units>
+            <button aria-pressed="true" data-unit="in">in</button>
+            <button aria-pressed="false" data-unit="cm">cm</button>
+          </div>
+        </div>
+
+        <div data-tab-panel="chart">
+          <div class="table-scroll">
+            <table class="table" data-size-table>
+              <thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Hip</th><th>Sleeve</th><th>Length</th></tr></thead>
+              <tbody>
+                <tr><td><strong>XS</strong></td><td data-in="32–34">32–34</td><td data-in="25–27">25–27</td><td data-in="34–36">34–36</td><td data-in="30.5">30.5</td><td data-in="25">25</td></tr>
+                <tr><td><strong>S</strong></td><td data-in="34–36">34–36</td><td data-in="27–29">27–29</td><td data-in="36–38">36–38</td><td data-in="31">31</td><td data-in="25.5">25.5</td></tr>
+                <tr><td><strong>M</strong></td><td data-in="36–38">36–38</td><td data-in="29–31">29–31</td><td data-in="38–40">38–40</td><td data-in="31.5">31.5</td><td data-in="26">26</td></tr>
+                <tr><td><strong>L</strong></td><td data-in="38–41">38–41</td><td data-in="31–34">31–34</td><td data-in="40–43">40–43</td><td data-in="32">32</td><td data-in="26.5">26.5</td></tr>
+                <tr><td><strong>XL</strong></td><td data-in="41–44">41–44</td><td data-in="34–37">34–37</td><td data-in="43–46">43–46</td><td data-in="32.5">32.5</td><td data-in="27">27</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="alert mt-6"><svg class="icon"><use href="#i-info"/></svg><p><strong>This style runs slightly large.</strong> If you’re between sizes, or like a closer fit, take the smaller one.</p></div>
+        </div>
+
+        <div data-tab-panel="measure" hidden>
+          <ol class="measure">
+            <li><span class="index">01</span><div><h3 class="h5">Chest</h3><p class="muted">Measure around the fullest part, keeping the tape level under your arms.</p></div></li>
+            <li><span class="index">02</span><div><h3 class="h5">Waist</h3><p class="muted">Measure around your natural waistline — the narrowest part of your torso.</p></div></li>
+            <li><span class="index">03</span><div><h3 class="h5">Hip</h3><p class="muted">Stand with feet together and measure around the fullest part of your hips.</p></div></li>
+            <li><span class="index">04</span><div><h3 class="h5">Sleeve</h3><p class="muted">From the centre back of your neck, across the shoulder and down to the wrist.</p></div></li>
+          </ol>
+        </div>
+
+        <div data-tab-panel="convert" hidden>
+          <div class="table-scroll">
+            <table class="table">
+              <thead><tr><th>Sorrel</th><th>US</th><th>UK</th><th>EU</th><th>JP</th></tr></thead>
+              <tbody>
+                <tr><td><strong>XS</strong></td><td>0–2</td><td>4–6</td><td>32–34</td><td>5–7</td></tr>
+                <tr><td><strong>S</strong></td><td>4–6</td><td>8–10</td><td>36–38</td><td>9–11</td></tr>
+                <tr><td><strong>M</strong></td><td>8–10</td><td>12–14</td><td>40–42</td><td>13–15</td></tr>
+                <tr><td><strong>L</strong></td><td>12–14</td><td>16–18</td><td>44–46</td><td>17–19</td></tr>
+                <tr><td><strong>XL</strong></td><td>16–18</td><td>20–22</td><td>48–50</td><td>21–23</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="small muted mt-6">Still not sure? <a class="link" href="help.html">Chat with our fit team</a> — we reply within a few minutes, 9–6 PT.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image zoom -->
+  <div class="modal modal--zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Zoomed product image">
+    <div class="scrim" data-close></div>
+    <div class="modal__dialog">
+      <button class="icon-btn icon-btn--solid zoom__close" data-close data-autofocus aria-label="Close zoom"><svg class="icon"><use href="#i-close"/></svg></button>
+      <img src="" alt="" data-zoom-img>
+    </div>
+  </div>
+
+  <!-- Write a review -->
+  <div class="modal" id="review-form" role="dialog" aria-modal="true" aria-labelledby="rf-title" style="--modal-w: 560px">
+    <div class="scrim" data-close></div>
+    <div class="modal__dialog">
+      <div class="modal__head">
+        <h2 class="h3" id="rf-title">Write a review</h2>
+        <button class="icon-btn" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <form class="modal__body stack stack-6" data-demo-form="Thanks — your review will appear once it’s been checked.">
+        <fieldset>
+          <legend class="field__label mb-4">Overall rating</legend>
+          <div class="rate" role="radiogroup" aria-label="Overall rating">
+            <label><input class="visually-hidden" type="radio" name="rating" value="5" checked><span>★</span></label>
+            <label><input class="visually-hidden" type="radio" name="rating" value="4"><span>★</span></label>
+            <label><input class="visually-hidden" type="radio" name="rating" value="3"><span>★</span></label>
+            <label><input class="visually-hidden" type="radio" name="rating" value="2"><span>★</span></label>
+            <label><input class="visually-hidden" type="radio" name="rating" value="1"><span>★</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label class="field__label" for="rf-fit">How did it fit?</label>
+          <select class="select" id="rf-fit"><option>True to size</option><option>Runs small</option><option>Runs large</option></select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="rf-headline">Headline</label>
+          <input class="input" id="rf-headline" required placeholder="Sum it up in a few words">
+          <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Add a short headline.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="rf-body">Your review</label>
+          <textarea class="textarea" id="rf-body" required placeholder="What did you like? How does it wear?"></textarea>
+          <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Tell us a little about it.</p>
+        </div>
+        <div class="row" style="justify-content:flex-end">
+          <button type="button" class="btn btn--ghost" data-close>Cancel</button>
+          <button type="submit" class="btn">Submit review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div data-slot="footer"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/product.js"></script>
+</body>
+</html>

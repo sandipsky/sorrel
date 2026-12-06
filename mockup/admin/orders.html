@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders — Sorrel Admin</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body data-admin="orders">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="adm">
+    <aside class="adm-side" data-admin-nav></aside>
+    <div class="adm-scrim"></div>
+    <div class="adm__main">
+      <header class="adm-top" data-admin-top></header>
+      <main class="adm__page" id="main">
+        <div class="adm-head">
+          <div class="adm-head__title"><h1>Orders</h1></div>
+          <div class="adm-head__actions"><button class="btn btn--secondary" data-admin-toast="A blank order form would open here."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"/></svg> Create order</button></div>
+        </div>
+        <section class="adm-card">
+          <div class="adm-toolbar"><div class="tabs" role="tablist" data-tabs><button class="tab" role="tab" data-tab="all" aria-selected="true">All<sup class="num" data-count="all"></sup></button><button class="tab" role="tab" data-tab="unfulfilled" aria-selected="false">To fulfil<sup class="num" data-count="unfulfilled"></sup></button><button class="tab" role="tab" data-tab="unpaid" aria-selected="false">Unpaid<sup class="num" data-count="unpaid"></sup></button><button class="tab" role="tab" data-tab="shipped" aria-selected="false">Shipped<sup class="num" data-count="shipped"></sup></button><button class="tab" role="tab" data-tab="completed" aria-selected="false">Completed<sup class="num" data-count="completed"></sup></button><button class="tab" role="tab" data-tab="returns" aria-selected="false">Returns<sup class="num" data-count="returns"></sup></button></div></div>
+          <div class="adm-filter">
+            <label class="adm-search"><span class="visually-hidden">Filter this list</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Search by order number, name or email" data-list-search></label>
+            <button class="btn btn--secondary btn--sm" data-admin-toast="More filters would open in a drawer."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-filter"/></svg> Filters</button>
+            <button class="btn btn--ghost btn--sm" data-admin-toast="Export started. The CSV will be emailed to you."><svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"/></svg> Export</button>
+          </div>
+          <div class="adm-bulk" data-bulk hidden><strong><span data-bulk-count>0</span> selected</strong><button class="btn btn--sm" data-bulk-action="Mark as shipped">Mark as shipped</button><button class="btn btn--sm" data-bulk-action="Print packing slips">Print packing slips</button><button class="btn btn--sm" data-bulk-action="Archive">Archive</button></div>
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead><tr><th class="adm-table__check"><label class="check"><input type="checkbox" data-select-all><span class="visually-hidden">Select all</span></label></th><th>Order</th><th>Date</th><th>Customer</th><th>Payment</th><th>Fulfilment</th><th>Items</th><th class="text-right">Total</th></tr></thead>
+              <tbody data-rows></tbody>
+            </table>
+          </div>
+          <div class="adm-card__foot"><span>Showing <span data-count="shown"></span> orders</span>
+            <nav class="pagination" aria-label="Pages"><a class="pagination__item" aria-disabled="true" href="#"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-left"/></svg></a><a class="pagination__item" aria-current="page" href="#">1</a><a class="pagination__item" href="#">2</a><a class="pagination__item" href="#">3</a><a class="pagination__item" href="#"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></nav>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

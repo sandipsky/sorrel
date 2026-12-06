@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help &amp; contact — Sorrel</title>
+  <meta name="description" content="Shipping, returns, sizing and payment answers — or talk to a person. We reply within a few minutes, 9–6 PT.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/static.css">
+</head>
+<body data-page="help">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-slot="header"></div>
+
+  <main id="main">
+    <section class="container help-hero">
+      <span class="eyebrow eyebrow--plain">Help centre</span>
+      <h1 class="display-l">How can we <em>help?</em></h1>
+      <form class="help-search" role="search" data-demo-form="Search would filter the answers below.">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <label class="visually-hidden" for="help-q">Search help articles</label>
+        <input class="input" id="help-q" type="search" placeholder="Try “return a gift” or “change my address”">
+      </form>
+      <div class="help-popular">
+        <a class="chip chip--sm" href="#returns">Start a return</a>
+        <a class="chip chip--sm" href="account.html#orders">Track my order</a>
+        <a class="chip chip--sm" href="#sizing">Find my size</a>
+        <a class="chip chip--sm" href="#shipping">Delivery times</a>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="topics" aria-label="Help topics">
+        <a class="topic" href="#shipping"><svg class="icon icon--xl"><use href="#i-truck"/></svg><h2 class="h4">Orders &amp; delivery</h2><p>Tracking, delivery times and changing an order</p></a>
+        <a class="topic" href="#returns"><svg class="icon icon--xl"><use href="#i-returns"/></svg><h2 class="h4">Returns &amp; exchanges</h2><p>Free for 30 days — here’s how it works</p></a>
+        <a class="topic" href="#sizing"><svg class="icon icon--xl"><use href="#i-ruler"/></svg><h2 class="h4">Sizing &amp; fit</h2><p>Size charts and how each piece is cut</p></a>
+        <a class="topic" href="#payments"><svg class="icon icon--xl"><use href="#i-card"/></svg><h2 class="h4">Payments</h2><p>Methods we accept, gift cards and refunds</p></a>
+      </nav>
+    </div>
+
+    <section class="section">
+      <div class="container faq">
+        <nav class="faq__nav" aria-label="FAQ sections">
+          <p class="label muted">On this page</p>
+          <a href="#shipping">Orders &amp; delivery</a>
+          <a href="#returns">Returns &amp; exchanges</a>
+          <a href="#sizing">Sizing &amp; fit</a>
+          <a href="#payments">Payments</a>
+          <a href="#contact">Contact us</a>
+        </nav>
+
+        <div class="faq__groups">
+          <section class="faq__group" id="shipping">
+            <h2 class="h2">Orders &amp; delivery</h2>
+            <div class="accordion accordion--lg">
+              <details class="accordion__item" open><summary>How long will my order take? <span class="accordion__icon"></span></summary><div class="accordion__panel"><p>Standard delivery takes 3–5 business days and is free over $150 ($6 otherwise). Express takes 1–2 business days for $14. Orders placed before 2pm PT leave the studio the same day.</p></div></details>
+              <details class="accordion__item"><summary>Can I change or cancel my order? <span class="accordion__icon"></span></summary><div class="accordion__panel"><p>Yes, for one hour after you place it — open the order in your account and choose Edit or Cancel. After that it’s already being packed, but you can return it for free.</p></div></details>
+              <details class="accordion__item"><summary>Do you ship internationally? <span class="accordion__icon"></span></summary><div class="accordion__panel"><p>We ship to the US, Canada, the UK, the EU and Australia. Duties and taxes are calculated at checkout so there’s nothing to pay on delivery.</p></div></details>
+              <details class="accordion__item"><summary>My tracking hasn’t updated <span class="accordion__icon"></span></summary><div class="accordion__panel"><p>Tracking can pause for up to 48 hours between hubs. If it’s been longer than that, message us with your order number and we’ll chase the courier.</p></div></details>
+            </div>
+          </section>
+
+          <section class="faq__group" id="returns">
+            <h2 class="h2">Returns &amp; exchanges</h2>
+            <div class="accordion accordion--lg">
+              <details class="accordion__item"><summary>What’s your returns policy? <span class="accordion__icon"></span></summary><div class="accordion__panel"><p>You have 30 days from delivery to return anything unworn with its tags. Returns are free — there’s a prepaid label in every box. Refunds reach your original payment method within 5 business days of the parcel arriving.</p></div></details>
+              <details class="accordion__item"><summary>How do exchanges work? <span class="accordion__icon"></span></summary><div class="accordion__panel"><p>Start an exchange from your order history and we ship the new size straight away — you don’t have to wait for the original to get back to us.</p></div></details>
+              <details class="accordion__item"><summary>Can I return a gift? <span class="accordion__icon"></span></summary><div class="accordion__panel"><p>Yes. Use the gift receipt code from the packing slip and we’ll issue store credit, so the person who bought it never needs to know.</p></div></details>
+            </div>
+          </section>
+
+          <section class="faq__group" id="sizing">
+            <h2 class="h2">Sizing &amp; fit</h2>
+            <div class="accordion accordion--lg">
+              <details class="accordion__item"><summary>How do I find my size? <span class="accordion__icon"></span></summary><div class="accordion__panel"><p>Every product page has a size guide next to the size selector with measurements in inches and centimetres, plus a note on how that specific piece runs. If you’re between sizes, the fit note tells you which way to go.</p></div></details>
+              <details class="accordion__item"><summary>Do your sizes run true? <span class="accordion__icon"></span></summary><div class="accordion__panel"><p>Mostly. Outerwear is cut generously to layer over knitwear; tees and shirts are true to size. The reviews on each page include what size people bought and how it fit.</p></div></details>
+            </div>
+          </section>
+
+          <section class="faq__group" id="payments">
+            <h2 class="h2">Payments</h2>
+            <div class="accordion accordion--lg">
+              <details class="accordion__item"><summary>Which payment methods do you accept? <span class="accordion__icon"></span></summary><div class="accordion__panel"><p>Visa, Mastercard, American Express, PayPal, Apple Pay and Google Pay, plus local wallets and cash on delivery in selected regions.</p></div></details>
+              <details class="accordion__item"><summary>Is my card information safe? <span class="accordion__icon"></span></summary><div class="accordion__panel"><p>Card details go directly to our payment provider over an encrypted connection. We never see or store your full card number.</p></div></details>
+              <details class="accordion__item"><summary>Why was my payment declined? <span class="accordion__icon"></span></summary><div class="accordion__panel"><p>Usually a mistyped number, an expired card or your bank asking for extra verification. You won’t have been charged. Try again, approve the payment in your banking app, or use a different method.</p></div></details>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rule" id="contact" aria-labelledby="ct-title">
+      <div class="container contact">
+        <div class="contact__intro">
+          <span class="eyebrow">Contact</span>
+          <h2 class="h1" id="ct-title">Talk to a <em>person</em></h2>
+          <p class="lead">A small team in Portland who know the clothes. No scripts, no bots.</p>
+          <ul class="contact__channels">
+            <li><svg class="icon"><use href="#i-chat"/></svg><span><strong>Live chat</strong><span class="small">Replies in a few minutes · 9–6 PT</span></span><button class="btn btn--secondary btn--sm">Start chat</button></li>
+            <li><svg class="icon"><use href="#i-mail"/></svg><span><strong>hello@sorrel.example</strong><span class="small">We answer within one working day</span></span><a class="link small" href="#">Email</a></li>
+            <li><svg class="icon"><use href="#i-phone"/></svg><span><strong>1-800-555-0142</strong><span class="small">Mon–Fri · 9–6 PT</span></span><a class="link small" href="#">Call</a></li>
+          </ul>
+        </div>
+
+        <form class="panel contact__form" data-demo-form="Thanks — we’ve got your message and will reply within a day." novalidate>
+          <h3 class="h3 mb-6">Send us a message</h3>
+          <div class="form-grid">
+            <div class="field"><label class="field__label" for="c-name">Name</label><input class="input" id="c-name" required autocomplete="name"><p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter your name.</p></div>
+            <div class="field"><label class="field__label" for="c-email">Email</label><input class="input" id="c-email" type="email" required autocomplete="email"><p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter a valid email address.</p></div>
+            <div class="field"><label class="field__label" for="c-topic">Topic</label><select class="select" id="c-topic"><option>An order</option><option>A return or exchange</option><option>Sizing advice</option><option>A repair</option><option>Something else</option></select></div>
+            <div class="field"><label class="field__label" for="c-order">Order number <span class="field__optional">Optional</span></label><input class="input" id="c-order" placeholder="SR-00000"></div>
+            <div class="field form-grid__full"><label class="field__label" for="c-msg">Message</label><textarea class="textarea" id="c-msg" required placeholder="Tell us what’s happening and we’ll take it from there."></textarea><p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Add a short message.</p></div>
+          </div>
+          <div class="row row--between row--wrap mt-6">
+            <p class="small muted">We’ll only use your email to reply.</p>
+            <button class="btn btn--lg" type="submit">Send message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

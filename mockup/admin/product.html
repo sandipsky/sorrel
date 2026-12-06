@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product — Sorrel Admin</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body data-admin="product">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="adm">
+    <aside class="adm-side" data-admin-nav></aside>
+    <div class="adm-scrim"></div>
+    <div class="adm__main">
+      <header class="adm-top" data-admin-top></header>
+      <main class="adm__page" id="main">
+        <a class="adm-back" href="products.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-left"/></svg> Products</a>
+        <div class="adm-head">
+          <div class="adm-head__title"><h1><span data-p="name">Product</span></h1><span class="status status--success">Active</span></div>
+          <div class="adm-head__actions"><a class="btn btn--ghost" data-p="view" href="../product.html" target="_blank" rel="noopener"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-eye"/></svg> View in store</a><button class="btn btn--secondary" data-admin-toast="Product duplicated as a draft.">Duplicate</button></div>
+        </div>
+        <div class="adm-cols">
+          <div>
+            <section class="adm-card">
+            <div class="adm-card__head"><div><h2>Details</h2></div></div>
+            <div class="adm-card__body"><div class="adm-stack adm-stack--tight"><label class="field "><span class="field__label">Title</span><input class="input" data-p="name"></label><label class="field "><span class="field__label">Description</span><textarea class="textarea" rows="5">A four-pocket field jacket in British waxed cotton, lined in brushed flannel. It shrugs off rain, softens with wear and takes on creases that are entirely your own.</textarea><span class="field__hint">Shown under the price on the product page. Keep it to two or three sentences.</span></label><div class="adm-form-grid"><label class="field "><span class="field__label">Materials</span><input class="input" value="100% waxed cotton shell, brushed cotton lining"></label><label class="field "><span class="field__label">Care</span><input class="input" value="Wipe clean. Rewax every two winters."></label></div></div></div>
+          </section>
+            <section class="adm-card">
+            <div class="adm-card__head"><div><h2>Media</h2><p>Drag to reorder. The first image is the cover; the second shows on hover in listings.</p></div></div>
+            <div class="adm-card__body"><div class="adm-media" data-p="media"></div></div>
+          </section>
+            <section class="adm-card">
+            <div class="adm-card__head"><div><h2>Pricing</h2></div></div>
+            <div class="adm-card__body"><div class="adm-form-grid"><label class="field "><span class="field__label">Price</span><input class="input num" type="number" data-p="price"></label><label class="field "><span class="field__label">Compare-at price<span class="field__optional">Optional</span></span><input class="input num" type="number" data-p="compare" placeholder="—"><span class="field__hint">Fill this in to show the product as on sale.</span></label><label class="field "><span class="field__label">Cost per item</span><input class="input num" type="number" data-p="cost"><span class="field__hint">Customers never see this.</span></label><div class="field"><span class="field__label">Margin</span><p class="input" style="display:flex;align-items:center;background:var(--surface-sunken);border-color:transparent" data-p="margin">—</p></div></div></div>
+          </section>
+            <section class="adm-card">
+            <div class="adm-card__head"><div><h2>Variants</h2><p><span data-p="variant-count"></span> variants from colour × size</p></div><button type="button" class="btn btn--secondary btn--sm" data-admin-toast="An option editor would open here.">Edit options</button></div>
+            <div class="adm-card__body adm-card__body--flush"><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Colour</th><th>Size</th><th>SKU</th><th>Price</th><th>In stock</th></tr></thead><tbody data-p="variants"></tbody></table></div></div>
+          </section>
+            <section class="adm-card">
+            <div class="adm-card__head"><div><h2>Search engine listing</h2></div></div>
+            <div class="adm-card__body"><div class="adm-stack adm-stack--tight"><label class="field "><span class="field__label">Page title</span><input class="input" value="Waxed Field Jacket — Sorrel"><span class="field__hint">55 of 60 characters used</span></label><label class="field "><span class="field__label">Meta description</span><textarea class="textarea" rows="2">A four-pocket field jacket in British waxed cotton, lined in brushed flannel. Free shipping over $150 and free repairs for life.</textarea></label><label class="field "><span class="field__label">URL handle</span><input class="input adm-code" data-p="slug"><span class="field__hint">sorrel.example/products/…</span></label></div></div>
+          </section>
+          </div>
+          <div>
+            <section class="adm-card">
+            <div class="adm-card__head"><div><h2>Status</h2></div></div>
+            <div class="adm-card__body"><div class="adm-stack adm-stack--tight"><label class="field "><span class="field__label">Visibility</span><select class="select"><option>Active — visible in the store</option><option>Draft — hidden</option><option>Archived</option></select></label><label class="field "><span class="field__label">Publish on<span class="field__optional">Optional</span></span><input class="input" type="date" value="2026-12-06"></label></div></div>
+          </section>
+            <section class="adm-card">
+            <div class="adm-card__head"><div><h2>Organisation</h2></div></div>
+            <div class="adm-card__body"><div class="adm-stack adm-stack--tight"><label class="field "><span class="field__label">Category</span><select class="select" data-p="category"></select></label><label class="field "><span class="field__label">Department</span><select class="select" data-p="gender"><option value="women">Women</option><option value="men">Men</option><option value="unisex">Unisex</option></select></label><label class="field "><span class="field__label">Collections</span><input class="input" value="The Autumn Edit, Workwear"><span class="field__hint">Separate with commas</span></label><label class="field "><span class="field__label">Badge</span><select class="select"><option>Automatic (New, Sale, Low stock)</option><option>Bestseller</option><option>None</option></select></label></div></div>
+          </section>
+            <section class="adm-card">
+            <div class="adm-card__head"><div><h2>Fit guidance</h2></div></div>
+            <div class="adm-card__body"><div class="adm-stack adm-stack--tight"><label class="field "><span class="field__label">Fit</span><select class="select"><option>Runs small</option><option>True to size</option><option selected>Runs slightly large</option><option>Runs large</option></select></label><label class="field "><span class="field__label">Model note</span><input class="input" value="Model is 5′9″ (175 cm) and wears a S."></label></div></div>
+          </section>
+          </div>
+        </div>
+        <div class="adm-savebar"><p>Unsaved changes</p><a class="btn btn--ghost" href="products.html">Discard</a><button class="btn" data-admin-save-btn="Product saved.">Save product</button></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

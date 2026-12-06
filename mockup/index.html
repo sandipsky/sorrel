@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorrel — Considered clothing for the slow season</title>
+  <meta name="description" content="Wool, waxed cotton and heavyweight knits. Designed in small runs and made to be worn for years.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-slot="header"></div>
+
+  <main id="main">
+
+    <!-- HERO ─────────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__frame">
+        <img class="hero__img" src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=2000&h=1100&q=76" alt="A rail of coats and knitwear in a quiet shop interior" width="2000" height="1100" fetchpriority="high">
+        <div class="hero__body">
+          <span class="eyebrow eyebrow--plain">New in store</span>
+          <h1 class="display-l" id="hero-title">The Autumn Collection</h1>
+          <p class="hero__lead">Wool, waxed cotton and heavyweight knits in the colours of late October. Cut in small runs, made to be worn for years.</p>
+          <a class="btn btn--inverse btn--lg" href="shop.html?sort=new">Shop now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- AS SEEN IN ───────────────────────────────────────── -->
+    <section class="press" aria-label="As featured in">
+      <ul class="press__list">
+        <li class="press__item press__item--serif">Hemline</li>
+        <li class="press__item press__item--wide">NORTHBOUND</li>
+        <li class="press__item press__item--italic">The Weekender</li>
+        <li class="press__item press__item--mono">ATELIER/26</li>
+        <li class="press__item press__item--serif">Slow Journal</li>
+        <li class="press__item press__item--wide">KILN &amp; CO</li>
+      </ul>
+    </section>
+
+    <!-- TRENDING ─────────────────────────────────────────── -->
+    <section class="section section--flush-bottom" aria-labelledby="trend-title">
+      <div class="container">
+        <div class="home-head">
+          <span class="eyebrow eyebrow--plain">Popular products</span>
+          <h2 class="h1" id="trend-title">Trending now</h2>
+        </div>
+        <div class="product-grid" style="--cols:4" data-products="new" data-limit="4"></div>
+      </div>
+    </section>
+
+    <!-- BEST SELLING ─────────────────────────────────────── -->
+    <section class="section" aria-labelledby="best-title">
+      <div class="container">
+        <div class="home-head">
+          <span class="eyebrow eyebrow--plain">Shop</span>
+          <h2 class="h1" id="best-title">Best selling</h2>
+        </div>
+        <div class="product-grid" style="--cols:4" data-products="best" data-limit="4"></div>
+        <p class="home-more"><a class="btn btn--secondary" href="shop.html">View all products</a></p>
+      </div>
+    </section>
+
+    <!-- COLLECTION BANNER ────────────────────────────────── -->
+    <section class="banner" aria-labelledby="banner-title">
+      <img class="banner__img" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=2000&h=900&q=74" alt="A rail of cream, oatmeal and rust knitwear" loading="lazy" width="2000" height="900">
+      <div class="container banner__body">
+        <span class="eyebrow eyebrow--plain">New collection</span>
+        <h2 class="h1" id="banner-title">Knitwear that gets better with age</h2>
+        <p>Spun from traceable merino and lambswool, knitted by a family mill outside Porto.</p>
+        <a class="btn btn--inverse btn--lg" href="shop.html?category=Knitwear">Shop now</a>
+      </div>
+    </section>
+
+    <!-- REVIEWS ──────────────────────────────────────────── -->
+    <section class="section" aria-label="Customer reviews">
+      <div class="container voices">
+        <figure class="voices__lead">
+          <figcaption class="eyebrow eyebrow--plain">Hannah R. — Seattle</figcaption>
+          <blockquote class="h1">“The field jacket is the best thing I’ve bought in years. Three months in and it already looks like it’s mine.”</blockquote>
+        </figure>
+        <ul class="voices__list">
+          <li>
+            <span class="stars" style="--v:5" role="img" aria-label="5 out of 5 stars"></span>
+            <p>Heavier than I expected, in a good way. The sleeves are the right length for once and the wool hasn’t pilled after a full winter.</p>
+            <span class="eyebrow eyebrow--plain">James O. — Merino Crew</span>
+          </li>
+          <li>
+            <span class="stars" style="--v:5" role="img" aria-label="5 out of 5 stars"></span>
+            <p>Ordered two sizes, sent one back with the free label, refund in three days. The trench itself is beautifully cut.</p>
+            <span class="eyebrow eyebrow--plain">Priya S. — Belted Wool Trench</span>
+          </li>
+          <li>
+            <span class="stars" style="--v:4" role="img" aria-label="4 out of 5 stars"></span>
+            <p>A button came loose after a year. They repaired it for nothing and sent it back inside a week. That’s why I keep buying here.</p>
+            <span class="eyebrow eyebrow--plain">Daniel K. — Camden Wool Blazer</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROMO TILES ──────────────────────────────────────── -->
+    <section class="section section--flush-top" aria-label="Collections">
+      <div class="container tiles">
+        <a class="tile" href="shop.html?gender=women">
+          <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1100&h=800&q=74" alt="" loading="lazy" width="1100" height="800">
+          <div class="tile__body">
+            <span class="eyebrow eyebrow--plain">New collections</span>
+            <h2 class="h1">Coats for the cold months</h2>
+            <p>Find your layer.</p>
+            <span class="btn btn--inverse">Shop women</span>
+          </div>
+        </a>
+        <a class="tile" href="shop.html?gender=men">
+          <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1100&h=800&q=74" alt="" loading="lazy" width="1100" height="800">
+          <div class="tile__body">
+            <span class="eyebrow eyebrow--plain">New collections</span>
+            <h2 class="h1">Soft tailoring, undone</h2>
+            <p>Find your layer.</p>
+            <span class="btn btn--inverse">Shop men</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US ────────────────────────────────────── -->
+    <section class="section section--flush-top" aria-labelledby="why-title">
+      <div class="container why">
+        <h2 class="eyebrow eyebrow--plain" id="why-title">Why choose us</h2>
+        <ul class="why__list">
+          <li><span class="why__icon"><svg class="icon icon--sm"><use href="#i-truck"/></svg></span><div><h3 class="h4">Fast delivery</h3><p class="muted">Orders placed before 2pm leave the same day. Most arrive in two to four working days.</p></div></li>
+          <li><span class="why__icon"><svg class="icon icon--sm"><use href="#i-package"/></svg></span><div><h3 class="h4">Free shipping</h3><p class="muted">Standard shipping is free on every order over $150, with tracking all the way.</p></div></li>
+          <li><span class="why__icon"><svg class="icon icon--sm"><use href="#i-returns"/></svg></span><div><h3 class="h4">Easy returns</h3><p class="muted">Thirty days to decide, with a free returns label in the box. Try it at home, properly.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

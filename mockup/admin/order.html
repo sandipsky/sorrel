@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order — Sorrel Admin</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body data-admin="order">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="adm">
+    <aside class="adm-side" data-admin-nav></aside>
+    <div class="adm-scrim"></div>
+    <div class="adm__main">
+      <header class="adm-top" data-admin-top></header>
+      <main class="adm__page" id="main">
+        <a class="adm-back" href="orders.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-left"/></svg> Orders</a>
+        <div class="adm-head">
+          <div class="adm-head__title"><h1>Order <span data-o="number">#48231</span></h1><span data-o="payment"></span><span data-o="fulfilment"></span><p class="adm-head__sub">Placed <span data-o="date"></span> on the online store</p></div>
+          <div class="adm-head__actions"><button class="btn btn--ghost" data-admin-toast="The packing slip would open in a print view.">Print</button></div>
+        </div>
+        <div class="adm-cols">
+          <div>
+            <section class="adm-card">
+              <div class="adm-card__head"><div><h2>Status: <span data-o="stage"></span></h2><p data-o="stage-text"></p></div><button class="btn btn--ghost btn--sm" data-reset hidden>Reset</button></div>
+              <div class="adm-card__body">
+                <div class="adm-tracks">
+                  <div><h3>Payment</h3><ol class="adm-track" data-track="payment"></ol></div>
+                  <div><h3>Fulfilment</h3><ol class="adm-track" data-track="fulfilment"></ol></div>
+                </div>
+              </div>
+              <ul class="adm-rows adm-rows--top" data-actions></ul>
+            </section>
+            <section class="adm-card">
+              <div class="adm-card__head"><div><h2>Items</h2><p><span data-o="count"></span> · ships by <span data-o="method"></span></p></div></div>
+              <ul class="adm-list" data-o="items"></ul>
+              
+            </section>
+            <section class="adm-card">
+            <div class="adm-card__head"><div><h2>Payment</h2><p>Visa ending 4242 · authorised and captured</p></div></div>
+            <div class="adm-card__body"><dl class="adm-dl"><div><dt>Subtotal</dt><dd class="num" data-o="subtotal"></dd></div><div><dt>Shipping · <span data-o="method"></span></dt><dd class="num" data-o="shipping"></dd></div><div><dt>Tax</dt><dd class="num" data-o="tax"></dd></div><div class="total"><dt>Total</dt><dd class="num" data-o="total"></dd></div></dl></div>
+          </section>
+            <section class="adm-card">
+            <div class="adm-card__head"><div><h2>Timeline</h2></div></div>
+            <div class="adm-card__body"><ol class="adm-timeline" data-timeline><li><b>Payment captured</b><span>Card ending 4242, verified by the bank</span><time>6 Dec, 13:43</time></li><li><b>Confirmation email sent</b><span>To the customer</span><time>6 Dec, 13:42</time></li><li><b>Order placed</b><span>Online store, guest checkout</span><time>6 Dec, 13:42</time></li></ol><label class="field mt-6"><span class="field__label">Add a note</span><textarea class="textarea" rows="2" placeholder="Only staff can see notes"></textarea></label><p class="mt-3"><button class="btn btn--secondary btn--sm" data-admin-toast="Note added to the timeline.">Add note</button></p></div>
+          </section>
+          </div>
+          <div>
+            <section class="adm-card">
+            <div class="adm-card__head"><div><h2>Customer</h2></div><a class="link" href="customers.html">View</a></div>
+            <div class="adm-card__body"><div class="adm-kv"><div class="adm-person" data-o="customer"></div><div><h3>Contact</h3><p data-o="email"></p><p class="muted">(503) 555-0142</p></div><div><h3>Ship to</h3><address><span data-o="name"></span><br>2218 NW Kearney Street, Apt 4B<br><span data-o="city"></span> 97210<br>United States</address></div><div><h3>Bill to</h3><p class="muted">Same as shipping address</p></div></div></div>
+          </section>
+            <section class="adm-card">
+            <div class="adm-card__head"><div><h2>Tags</h2></div></div>
+            <div class="adm-card__body"><div class="row row--wrap" style="gap:var(--sp-2)"><span class="chip chip--sm">First order</span><span class="chip chip--sm">Gift wrap</span><button class="chip chip--sm" data-admin-toast="A tag picker would open here."><svg class="icon " aria-hidden="true"><use href="#i-plus"/></svg> Add</button></div></div>
+          </section>
+            <section class="adm-card">
+            <div class="adm-card__head"><div><h2>Risk</h2></div></div>
+            <div class="adm-card__body"><p class="notice"><span class="notice__dot"></span>Low risk</p><p class="muted mt-3">The card passed bank verification and the billing and shipping addresses match.</p></div>
+          </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal" id="refund-modal" role="dialog" aria-modal="true" aria-labelledby="refund-title" style="--modal-w: 480px">
+    <div class="scrim" data-close></div>
+    <form class="modal__dialog" data-confirm="refund">
+      <div class="modal__head"><h2 class="h4" id="refund-title">Refund order <span data-o="number"></span></h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon " aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="modal__body stack">
+        <div class="alert alert--warning" role="note"><svg class="icon " aria-hidden="true"><use href="#i-alert"/></svg><div><p>Refunds can’t be undone. The money returns to the original payment method in 5–10 working days.</p></div></div>
+        <label class="field "><span class="field__label">Reason</span><select class="select"><option>Customer returned the items</option><option>Item damaged or faulty</option><option>Order cancelled before shipping</option><option>Other</option></select></label>
+        <label class="check"><input type="checkbox" checked><span>Put the items back into stock</span></label>
+        <label class="check"><input type="checkbox" checked><span>Email the customer a refund confirmation</span></label>
+        <dl class="adm-dl"><div class="total"><dt>Refund amount</dt><dd class="num" data-o="total"></dd></div></dl>
+      </div>
+      <div class="modal__foot"><button type="button" class="btn btn--ghost" data-close>Cancel</button><button class="btn btn--accent">Refund <span data-o="total"></span></button></div>
+    </form>
+  </div>
+  <div class="modal" id="ship-modal" role="dialog" aria-modal="true" aria-labelledby="ship-title" style="--modal-w: 480px">
+    <div class="scrim" data-close></div>
+    <form class="modal__dialog" data-confirm="ship">
+      <div class="modal__head"><h2 class="h4" id="ship-title">Mark as shipped</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon " aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="modal__body stack">
+        <label class="field"><span class="field__label">Carrier</span><select class="select" name="carrier"><option>UPS</option><option>USPS</option><option>FedEx</option><option>DHL</option></select></label>
+        <label class="field"><span class="field__label">Tracking number</span><input class="input adm-code" name="tracking" value="1Z 84A 2F0 03" data-autofocus></label>
+        <label class="check"><input type="checkbox" checked><span>Email the customer the tracking link</span></label>
+      </div>
+      <div class="modal__foot"><button type="button" class="btn btn--ghost" data-close>Not yet</button><button class="btn">Mark as shipped</button></div>
+    </form>
+  </div>
+
+  <div class="modal" id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-title" style="--modal-w: 480px">
+    <div class="scrim" data-close></div>
+    <form class="modal__dialog" data-confirm="cancel">
+      <div class="modal__head"><h2 class="h4" id="cancel-title">Cancel order <span data-o="number"></span>?</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon " aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="modal__body stack">
+        <div class="alert alert--warning" role="note"><svg class="icon " aria-hidden="true"><use href="#i-alert"/></svg><div><p>This can’t be undone. If the order is paid, the full amount is refunded. The items go back into stock.</p></div></div>
+        <label class="field"><span class="field__label">Reason</span><select class="select" name="reason"><option>Customer asked to cancel</option><option>Item out of stock</option><option>Suspected fraud</option><option>Other</option></select></label>
+        <label class="check"><input type="checkbox" checked><span>Email the customer a cancellation notice</span></label>
+      </div>
+      <div class="modal__foot"><button type="button" class="btn btn--ghost" data-close>Keep order</button><button class="btn btn--accent">Cancel order</button></div>
+    </form>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

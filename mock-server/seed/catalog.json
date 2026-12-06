@@ -1,0 +1,824 @@
+{
+ "config": {
+  "currency": "$",
+  "freeShippingThreshold": 150,
+  "shipping": {
+   "standard": 6,
+   "express": 14,
+   "pickup": 0
+  },
+  "taxRate": 0.08,
+  "promo": {
+   "WELCOME10": 0.1
+  }
+ },
+ "colors": {
+  "olive": {
+   "name": "Olive",
+   "hex": "#5f5b3c"
+  },
+  "camel": {
+   "name": "Camel",
+   "hex": "#b98a5e"
+  },
+  "ink": {
+   "name": "Ink",
+   "hex": "#1b1a16"
+  },
+  "rust": {
+   "name": "Rust",
+   "hex": "#b5552f"
+  },
+  "cream": {
+   "name": "Cream",
+   "hex": "#ece3d2"
+  },
+  "charcoal": {
+   "name": "Charcoal",
+   "hex": "#3b3b39"
+  },
+  "white": {
+   "name": "White",
+   "hex": "#ffffff"
+  },
+  "sage": {
+   "name": "Sage",
+   "hex": "#8a9a85"
+  },
+  "navy": {
+   "name": "Navy",
+   "hex": "#1f2a44"
+  },
+  "indigo": {
+   "name": "Indigo",
+   "hex": "#27344f"
+  },
+  "chambray": {
+   "name": "Chambray",
+   "hex": "#6f8cab"
+  },
+  "sky": {
+   "name": "Sky",
+   "hex": "#b9cfe0"
+  },
+  "blush": {
+   "name": "Blush",
+   "hex": "#e2b1a4"
+  },
+  "khaki": {
+   "name": "Khaki",
+   "hex": "#a39472"
+  },
+  "marigold": {
+   "name": "Marigold",
+   "hex": "#e2812b"
+  },
+  "grey": {
+   "name": "Grey marl",
+   "hex": "#a9a8a4"
+  },
+  "gold": {
+   "name": "Gold / Green",
+   "hex": "#c9a66b"
+  }
+ },
+ "categories": [
+  "Outerwear",
+  "Knitwear",
+  "Tops",
+  "Shirts & Blouses",
+  "Dresses",
+  "Trousers & Jeans",
+  "Skirts & Shorts",
+  "Accessories"
+ ],
+ "products": [
+  {
+   "slug": "waxed-field-jacket",
+   "name": "Waxed Field Jacket",
+   "category": "Outerwear",
+   "department": "women",
+   "price": 189,
+   "compareAt": null,
+   "badge": "New",
+   "colors": [
+    "olive",
+    "camel",
+    "ink"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [
+    "XS"
+   ],
+   "images": [
+    "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.3&fp-z=1.9",
+    "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.55&fp-z=2.7",
+    "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.25&fp-z=1.35"
+   ],
+   "rating": 4.7,
+   "reviews": 128
+  },
+  {
+   "slug": "belted-wool-trench",
+   "name": "Belted Wool Trench",
+   "category": "Outerwear",
+   "department": "women",
+   "price": 209,
+   "compareAt": 248,
+   "badge": "Sale",
+   "colors": [
+    "camel",
+    "ink"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.42&fp-z=2.1",
+    "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.6699999999999999&fp-z=2.9000000000000004",
+    "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.37&fp-z=1.35"
+   ],
+   "rating": 4.8,
+   "reviews": 86
+  },
+  {
+   "slug": "camden-wool-blazer",
+   "name": "Camden Wool Blazer",
+   "category": "Outerwear",
+   "department": "men",
+   "price": 220,
+   "compareAt": null,
+   "badge": "Bestseller",
+   "colors": [
+    "camel",
+    "charcoal"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [
+    "XL"
+   ],
+   "images": [
+    "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.3&fp-z=2.1",
+    "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.55&fp-z=2.9000000000000004",
+    "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.25&fp-z=1.35"
+   ],
+   "rating": 4.9,
+   "reviews": 214
+  },
+  {
+   "slug": "harbour-bomber",
+   "name": "Harbour Bomber",
+   "category": "Outerwear",
+   "department": "men",
+   "price": 165,
+   "compareAt": 195,
+   "badge": "Sale",
+   "colors": [
+    "rust",
+    "navy",
+    "olive"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.45&fp-y=0.45&fp-z=1.8",
+    "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5700000000000001&fp-y=0.7&fp-z=2.6",
+    "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.35&fp-y=0.4&fp-z=1.35"
+   ],
+   "rating": 4.5,
+   "reviews": 61
+  },
+  {
+   "slug": "open-knit-poncho",
+   "name": "Open-Knit Poncho",
+   "category": "Knitwear",
+   "department": "women",
+   "price": 98,
+   "compareAt": null,
+   "badge": null,
+   "colors": [
+    "cream"
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.45&fp-z=1.9",
+    "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.7&fp-z=2.7",
+    "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.4&fp-z=1.35"
+   ],
+   "rating": 4.4,
+   "reviews": 37
+  },
+  {
+   "slug": "merino-crew-sweater",
+   "name": "Merino Crew Sweater",
+   "category": "Knitwear",
+   "department": "women",
+   "price": 118,
+   "compareAt": null,
+   "badge": "New",
+   "colors": [
+    "marigold",
+    "cream",
+    "charcoal"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.45&fp-z=1.8",
+    "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.7&fp-z=2.6",
+    "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.4&fp-z=1.35"
+   ],
+   "rating": 4.6,
+   "reviews": 92
+  },
+  {
+   "slug": "shawl-collar-pullover",
+   "name": "Shawl Collar Pullover",
+   "category": "Knitwear",
+   "department": "men",
+   "price": 108,
+   "compareAt": 135,
+   "badge": "Sale",
+   "colors": [
+    "charcoal",
+    "navy"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [
+    "S"
+   ],
+   "images": [
+    "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.78&fp-z=1.9",
+    "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.9&fp-z=2.7",
+    "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.73&fp-z=1.35"
+   ],
+   "rating": 4.7,
+   "reviews": 58
+  },
+  {
+   "slug": "everyday-organic-tee",
+   "name": "Everyday Organic Tee",
+   "category": "Tops",
+   "department": "men",
+   "price": 38,
+   "compareAt": null,
+   "badge": "Bestseller",
+   "colors": [
+    "white",
+    "ink",
+    "sage"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.35&fp-z=1.8",
+    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.6&fp-z=2.6",
+    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.3&fp-z=1.35"
+   ],
+   "rating": 4.8,
+   "reviews": 412
+  },
+  {
+   "slug": "garment-dyed-tee",
+   "name": "Garment-Dyed Tee",
+   "category": "Tops",
+   "department": "women",
+   "price": 34,
+   "compareAt": 42,
+   "badge": "Sale",
+   "colors": [
+    "sage",
+    "cream",
+    "rust"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.6&fp-y=0.5&fp-z=1.6",
+    "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.72&fp-y=0.75&fp-z=2.4000000000000004",
+    "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.45&fp-z=1.35"
+   ],
+   "rating": 4.5,
+   "reviews": 77
+  },
+  {
+   "slug": "chambray-work-shirt",
+   "name": "Chambray Work Shirt",
+   "category": "Shirts & Blouses",
+   "department": "men",
+   "price": 88,
+   "compareAt": null,
+   "badge": null,
+   "colors": [
+    "chambray"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [
+    "XS"
+   ],
+   "images": [
+    "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.42&fp-z=1.9",
+    "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.6699999999999999&fp-z=2.7",
+    "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.37&fp-z=1.35"
+   ],
+   "rating": 4.6,
+   "reviews": 49
+  },
+  {
+   "slug": "washed-poplin-shirt",
+   "name": "Washed Poplin Shirt",
+   "category": "Shirts & Blouses",
+   "department": "men",
+   "price": 84,
+   "compareAt": null,
+   "badge": "New",
+   "colors": [
+    "sky",
+    "white"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1558171813-4c088753af8f?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1558171813-4c088753af8f?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.55&fp-y=0.3&fp-z=1.9",
+    "https://images.unsplash.com/photo-1558171813-4c088753af8f?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.67&fp-y=0.55&fp-z=2.7",
+    "https://images.unsplash.com/photo-1558171813-4c088753af8f?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.45000000000000007&fp-y=0.25&fp-z=1.35"
+   ],
+   "rating": 4.4,
+   "reviews": 23
+  },
+  {
+   "slug": "stripe-poplin-shirt",
+   "name": "Stripe Poplin Shirt",
+   "category": "Shirts & Blouses",
+   "department": "women",
+   "price": 79,
+   "compareAt": null,
+   "badge": null,
+   "colors": [
+    "ink",
+    "chambray"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [
+    "XL"
+   ],
+   "images": [
+    "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.3&fp-z=2",
+    "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.55&fp-z=2.8",
+    "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.25&fp-z=1.35"
+   ],
+   "rating": 4.3,
+   "reviews": 31
+  },
+  {
+   "slug": "tapered-utility-trouser",
+   "name": "Tapered Utility Trouser",
+   "category": "Trousers & Jeans",
+   "department": "men",
+   "price": 96,
+   "compareAt": null,
+   "badge": null,
+   "colors": [
+    "khaki",
+    "navy",
+    "ink"
+   ],
+   "sizes": [
+    "28",
+    "30",
+    "32",
+    "34",
+    "36"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.55&fp-z=1.7",
+    "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.8&fp-z=2.5",
+    "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.5&fp-z=1.35"
+   ],
+   "rating": 4.6,
+   "reviews": 104
+  },
+  {
+   "slug": "straight-leg-jean",
+   "name": "Straight-Leg Jean",
+   "category": "Trousers & Jeans",
+   "department": "men",
+   "price": 89,
+   "compareAt": 110,
+   "badge": "Sale",
+   "colors": [
+    "indigo",
+    "ink"
+   ],
+   "sizes": [
+    "28",
+    "30",
+    "32",
+    "34",
+    "36"
+   ],
+   "soldOut": [
+    "28"
+   ],
+   "images": [
+    "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.25&fp-z=2",
+    "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.5&fp-z=2.8",
+    "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.2&fp-z=1.35"
+   ],
+   "rating": 4.7,
+   "reviews": 139
+  },
+  {
+   "slug": "soft-cargo-trouser",
+   "name": "Soft Cargo Trouser",
+   "category": "Trousers & Jeans",
+   "department": "women",
+   "price": 85,
+   "compareAt": 110,
+   "badge": "Sale",
+   "colors": [
+    "blush",
+    "cream"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.3&fp-z=2",
+    "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.55&fp-z=2.8",
+    "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.25&fp-z=1.35"
+   ],
+   "rating": 4.2,
+   "reviews": 45
+  },
+  {
+   "slug": "denim-shirt-dress",
+   "name": "Denim Shirt Dress",
+   "category": "Dresses",
+   "department": "women",
+   "price": 124,
+   "compareAt": null,
+   "badge": null,
+   "colors": [
+    "chambray"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [
+    "L"
+   ],
+   "images": [
+    "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.3&fp-z=2",
+    "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.55&fp-z=2.8",
+    "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.25&fp-z=1.35"
+   ],
+   "rating": 4.6,
+   "reviews": 68
+  },
+  {
+   "slug": "pleated-midi-skirt",
+   "name": "Pleated Midi Skirt",
+   "category": "Skirts & Shorts",
+   "department": "women",
+   "price": 92,
+   "compareAt": null,
+   "badge": "New",
+   "colors": [
+    "blush",
+    "ink"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1577900232427-18219b9166a0?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1577900232427-18219b9166a0?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.75&fp-y=0.4&fp-z=1.6",
+    "https://images.unsplash.com/photo-1577900232427-18219b9166a0?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.87&fp-y=0.65&fp-z=2.4000000000000004",
+    "https://images.unsplash.com/photo-1577900232427-18219b9166a0?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.65&fp-y=0.35000000000000003&fp-z=1.35"
+   ],
+   "rating": 4.6,
+   "reviews": 37
+  },
+  {
+   "slug": "wrap-midi-skirt",
+   "name": "Wrap Midi Skirt",
+   "category": "Skirts & Shorts",
+   "department": "women",
+   "price": 86,
+   "compareAt": null,
+   "badge": null,
+   "colors": [
+    "cream",
+    "sage"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [
+    "XL"
+   ],
+   "images": [
+    "https://images.unsplash.com/photo-1592301933927-35b597393c0a?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1592301933927-35b597393c0a?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.65&fp-z=1.8",
+    "https://images.unsplash.com/photo-1592301933927-35b597393c0a?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.9&fp-z=2.6",
+    "https://images.unsplash.com/photo-1592301933927-35b597393c0a?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.6&fp-z=1.35"
+   ],
+   "rating": 4.5,
+   "reviews": 52
+  },
+  {
+   "slug": "box-pleat-mini-skirt",
+   "name": "Box-Pleat Mini Skirt",
+   "category": "Skirts & Shorts",
+   "department": "women",
+   "price": 58,
+   "compareAt": 72,
+   "badge": "Sale",
+   "colors": [
+    "ink"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.65&fp-z=1.8",
+    "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.9&fp-z=2.6",
+    "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.6&fp-z=1.35"
+   ],
+   "rating": 4.4,
+   "reviews": 29
+  },
+  {
+   "slug": "loopback-sweatshirt",
+   "name": "Loopback Sweatshirt",
+   "category": "Knitwear",
+   "department": "men",
+   "price": 62,
+   "compareAt": 78,
+   "badge": "Sale",
+   "colors": [
+    "white",
+    "charcoal",
+    "sage"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.4&fp-z=1.7",
+    "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.65&fp-z=2.5",
+    "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.35000000000000003&fp-z=1.35"
+   ],
+   "rating": 4.5,
+   "reviews": 156
+  },
+  {
+   "slug": "canvas-daypack",
+   "name": "Canvas Daypack",
+   "category": "Accessories",
+   "department": "unisex",
+   "price": 96,
+   "compareAt": 120,
+   "badge": "Sale",
+   "colors": [
+    "navy",
+    "olive"
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.55&fp-z=1.8",
+    "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.52&fp-y=0.8&fp-z=2.6",
+    "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.30000000000000004&fp-y=0.5&fp-z=1.35"
+   ],
+   "rating": 4.8,
+   "reviews": 73
+  },
+  {
+   "slug": "woven-handle-bag",
+   "name": "Woven Top-Handle Bag",
+   "category": "Accessories",
+   "department": "women",
+   "price": 145,
+   "compareAt": null,
+   "badge": "Low stock",
+   "colors": [
+    "rust"
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.55&fp-z=1.7",
+    "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.8&fp-z=2.5",
+    "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.5&fp-z=1.35"
+   ],
+   "rating": 4.9,
+   "reviews": 28
+  },
+  {
+   "slug": "washed-twill-cap",
+   "name": "Washed Twill Cap",
+   "category": "Accessories",
+   "department": "unisex",
+   "price": 32,
+   "compareAt": null,
+   "badge": null,
+   "colors": [
+    "charcoal",
+    "cream"
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.45&fp-y=0.5&fp-z=1.6",
+    "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5700000000000001&fp-y=0.75&fp-z=2.4000000000000004",
+    "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.35&fp-y=0.45&fp-z=1.35"
+   ],
+   "rating": 4.4,
+   "reviews": 95
+  },
+  {
+   "slug": "round-wire-sunglasses",
+   "name": "Round Wire Sunglasses",
+   "category": "Accessories",
+   "department": "unisex",
+   "price": 110,
+   "compareAt": null,
+   "badge": null,
+   "colors": [
+    "gold"
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "soldOut": [],
+   "images": [
+    "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.45&fp-y=0.5&fp-z=1.8",
+    "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5700000000000001&fp-y=0.75&fp-z=2.6",
+    "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.35&fp-y=0.45&fp-z=1.35"
+   ],
+   "rating": 4.6,
+   "reviews": 52
+  },
+  {
+   "slug": "rib-tank-set",
+   "name": "Rib Tank — Set of 3",
+   "category": "Tops",
+   "department": "women",
+   "price": 48,
+   "compareAt": null,
+   "badge": "Sold out",
+   "colors": [
+    "grey"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "soldOut": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "images": [
+    "https://images.unsplash.com/photo-1525171254930-643fc658b64e?auto=format&fit=crop&w=1200&h=1500&q=72",
+    "https://images.unsplash.com/photo-1525171254930-643fc658b64e?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.4&fp-z=1.7",
+    "https://images.unsplash.com/photo-1525171254930-643fc658b64e?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.65&fp-z=2.5",
+    "https://images.unsplash.com/photo-1525171254930-643fc658b64e?auto=format&fit=crop&w=1200&h=1500&q=72&crop=focalpoint&fp-x=0.4&fp-y=0.35000000000000003&fp-z=1.35"
+   ],
+   "rating": 4.5,
+   "reviews": 119
+  }
+ ]
+}

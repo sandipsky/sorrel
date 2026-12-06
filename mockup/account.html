@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your account — Sorrel</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/account.css">
+</head>
+<body data-page="account">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-slot="header"></div>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-head">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol><li><a href="index.html">Home</a></li><li><span aria-current="page">Account</span></li></ol>
+        </nav>
+        <div class="page-head__row">
+          <h1 class="display-l">Hello, <em>Maya</em></h1>
+          <p class="page-head__desc small">Member since March 2024<br>maya.lindqvist@example.com</p>
+        </div>
+      </header>
+
+      <div class="account" id="account">
+        <!-- Section nav -->
+        <nav class="account__nav" aria-label="Account sections" data-tabs="#account">
+          <button class="account__link" role="tab" aria-selected="true" data-tab="overview"><svg class="icon"><use href="#i-home"/></svg> Overview</button>
+          <button class="account__link" role="tab" aria-selected="false" data-tab="orders"><svg class="icon"><use href="#i-package"/></svg> Orders <span class="account__count num">4</span></button>
+          <button class="account__link" role="tab" aria-selected="false" data-tab="addresses"><svg class="icon"><use href="#i-pin"/></svg> Addresses</button>
+          <button class="account__link" role="tab" aria-selected="false" data-tab="profile"><svg class="icon"><use href="#i-user"/></svg> Profile &amp; password</button>
+          <a class="account__link" href="wishlist.html"><svg class="icon"><use href="#i-heart"/></svg> Wishlist <span class="account__count num" data-wish-count></span></a>
+          <a class="account__link account__link--out" href="login.html"><svg class="icon"><use href="#i-logout"/></svg> Sign out</a>
+        </nav>
+
+        <div class="account__main">
+
+          <!-- OVERVIEW ─────────────────────────────────── -->
+          <section data-tab-panel="overview" class="stack stack-6" aria-labelledby="ov-title">
+            <h2 class="visually-hidden" id="ov-title">Overview</h2>
+
+            <article class="panel">
+              <div class="row row--between row--wrap">
+                <div>
+                  <p class="label muted">Latest order · <span class="num">SR-48213</span></p>
+                  <h3 class="h3 mt-2">Arriving Tue 9 – Thu 11 Dec</h3>
+                </div>
+                <span class="status status--info">On its way</span>
+              </div>
+              <ol class="tracker">
+                <li class="is-done"><strong>Confirmed</strong><span>Fri 5 Dec</span></li>
+                <li class="is-done"><strong>Packed</strong><span>Sat 6 Dec</span></li>
+                <li class="is-current"><strong>On its way</strong><span>Left Portland hub</span></li>
+                <li><strong>Delivered</strong><span>By Thu 11 Dec</span></li>
+              </ol>
+              <div class="order__foot">
+                <div class="order__thumbs">
+                  <span class="media media--4x5"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=120&h=150&q=70" alt="Everyday Organic Tee"></span>
+                  <span class="media media--4x5"><img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=120&h=150&q=70" alt="Tapered Utility Trouser"></span>
+                  <span class="small muted">2 items · $150.72</span>
+                </div>
+                <div class="row">
+                  <a class="btn btn--secondary btn--sm" href="#orders" data-goto="orders">View order</a>
+                  <a class="btn btn--sm" href="#">Track parcel <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+                </div>
+              </div>
+            </article>
+
+            <div class="account__tiles">
+              <article class="panel">
+                <div class="panel__head"><h3 class="label muted">Default address</h3><button class="link small" data-goto="addresses">Edit</button></div>
+                <p>Maya Lindqvist<br>2218 NW Kearney Street, Apt 4B<br>Portland, Oregon 97210</p>
+              </article>
+              <article class="panel">
+                <div class="panel__head"><h3 class="label muted">Saved payment</h3><button class="link small">Manage</button></div>
+                <p class="row" style="gap:12px"><span class="pay-mark">VISA</span> Visa ending 4242</p>
+                <p class="small muted mt-2">Expires 12 / 28</p>
+              </article>
+              <article class="panel">
+                <div class="panel__head"><h3 class="label muted">Your sizes</h3><button class="link small" data-goto="profile">Edit</button></div>
+                <p>Tops <strong>M</strong> · Bottoms <strong>32</strong></p>
+                <p class="small muted mt-2">We’ll preselect these as you shop.</p>
+              </article>
+            </div>
+
+            <article class="panel panel--sunken account__credit">
+              <div><span class="eyebrow">Repairs for life</span><h3 class="h3 mt-3">Something need mending?</h3><p class="muted mt-2">Book a free repair on anything you’ve bought from us. We send the label; you get it back in about two weeks.</p></div>
+              <a class="btn btn--secondary" href="about.html#repairs">Book a repair</a>
+            </article>
+          </section>
+
+          <!-- ORDERS ───────────────────────────────────── -->
+          <section data-tab-panel="orders" hidden aria-labelledby="or-title">
+            <div class="row row--between row--wrap mb-6">
+              <h2 class="h2" id="or-title">Orders</h2>
+              <div class="row row--wrap" style="gap:6px">
+                <button class="chip chip--sm is-active">All <sup class="num">4</sup></button>
+                <button class="chip chip--sm">In progress <sup class="num">1</sup></button>
+                <button class="chip chip--sm">Delivered</button>
+                <button class="chip chip--sm">Returns</button>
+              </div>
+            </div>
+
+            <div class="stack stack-6">
+              <!-- Expanded order -->
+              <article class="order panel panel--flush">
+                <header class="order__head">
+                  <div><p class="label muted">Order</p><p class="num">SR-48213</p></div>
+                  <div><p class="label muted">Placed</p><p>5 Dec 2026</p></div>
+                  <div><p class="label muted">Total</p><p class="num">$150.72</p></div>
+                  <span class="status status--info">On its way</span>
+                </header>
+                <div class="order__body">
+                  <ol class="tracker">
+                    <li class="is-done"><strong>Confirmed</strong><span>Fri 5 Dec</span></li>
+                    <li class="is-done"><strong>Packed</strong><span>Sat 6 Dec</span></li>
+                    <li class="is-current"><strong>On its way</strong><span>Left Portland hub</span></li>
+                    <li><strong>Delivered</strong><span>By Thu 11 Dec</span></li>
+                  </ol>
+                  <div class="order__items">
+                    <div class="line-item line-item--mini">
+                      <div class="line-item__media media media--4x5"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=160&h=200&q=70" alt=""></div>
+                      <div class="line-item__body"><div class="line-item__top"><a class="line-item__name" href="product.html?id=everyday-organic-tee">Everyday Organic Tee</a><span class="price">$38</span></div><p class="line-item__meta">White · M · Qty 1</p></div>
+                    </div>
+                    <div class="line-item line-item--mini">
+                      <div class="line-item__media media media--4x5"><img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=160&h=200&q=70" alt=""></div>
+                      <div class="line-item__body"><div class="line-item__top"><a class="line-item__name" href="product.html?id=tapered-utility-trouser">Tapered Utility Trouser</a><span class="price">$96</span></div><p class="line-item__meta">Khaki · 32 · Qty 1</p></div>
+                    </div>
+                  </div>
+                </div>
+                <footer class="order__actions">
+                  <span class="small muted">Standard shipping · Visa •••• 4242</span>
+                  <div class="row row--wrap">
+                    <button class="link small">Download invoice</button>
+                    <a class="btn btn--sm" href="#">Track parcel <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+                  </div>
+                </footer>
+              </article>
+
+              <!-- Collapsed orders -->
+              <article class="order panel panel--flush">
+                <header class="order__head">
+                  <div><p class="label muted">Order</p><p class="num">SR-46120</p></div>
+                  <div><p class="label muted">Placed</p><p>14 Oct 2026</p></div>
+                  <div><p class="label muted">Total</p><p class="num">$204.12</p></div>
+                  <span class="status status--success">Delivered 18 Oct</span>
+                </header>
+                <footer class="order__actions">
+                  <div class="order__thumbs">
+                    <span class="media media--4x5"><img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=120&h=150&q=70" alt="Waxed Field Jacket"></span>
+                    <span class="small muted">Waxed Field Jacket · Olive, S</span>
+                  </div>
+                  <div class="row row--wrap">
+                    <button class="link small">View details</button>
+                    <button class="btn btn--secondary btn--sm">Start a return</button>
+                    <button class="btn btn--sm" data-quick-add="waxed-field-jacket" data-size="S">Buy again</button>
+                  </div>
+                </footer>
+              </article>
+
+              <article class="order panel panel--flush">
+                <header class="order__head">
+                  <div><p class="label muted">Order</p><p class="num">SR-44907</p></div>
+                  <div><p class="label muted">Placed</p><p>2 Sep 2026</p></div>
+                  <div><p class="label muted">Total</p><p class="num">$127.44</p></div>
+                  <span class="status status--warning">Return in transit</span>
+                </header>
+                <footer class="order__actions">
+                  <div class="order__thumbs">
+                    <span class="media media--4x5"><img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=120&h=150&q=70" alt="Merino Crew Sweater"></span>
+                    <span class="small muted">Merino Crew Sweater · Refund of $118 due within 5 days of arrival</span>
+                  </div>
+                  <div class="row row--wrap"><button class="link small">View return</button></div>
+                </footer>
+              </article>
+
+              <article class="order panel panel--flush">
+                <header class="order__head">
+                  <div><p class="label muted">Order</p><p class="num">SR-41388</p></div>
+                  <div><p class="label muted">Placed</p><p>21 Mar 2024</p></div>
+                  <div><p class="label muted">Total</p><p class="num">$41.04</p></div>
+                  <span class="status">Cancelled</span>
+                </header>
+              </article>
+            </div>
+
+            <nav class="pagination mt-10" aria-label="Order pages">
+              <a class="pagination__item" aria-disabled="true" aria-label="Previous page"><svg class="icon icon--sm"><use href="#i-chevron-left"/></svg></a>
+              <a class="pagination__item" href="#" aria-current="page">1</a>
+              <a class="pagination__item" href="#">2</a>
+              <a class="pagination__item" href="#" aria-label="Next page"><svg class="icon icon--sm"><use href="#i-chevron-right"/></svg></a>
+            </nav>
+          </section>
+
+          <!-- ADDRESSES ────────────────────────────────── -->
+          <section data-tab-panel="addresses" hidden aria-labelledby="ad-title">
+            <div class="row row--between mb-6">
+              <h2 class="h2" id="ad-title">Addresses</h2>
+            </div>
+            <div class="account__cards">
+              <article class="panel address">
+                <div class="panel__head"><h3 class="h5">Home</h3><span class="badge badge--dark">Default</span></div>
+                <address>Maya Lindqvist<br>2218 NW Kearney Street, Apt 4B<br>Portland, Oregon 97210<br>United States</address>
+                <div class="address__actions"><button class="link small">Edit</button><button class="link small muted">Remove</button></div>
+              </article>
+              <article class="panel address">
+                <div class="panel__head"><h3 class="h5">Studio</h3></div>
+                <address>Maya Lindqvist<br>Brightwork Studio, 410 SE Alder Street<br>Portland, Oregon 97214<br>United States</address>
+                <div class="address__actions"><button class="link small">Edit</button><button class="link small">Make default</button><button class="link small muted">Remove</button></div>
+              </article>
+              <button class="address address--new"><span class="empty__icon"><svg class="icon icon--lg"><use href="#i-plus"/></svg></span><span class="h5">Add a new address</span></button>
+            </div>
+          </section>
+
+          <!-- PROFILE ──────────────────────────────────── -->
+          <section data-tab-panel="profile" hidden aria-labelledby="pr-title">
+            <h2 class="h2 mb-6" id="pr-title">Profile &amp; password</h2>
+            <div class="stack stack-6">
+              <form class="panel" data-demo-form="Profile saved" data-reset="false" novalidate>
+                <h3 class="h4 mb-6">Your details</h3>
+                <div class="form-grid">
+                  <div class="field"><label class="field__label" for="pf-first">First name</label><input class="input" id="pf-first" required value="Maya" autocomplete="given-name"><p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter your first name.</p></div>
+                  <div class="field"><label class="field__label" for="pf-last">Last name</label><input class="input" id="pf-last" required value="Lindqvist" autocomplete="family-name"><p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter your last name.</p></div>
+                  <div class="field"><label class="field__label" for="pf-email">Email</label><input class="input" id="pf-email" type="email" required value="maya.lindqvist@example.com" autocomplete="email"><p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter a valid email address.</p></div>
+                  <div class="field"><label class="field__label" for="pf-phone">Phone <span class="field__optional">Optional</span></label><input class="input" id="pf-phone" type="tel" placeholder="(503) 555-0142" autocomplete="tel"></div>
+                  <div class="field"><label class="field__label" for="pf-top">Usual top size</label><select class="select" id="pf-top"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option></select></div>
+                  <div class="field"><label class="field__label" for="pf-waist">Usual waist</label><select class="select" id="pf-waist"><option>28</option><option>30</option><option selected>32</option><option>34</option><option>36</option></select></div>
+                </div>
+                <div class="row mt-8"><button class="btn" type="submit">Save changes</button></div>
+              </form>
+
+              <form class="panel" data-demo-form="Password updated" novalidate>
+                <h3 class="h4 mb-6">Change password</h3>
+                <div class="form-grid">
+                  <div class="field form-grid__full" style="max-width: calc(50% - var(--sp-2))"><label class="field__label" for="pw-old">Current password</label><input class="input" id="pw-old" type="password" required autocomplete="current-password"><p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter your current password.</p></div>
+                  <div class="field"><label class="field__label" for="pw-new">New password</label><input class="input" id="pw-new" type="password" required minlength="8" autocomplete="new-password"><p class="field__hint">At least 8 characters.</p><p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Use at least 8 characters.</p></div>
+                  <div class="field"><label class="field__label" for="pw-again">Confirm new password</label><input class="input" id="pw-again" type="password" required minlength="8" autocomplete="new-password"><p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Passwords don’t match.</p></div>
+                </div>
+                <div class="row mt-8"><button class="btn btn--secondary" type="submit">Update password</button></div>
+              </form>
+
+              <div class="panel">
+                <h3 class="h4 mb-6">Email preferences</h3>
+                <div class="prefs">
+                  <label class="switch"><input type="checkbox" checked><span><strong>Order updates</strong><span class="small muted">Confirmations, tracking and returns. Always on.</span></span></label>
+                  <label class="switch"><input type="checkbox" checked><span><strong>New collections</strong><span class="small muted">About twice a month.</span></span></label>
+                  <label class="switch"><input type="checkbox"><span><strong>Restock alerts</strong><span class="small muted">Only for pieces on your wishlist.</span></span></label>
+                </div>
+              </div>
+
+              <p class="small muted">Want to leave? <button class="link">Delete my account and data</button></p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/account.js"></script>
+</body>
+</html>

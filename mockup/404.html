@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Sorrel</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/static.css">
+</head>
+<body data-page="404">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-slot="header"></div>
+
+  <main id="main">
+    <section class="container lost">
+      <p class="lost__code" aria-hidden="true">4<em>0</em>4</p>
+      <div class="lost__body">
+        <span class="eyebrow">Page not found</span>
+        <h1 class="h1">This one’s come off the <em>hanger</em></h1>
+        <p class="lead">The page you’re after has moved, sold out or never existed. Nothing’s broken on your end.</p>
+        <nav class="lost__links" aria-label="Helpful links">
+          <a href="shop.html?sort=new">New arrivals <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+          <a href="shop.html?gender=women">Shop women <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+          <a href="shop.html?gender=men">Shop men <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+          <a href="help.html">Help &amp; contact <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+        </nav>
+        <div class="row row--wrap mt-4">
+          <a class="btn btn--lg" href="index.html">Back to home</a>
+          <button class="btn btn--secondary btn--lg" data-open="search"><svg class="icon"><use href="#i-search"/></svg> Search the shop</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rule" aria-labelledby="pop-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__title">
+            <span class="eyebrow">While you’re here</span>
+            <h2 class="h2" id="pop-title">Popular right <em>now</em></h2>
+          </div>
+        </div>
+        <div class="product-grid" style="--cols:4" data-products="best" data-limit="4"></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

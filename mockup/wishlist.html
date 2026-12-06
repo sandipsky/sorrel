@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your wishlist — Sorrel</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/account.css">
+</head>
+<body data-page="wishlist">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-slot="header"></div>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-head">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol><li><a href="index.html">Home</a></li><li><a href="account.html">Account</a></li><li><span aria-current="page">Wishlist</span></li></ol>
+        </nav>
+        <div class="page-head__row">
+          <h1 class="display-l page-head__title">Wishlist<sup class="num" data-wish-total></sup></h1>
+          <div class="wish-share">
+            <p class="page-head__desc small">Saved on this device. <a class="link" href="login.html">Sign in</a> to keep it everywhere.</p>
+            <button class="btn btn--secondary btn--sm" data-share><svg class="icon"><use href="#i-share"/></svg> Share list</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="product-grid" style="--cols:4; padding-bottom: var(--section)" data-wish-grid></div>
+
+      <div class="hide" data-wish-empty>
+        <div class="empty" style="padding-bottom: var(--section)">
+          <div class="empty__icon"><svg class="icon icon--lg"><use href="#i-heart"/></svg></div>
+          <h2 class="h2">Nothing saved yet</h2>
+          <p>Tap the heart on anything you like and it’ll wait for you here — with a note when it’s back in your size.</p>
+          <a class="btn btn--lg" href="shop.html">Start browsing</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="section section--rule" aria-labelledby="rec-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__title">
+            <span class="eyebrow">Based on what you’ve saved</span>
+            <h2 class="h2" id="rec-title">You might also <em>like</em></h2>
+          </div>
+        </div>
+        <div class="product-grid" style="--cols:4" data-products="ids:camden-wool-blazer,merino-crew-sweater,canvas-daypack,chambray-work-shirt"></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/wishlist.js"></script>
+</body>
+</html>

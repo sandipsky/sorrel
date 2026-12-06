@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — Sorrel</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/auth.css">
+</head>
+<body data-page="auth">
+  <main class="auth" id="main">
+
+    <section class="auth__panel">
+      <header class="auth__top">
+        <a class="logo" href="index.html" aria-label="Sorrel — home">Sorrel<i>.</i></a>
+        <a class="header-min__back" href="index.html"><svg class="icon icon--sm"><use href="#i-arrow-left"/></svg> Back to shop</a>
+      </header>
+
+      <div class="auth__body" id="auth-body">
+        <div class="tabs" role="tablist" aria-label="Account" data-tabs="#auth-body">
+          <button class="tab" role="tab" aria-selected="true" data-tab="signin">Sign in</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="register">Create account</button>
+        </div>
+
+        <!-- SIGN IN ───────────────────────────────────────── -->
+        <div data-tab-panel="signin" role="tabpanel">
+          <h1 class="h1 auth__title">Welcome <em>back</em></h1>
+          <p class="auth__lead">Sign in to track orders, start a return and check out faster.</p>
+
+          <div class="alert alert--danger mb-6" role="alert" data-login-error hidden>
+            <svg class="icon"><use href="#i-x-circle"/></svg>
+            <p><strong>That email and password don’t match.</strong> Try again, or <a class="link" href="forgot-password.html">reset your password</a>.</p>
+          </div>
+
+          <form class="auth__form" data-login novalidate>
+            <div class="field">
+              <label class="field__label" for="li-email">Email</label>
+              <input class="input" id="li-email" type="email" required autocomplete="email" inputmode="email" value="maya.lindqvist@example.com">
+              <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter a valid email address.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="li-pw">Password</label>
+              <div class="input-wrap">
+                <input class="input" id="li-pw" type="password" required autocomplete="current-password" value="sorrel-demo">
+                <span class="input-wrap__end"><button type="button" class="icon-btn icon-btn--sm" data-toggle-password aria-label="Show password"><svg class="icon"><use href="#i-eye"/></svg></button></span>
+              </div>
+              <p class="field__hint">Mockup: type <strong>wrong</strong> to see the error state.</p>
+              <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter your password.</p>
+            </div>
+            <div class="auth__row">
+              <label class="check"><input type="checkbox" checked> <span>Keep me signed in</span></label>
+              <a class="link" href="forgot-password.html">Forgot password?</a>
+            </div>
+            <button class="btn btn--lg btn--block" type="submit">Sign in</button>
+          </form>
+
+          <div class="divider mt-8 mb-6">or</div>
+          <div class="auth__social">
+            <button class="btn btn--secondary" data-social="Google">Continue with Google</button>
+            <button class="btn btn--secondary" data-social="Apple">Continue with Apple</button>
+          </div>
+
+          <div class="auth__guest">
+            <span class="muted">Just here to buy something?</span>
+            <a class="link-arrow" href="checkout.html">Check out as guest <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </div>
+
+        <!-- CREATE ACCOUNT ────────────────────────────────── -->
+        <div data-tab-panel="register" role="tabpanel" hidden>
+          <h1 class="h1 auth__title">Join <em>Sorrel</em></h1>
+          <p class="auth__lead">One account for orders, returns and your saved sizes. Takes about a minute.</p>
+
+          <form class="auth__form" data-register novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label class="field__label" for="rg-first">First name</label>
+                <input class="input" id="rg-first" required autocomplete="given-name">
+                <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter your first name.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="rg-last">Last name</label>
+                <input class="input" id="rg-last" required autocomplete="family-name">
+                <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter your last name.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="rg-email">Email</label>
+              <input class="input" id="rg-email" type="email" required autocomplete="email" inputmode="email" placeholder="name@example.com">
+              <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter a valid email address.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="rg-pw">Password</label>
+              <div class="input-wrap">
+                <input class="input" id="rg-pw" type="password" required minlength="8" autocomplete="new-password" data-strength-input aria-describedby="pw-rules">
+                <span class="input-wrap__end"><button type="button" class="icon-btn icon-btn--sm" data-toggle-password aria-label="Show password"><svg class="icon"><use href="#i-eye"/></svg></button></span>
+              </div>
+              <div class="strength" data-strength data-level="0">
+                <div class="strength__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <ul class="strength__rules" id="pw-rules">
+                  <li data-rule="len">8+ characters</li>
+                  <li data-rule="case">Upper &amp; lower case</li>
+                  <li data-rule="num">A number</li>
+                  <li data-rule="sym">A symbol</li>
+                </ul>
+              </div>
+              <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Use at least 8 characters.</p>
+            </div>
+            <label class="check"><input type="checkbox"> <span>Email me about new collections and restocks. <span class="muted">10% off your first order.</span></span></label>
+            <button class="btn btn--lg btn--block" type="submit">Create account</button>
+            <p class="small muted text-center">By creating an account you agree to our <a class="link" href="#">Terms</a> and <a class="link" href="#">Privacy Policy</a>.</p>
+          </form>
+
+          <div class="divider mt-8 mb-6">or</div>
+          <div class="auth__social">
+            <button class="btn btn--secondary" data-social="Google">Sign up with Google</button>
+            <button class="btn btn--secondary" data-social="Apple">Sign up with Apple</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="auth__foot">
+        <span>© 2026 Sorrel Clothing Co.</span><a href="#">Privacy</a><a href="#">Terms</a><a href="help.html">Help</a>
+      </footer>
+    </section>
+
+    <aside class="auth__aside" aria-hidden="true">
+      <div class="media"><img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1400&h=1800&q=74" alt=""></div>
+      <div class="auth__card">
+        <span class="eyebrow">With an account</span>
+        <h2 class="h3">A few things get <em>easier</em></h2>
+        <ul>
+          <li><svg class="icon"><use href="#i-package"/></svg> Track orders and start returns in two clicks</li>
+          <li><svg class="icon"><use href="#i-ruler"/></svg> We remember your sizes across every category</li>
+          <li><svg class="icon"><use href="#i-bell"/></svg> First to know about restocks and small-batch drops</li>
+          <li><svg class="icon"><use href="#i-scissors"/></svg> Book a free repair straight from your order history</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Sorrel</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/checkout.css">
+</head>
+<body data-page="checkout">
+  <a class="skip-link" href="#main">Skip to checkout form</a>
+
+  <!-- Distraction-free header: no nav, no search — one way forward, one way back -->
+  <header class="header-min">
+    <div class="container header-min__inner">
+      <a class="header-min__back" href="cart.html"><svg class="icon icon--sm"><use href="#i-arrow-left"/></svg> <span>Back to bag</span></a>
+      <a class="logo" href="index.html" aria-label="Sorrel — home">Sorrel<i>.</i></a>
+      <span class="header-min__secure"><svg class="icon icon--sm"><use href="#i-lock"/></svg> <span class="hide-mobile">Secure checkout</span></span>
+    </div>
+  </header>
+
+  <main id="main" class="checkout">
+
+    <!-- Mobile: collapsible order summary -->
+    <button class="co-toggle show-tablet" data-summary-toggle aria-expanded="false" aria-controls="co-summary">
+      <span class="row" style="gap:10px"><svg class="icon"><use href="#i-bag"/></svg> <span data-summary-toggle-label>Show order summary</span> <svg class="icon icon--sm co-toggle__chev"><use href="#i-chevron-down"/></svg></span>
+      <strong class="num" data-total-text>$0</strong>
+    </button>
+
+    <!-- LEFT: the form ──────────────────────────────────── -->
+    <div class="checkout__main">
+      <div class="checkout__inner">
+
+        <ol class="steps" aria-label="Checkout progress" data-steps>
+          <li class="is-done"><span class="steps__label"><span class="steps__num">1</span><a class="steps__text" href="cart.html">Bag</a></span></li>
+          <li class="is-current" data-steps-item="details"><span class="steps__label"><span class="steps__num">2</span><span class="steps__text">Details</span></span></li>
+          <li data-steps-item="shipping"><span class="steps__label"><span class="steps__num">3</span><span class="steps__text">Shipping</span></span></li>
+          <li data-steps-item="payment"><span class="steps__label"><span class="steps__num">4</span><span class="steps__text">Payment</span></span></li>
+        </ol>
+
+        <section class="co-express" aria-label="Express checkout">
+          <p class="label muted">Express checkout</p>
+          <div class="express">
+            <button class="express__btn" data-express="PayPal">PayPal</button>
+            <button class="express__btn" data-express="Apple Pay">Apple Pay</button>
+            <button class="express__btn" data-express="Google Pay">Google Pay</button>
+          </div>
+          <div class="divider">or continue below</div>
+        </section>
+
+        <form data-checkout novalidate>
+
+          <!-- STEP 1 · Contact & delivery -->
+          <section class="co-step is-current" data-step="details" aria-labelledby="st1">
+            <header class="co-step__head">
+              <span class="co-step__num">1</span>
+              <h2 class="h3" id="st1">Contact &amp; delivery</h2>
+              <button type="button" class="link small co-step__edit" data-edit="details">Edit</button>
+            </header>
+            <div class="co-step__done" data-done="details"></div>
+
+            <div class="co-step__body">
+              <div class="row row--between row--baseline mb-4">
+                <h3 class="h5">Contact</h3>
+                <p class="small muted">Have an account? <a class="link" href="login.html?next=checkout">Sign in</a></p>
+              </div>
+              <div class="form-grid">
+                <div class="field form-grid__full">
+                  <label class="field__label" for="email">Email</label>
+                  <input class="input" id="email" name="email" type="email" required autocomplete="email" inputmode="email" value="maya.lindqvist@example.com">
+                  <p class="field__hint">For your receipt and delivery updates. No account needed.</p>
+                  <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter a valid email, like name@example.com.</p>
+                </div>
+                <label class="check form-grid__full"><input type="checkbox" name="news"> <span>Email me about new collections and restocks</span></label>
+              </div>
+
+              <h3 class="h5 mt-8 mb-4">Delivery address</h3>
+              <div class="form-grid">
+                <div class="field form-grid__full">
+                  <label class="field__label" for="country">Country / region</label>
+                  <select class="select" id="country" name="country" autocomplete="country-name">
+                    <option selected>United States</option><option>Canada</option><option>United Kingdom</option><option>Germany</option><option>Australia</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="fname">First name</label>
+                  <input class="input" id="fname" name="fname" required autocomplete="given-name" value="Maya">
+                  <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter your first name.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="lname">Last name</label>
+                  <input class="input" id="lname" name="lname" required autocomplete="family-name" value="Lindqvist">
+                  <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter your last name.</p>
+                </div>
+                <div class="field form-grid__full">
+                  <label class="field__label" for="address">Address</label>
+                  <div class="input-wrap input-wrap--lead">
+                    <svg class="icon icon--sm input-wrap__start"><use href="#i-search"/></svg>
+                    <input class="input" id="address" name="address" required autocomplete="address-line1" placeholder="Start typing your address" value="2218 NW Kearney Street">
+                  </div>
+                  <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter your street address.</p>
+                </div>
+                <div class="field form-grid__full">
+                  <label class="field__label" for="apt">Apartment, suite, etc. <span class="field__optional">Optional</span></label>
+                  <input class="input" id="apt" name="apt" autocomplete="address-line2" value="Apt 4B">
+                </div>
+                <div class="field form-grid__third">
+                  <label class="field__label" for="city">City</label>
+                  <input class="input" id="city" name="city" required autocomplete="address-level2" value="Portland">
+                  <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter a city.</p>
+                </div>
+                <div class="field form-grid__third">
+                  <label class="field__label" for="state">State</label>
+                  <select class="select" id="state" name="state" required autocomplete="address-level1">
+                    <option>California</option><option>New York</option><option selected>Oregon</option><option>Texas</option><option>Washington</option>
+                  </select>
+                </div>
+                <div class="field form-grid__third">
+                  <label class="field__label" for="zip">ZIP code</label>
+                  <input class="input" id="zip" name="zip" required autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" value="97210">
+                  <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter a 5-digit ZIP code.</p>
+                </div>
+                <div class="field form-grid__full">
+                  <label class="field__label" for="phone">Phone <span class="field__optional">Optional</span></label>
+                  <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(503) 555-0142">
+                  <p class="field__hint">Only used if the courier can’t find you.</p>
+                </div>
+              </div>
+              <div class="co-step__actions">
+                <button type="button" class="btn btn--lg" data-next="shipping">Continue to shipping</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 2 · Shipping method -->
+          <section class="co-step" data-step="shipping" aria-labelledby="st2">
+            <header class="co-step__head">
+              <span class="co-step__num">2</span>
+              <h2 class="h3" id="st2">Shipping method</h2>
+              <button type="button" class="link small co-step__edit" data-edit="shipping">Edit</button>
+            </header>
+            <div class="co-step__done" data-done="shipping"></div>
+
+            <div class="co-step__body">
+              <div class="option-group" role="radiogroup" aria-label="Shipping method">
+                <label class="option-card">
+                  <span class="check"><input type="radio" name="ship" value="standard" checked></span>
+                  <span class="option-card__body"><span class="option-card__title">Standard</span><span class="option-card__desc">Arrives Tue 9 – Thu 11 Dec · Tracked</span></span>
+                  <span class="option-card__end" data-ship-price="standard">$6</span>
+                </label>
+                <label class="option-card">
+                  <span class="check"><input type="radio" name="ship" value="express"></span>
+                  <span class="option-card__body"><span class="option-card__title">Express</span><span class="option-card__desc">Arrives Mon 8 Dec · Tracked, signature on delivery</span></span>
+                  <span class="option-card__end">$14</span>
+                </label>
+                <label class="option-card">
+                  <span class="check"><input type="radio" name="ship" value="pickup"></span>
+                  <span class="option-card__body"><span class="option-card__title">Pick up in store</span><span class="option-card__desc">Sorrel Tanner Row, Portland · Ready in 2 hours</span></span>
+                  <span class="option-card__end">Free</span>
+                </label>
+              </div>
+              <p class="small muted mt-4"><svg class="icon icon--sm" style="display:inline;vertical-align:-3px"><use href="#i-leaf"/></svg> All deliveries are carbon-neutral and plastic-free.</p>
+              <div class="co-step__actions">
+                <button type="button" class="btn btn--lg" data-next="payment">Continue to payment</button>
+                <button type="button" class="link small" data-edit="details">Back to details</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 3 · Payment -->
+          <section class="co-step" data-step="payment" aria-labelledby="st3">
+            <header class="co-step__head">
+              <span class="co-step__num">3</span>
+              <h2 class="h3" id="st3">Payment</h2>
+            </header>
+
+            <div class="co-step__body">
+              <p class="small muted mb-4"><svg class="icon icon--sm" style="display:inline;vertical-align:-3px"><use href="#i-lock"/></svg> All transactions are encrypted. We never see or store your full card number.</p>
+
+              <div class="option-group" role="radiogroup" aria-label="Payment method">
+                <label class="option-card">
+                  <span class="check"><input type="radio" name="pay" value="card" checked></span>
+                  <span class="option-card__body"><span class="option-card__title">Credit or debit card</span></span>
+                  <span class="option-card__end pay-marks"><span class="pay-mark">VISA</span><span class="pay-mark">MASTERCARD</span><span class="pay-mark">AMEX</span></span>
+                </label>
+                <div class="option-card__panel" data-pay-panel="card">
+                  <div class="form-grid">
+                    <div class="field form-grid__full">
+                      <label class="field__label" for="cc-number">Card number <button type="button" class="link small" data-test-card>Mockup: fill test card</button></label>
+                      <div class="input-wrap">
+                        <input class="input num" id="cc-number" name="ccnumber" required autocomplete="cc-number" inputmode="numeric" placeholder="1234 1234 1234 1234" maxlength="19" pattern="[0-9 ]{15,19}" data-cc-number>
+                        <span class="input-wrap__end"><svg class="icon"><use href="#i-card"/></svg></span>
+                      </div>
+                      <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Check the card number — it should be 15 or 16 digits.</p>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="cc-exp">Expiry date</label>
+                      <input class="input num" id="cc-exp" name="ccexp" required autocomplete="cc-exp" inputmode="numeric" placeholder="MM / YY" maxlength="7" pattern="(0[1-9]|1[0-2]) ?/ ?[0-9]{2}" data-cc-exp>
+                      <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Use the format MM / YY.</p>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="cc-csc">Security code <span class="field__optional" data-tip="3 digits on the back, or 4 on the front for Amex" tabindex="0"><svg class="icon icon--sm"><use href="#i-info"/></svg></span></label>
+                      <input class="input num" id="cc-csc" name="cccsc" required autocomplete="cc-csc" inputmode="numeric" placeholder="CVC" maxlength="4" pattern="[0-9]{3,4}">
+                      <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter the 3 or 4 digit code.</p>
+                    </div>
+                    <div class="field form-grid__full">
+                      <label class="field__label" for="cc-name">Name on card</label>
+                      <input class="input" id="cc-name" name="ccname" required autocomplete="cc-name" value="Maya Lindqvist">
+                      <p class="field__error"><svg class="icon"><use href="#i-alert"/></svg> Enter the name as it appears on the card.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <label class="option-card">
+                  <span class="check"><input type="radio" name="pay" value="paypal"></span>
+                  <span class="option-card__body"><span class="option-card__title">PayPal</span></span>
+                  <span class="option-card__end pay-marks"><span class="pay-mark">PAYPAL</span></span>
+                </label>
+                <div class="option-card__panel" data-pay-panel="paypal" hidden>
+                  <p class="small row" style="gap:12px"><svg class="icon"><use href="#i-arrow-up-right"/></svg> After you click “Continue to PayPal” you’ll be redirected to PayPal to complete your purchase securely, then brought straight back here.</p>
+                </div>
+
+                <label class="option-card">
+                  <span class="check"><input type="radio" name="pay" value="wallet"></span>
+                  <span class="option-card__body"><span class="option-card__title">Digital wallet or bank transfer</span><span class="option-card__desc">Local wallets and online banking</span></span>
+                  <span class="option-card__end"><svg class="icon"><use href="#i-wallet"/></svg></span>
+                </label>
+                <div class="option-card__panel" data-pay-panel="wallet" hidden>
+                  <div class="field">
+                    <label class="field__label" for="wallet">Choose a provider</label>
+                    <select class="select" id="wallet"><option>Select wallet or bank</option><option>Wallet provider A</option><option>Wallet provider B</option><option>Online banking</option></select>
+                    <p class="field__hint">You’ll approve the payment in your provider’s app or site. Swap these for the gateways used in your market.</p>
+                  </div>
+                </div>
+
+                <label class="option-card">
+                  <span class="check"><input type="radio" name="pay" value="cod"></span>
+                  <span class="option-card__body"><span class="option-card__title">Cash on delivery</span><span class="option-card__desc">Pay the courier in cash or by card · $3 handling fee</span></span>
+                  <span class="option-card__end"><svg class="icon"><use href="#i-cash"/></svg></span>
+                </label>
+              </div>
+
+              <h3 class="h5 mt-8 mb-4">Billing address</h3>
+              <label class="check"><input type="checkbox" name="billing-same" checked data-billing-same> <span>Same as delivery address</span></label>
+              <div class="form-grid mt-4" data-billing hidden>
+                <div class="field form-grid__full"><label class="field__label" for="b-address">Billing address</label><input class="input" id="b-address" autocomplete="billing address-line1"></div>
+                <div class="field form-grid__third"><label class="field__label" for="b-city">City</label><input class="input" id="b-city" autocomplete="billing address-level2"></div>
+                <div class="field form-grid__third"><label class="field__label" for="b-state">State</label><input class="input" id="b-state" autocomplete="billing address-level1"></div>
+                <div class="field form-grid__third"><label class="field__label" for="b-zip">ZIP code</label><input class="input" id="b-zip" autocomplete="billing postal-code"></div>
+              </div>
+
+              <div class="alert alert--danger mt-6" role="alert" data-pay-error hidden>
+                <svg class="icon"><use href="#i-x-circle"/></svg>
+                <p><strong>Your card was declined.</strong> Your bank didn’t approve this payment and you haven’t been charged. Check the details, or try a different card or payment method.</p>
+              </div>
+
+              <div class="co-step__actions co-step__actions--pay">
+                <button type="submit" class="btn btn--lg btn--block" data-pay><svg class="icon"><use href="#i-lock"/></svg> <span data-pay-label>Pay</span> <span class="num" data-total-text>$0</span></button>
+                <p class="small muted text-center">By placing your order you agree to our <a class="link" href="#">Terms of Sale</a> and <a class="link" href="#">Privacy Policy</a>.</p>
+                <button type="button" class="link small" data-edit="shipping">Back to shipping</button>
+              </div>
+            </div>
+          </section>
+        </form>
+
+        <footer class="footer-min">
+          <div class="footer-min__inner">
+            <ul><li><a href="help.html#returns">Returns policy</a></li><li><a href="help.html#shipping">Shipping</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul>
+            <span>Need help? <a class="link" href="help.html">Chat with us</a> or call 1-800-555-0142</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- RIGHT: order summary ─────────────────────────────── -->
+    <aside class="checkout__aside" id="co-summary" aria-label="Order summary">
+      <div class="checkout__inner">
+        <h2 class="h3 hide-tablet">Order summary</h2>
+        <div class="co-items" data-co-items></div>
+        <div class="co-promo" data-promo></div>
+        <div data-totals></div>
+        <ul class="co-assure">
+          <li><svg class="icon icon--sm"><use href="#i-returns"/></svg> Free returns within 30 days</li>
+          <li><svg class="icon icon--sm"><use href="#i-scissors"/></svg> Free repairs, for life</li>
+          <li><svg class="icon icon--sm"><use href="#i-shield"/></svg> Secure, encrypted payment</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/checkout.js"></script>
+</body>
+</html>

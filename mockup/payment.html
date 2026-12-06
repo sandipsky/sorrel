@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirming your payment — Sorrel</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/checkout.css">
+</head>
+<body data-page="payment">
+
+  <header class="header-min">
+    <div class="container header-min__inner">
+      <span></span>
+      <span class="logo" aria-label="Sorrel">Sorrel<i>.</i></span>
+      <span class="header-min__secure"><svg class="icon icon--sm"><use href="#i-lock"/></svg> <span class="hide-mobile">Secure payment</span></span>
+    </div>
+  </header>
+
+  <!--
+    This screen stands in for whatever the payment gateway shows between
+    "Pay" and "Order confirmed". Four states, switchable at the bottom:
+      verify      bank's 3-D Secure challenge (rendered by the gateway in an iframe/modal)
+      processing  our own waiting screen while the gateway confirms
+      redirect    hand-off to a hosted provider (PayPal, wallets, bank transfer)
+      declined    payment failed — nothing charged, clear way back
+  -->
+  <main class="pay" id="main">
+    <div class="pay__wrap">
+
+      <div class="pay__card" aria-live="polite">
+
+        <!-- STATE · Bank verification (3-D Secure) -->
+        <section class="pay__state" data-state="verify">
+          <div class="pay__bank">
+            <span class="pay__bank-name"><svg class="icon"><use href="#i-bank"/></svg> YOUR BANK</span>
+            <span class="pay-marks"><span class="pay-mark">VISA</span> <span class="small muted">Secure</span></span>
+          </div>
+          <form class="pay__body" data-otp-form novalidate>
+            <div>
+              <h1 class="h3">Verify it’s you</h1>
+              <p class="muted mt-2">We’ve texted a 6-digit code to the phone number ending <strong class="num nowrap">•• 42</strong>. Enter it to approve this payment.</p>
+            </div>
+            <dl class="pay__facts">
+              <div><dt>Merchant</dt><dd>Sorrel Clothing Co.</dd></div>
+              <div><dt>Amount</dt><dd data-amount>$150.72</dd></div>
+              <div><dt>Card</dt><dd>Visa •••• <span data-last4>4242</span></dd></div>
+            </dl>
+            <div>
+              <label class="field__label mb-4" id="otp-label" style="margin-bottom:8px">Verification code</label>
+              <div class="otp" data-otp role="group" aria-labelledby="otp-label">
+                <input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+              </div>
+              <p class="field__hint mt-3">Mockup: any 6 digits work.</p>
+            </div>
+            <button class="btn btn--lg btn--block" type="submit">Verify and pay</button>
+            <div class="row row--between small">
+              <button type="button" class="link" data-resend>Resend code <span class="muted num" data-timer>(0:42)</span></button>
+              <a class="link muted" href="checkout.html#payment">Cancel and go back</a>
+            </div>
+          </form>
+        </section>
+
+        <!-- STATE · Processing -->
+        <section class="pay__state" data-state="processing" hidden>
+          <div class="pay__body pay__body--center">
+            <div class="spinner" role="status" aria-label="Processing"></div>
+            <h1 class="h3">Confirming your payment…</h1>
+            <p class="muted">This usually takes a few seconds.<br><strong>Please don’t close or refresh this page.</strong></p>
+            <ul class="pay__progress">
+              <li class="is-done">Card verified</li>
+              <li class="is-active" data-progress="auth">Authorising <span data-amount>$150.72</span></li>
+              <li data-progress="order">Creating your order</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- STATE · Redirect to hosted provider -->
+        <section class="pay__state" data-state="redirect" hidden>
+          <div class="pay__body pay__body--center">
+            <div class="pay__icon pay__icon--info"><svg class="icon icon--xl"><use href="#i-arrow-up-right"/></svg></div>
+            <h1 class="h3">Taking you to your payment provider</h1>
+            <p class="muted">You’ll approve <strong data-amount>$150.72</strong> on their secure page, then come straight back here. Your bag is saved.</p>
+            <div class="progress" style="width:200px"><div class="progress__bar" style="--p:70%"></div></div>
+            <p class="small muted">Nothing happening? <button class="link" data-set-state="processing">Continue manually</button></p>
+          </div>
+        </section>
+
+        <!-- STATE · Declined -->
+        <section class="pay__state" data-state="declined" hidden>
+          <div class="pay__body pay__body--center">
+            <div class="pay__icon pay__icon--danger"><svg class="icon icon--xl"><use href="#i-close"/></svg></div>
+            <h1 class="h3">That payment didn’t go through</h1>
+            <p class="muted">Your bank declined the charge. <strong>You haven’t been charged</strong> and everything is still in your bag.</p>
+            <div class="alert alert--danger" style="text-align:left; width:100%">
+              <svg class="icon"><use href="#i-info"/></svg>
+              <p><strong>What usually fixes it:</strong> check the card number and expiry, make sure there are enough funds, or approve the payment in your banking app.</p>
+            </div>
+            <a class="btn btn--lg btn--block" href="checkout.html?declined=1#payment">Try again</a>
+            <a class="btn btn--secondary btn--lg btn--block" href="checkout.html#payment">Use a different payment method</a>
+            <p class="small muted">Reference <span class="num">PAY-7F3K-9921</span> · <a class="link" href="help.html">Contact support</a></p>
+          </div>
+        </section>
+      </div>
+
+      <div class="pay__switch" aria-label="Mockup state switcher">
+        <span class="label">Mockup states</span>
+        <div class="segmented">
+          <button data-set-state="verify" aria-pressed="true">Verify</button>
+          <button data-set-state="processing" aria-pressed="false">Processing</button>
+          <button data-set-state="redirect" aria-pressed="false">Redirect</button>
+          <button data-set-state="declined" aria-pressed="false">Declined</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/payment.js"></script>
+</body>
+</html>

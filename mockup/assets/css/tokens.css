@@ -1,0 +1,154 @@
+/* ==========================================================================
+   SORREL — Design tokens
+   Single source of truth. Every colour, size and timing used in the mockup
+   comes from here. In React, import this file once at the app root.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour · primitives ------------------------------------------- */
+
+  /* Neutrals — pure white page, neutral greys — no cream or yellow tint anywhere */
+  --c-white: #ffffff;
+  --c-paper: #ffffff;   /* page background */
+  --c-bone: #f5f5f5;    /* sunken surfaces, image placeholders */
+  --c-oat: #e5e5e5;     /* strong dividers, disabled fills */
+  --c-sand: #cccccc;    /* input borders */
+  --c-stone: #707070;   /* placeholders, "optional", inactive steps — AA on paper/white, not on bone */
+  --c-graphite: #5d5b5b;/* secondary text */
+  --c-ink: #1b1a16;     /* primary text, primary buttons */
+
+  /* Sorrel — the brand accent (copper red) */
+  --c-sorrel-50: #faeee7;
+  --c-sorrel-100: #f3d8ca;
+  --c-sorrel-300: #db9475;
+  --c-sorrel-500: #bf5a34;
+  --c-sorrel-600: #a44a28;
+  --c-sorrel-700: #83391e;
+
+  /* Pine — the deep secondary (dark surfaces) */
+  --c-pine-50: #e6ece6;
+  --c-pine-300: #8fa596;
+  --c-pine-500: #3b5747;
+  --c-pine-700: #223529;
+  --c-pine-900: #17251d;
+
+  /* Feedback */
+  --c-success: #2f6b4a;
+  --c-success-bg: #e3efe6;
+  --c-warning: #8a5a0e;
+  --c-warning-bg: #f9efd8;
+  --c-danger: #b0302a;
+  --c-danger-bg: #f8e3e0;
+  --c-info: #2f5d8a;
+  --c-info-bg: #e3ecf4;
+
+  /* ---- Colour · semantic (use these in components) -------------------- */
+  --bg: var(--c-paper);
+  --surface: var(--c-white);
+  --surface-sunken: var(--c-bone);
+  --text: var(--c-ink);
+  --text-muted: var(--c-graphite);
+  --text-subtle: var(--c-stone);
+  --border: rgba(27, 26, 22, 0.14);
+  --border-strong: var(--c-ink);
+  --border-input: var(--c-sand);
+  --accent: var(--c-sorrel-500);
+  --accent-strong: var(--c-sorrel-600);
+  --accent-soft: var(--c-sorrel-50);
+  --inverse-bg: var(--c-pine-700);
+  --inverse-text: #ffffff;
+  --inverse-muted: rgba(255, 255, 255, 0.68);
+  --inverse-border: rgba(255, 255, 255, 0.18);
+  --scrim: rgba(27, 26, 22, 0.42);
+
+  /* ---- Typography ----------------------------------------------------- */
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Source Sans 3", "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --fs-display-xl: clamp(3.25rem, 7.4vw, 7.25rem); /* 52 → 116 */
+  --fs-display-l: clamp(2.75rem, 5.4vw, 5rem);     /* 44 → 80  */
+  --fs-h1: clamp(2.25rem, 3.7vw, 3.5rem);          /* 36 → 56  */
+  --fs-h2: clamp(1.75rem, 2.7vw, 2.5rem);          /* 28 → 40  */
+  --fs-h3: clamp(1.375rem, 1.9vw, 1.75rem);        /* 22 → 28  */
+  --fs-h4: 1.25rem;     /* 20 */
+  --fs-lg: 1.125rem;    /* 18 */
+  --fs-md: 1rem;        /* 16 */
+  --fs-base: 0.9375rem; /* 15 — body */
+  --fs-sm: 0.8125rem;   /* 13 */
+  --fs-xs: 0.6875rem;   /* 11 — labels, always uppercase */
+
+  --lh-tight: 1.02;
+  --lh-snug: 1.2;
+  --lh-body: 1.6;
+
+  --tracking-display: -0.025em;
+  --tracking-label: 0.14em;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  /* ---- Space (4px base) ------------------------------------------------ */
+  --sp-1: 0.25rem;  /* 4  */
+  --sp-2: 0.5rem;   /* 8  */
+  --sp-3: 0.75rem;  /* 12 */
+  --sp-4: 1rem;     /* 16 */
+  --sp-5: 1.25rem;  /* 20 */
+  --sp-6: 1.5rem;   /* 24 */
+  --sp-8: 2rem;     /* 32 */
+  --sp-10: 2.5rem;  /* 40 */
+  --sp-12: 3rem;    /* 48 */
+  --sp-16: 4rem;    /* 64 */
+  --sp-20: 5rem;    /* 80 */
+  --sp-24: 6rem;    /* 96 */
+  --sp-32: 8rem;    /* 128 */
+
+  /* ---- Layout ---------------------------------------------------------- */
+  --container: 1440px;
+  --container-narrow: 1120px;
+  --container-text: 680px;
+  --gutter: 1.5rem;                         /* column gap */
+  --page-pad: clamp(1rem, 3.2vw, 2.75rem);  /* side padding */
+  --section: clamp(4rem, 8vw, 7.5rem);      /* vertical rhythm between sections */
+  --header-h: 72px;
+  --announce-h: 36px;
+
+  /* ---- Shape ----------------------------------------------------------- */
+  --radius-0: 0;        /* images, cards, drawers */
+  --radius-1: 2px;      /* buttons, inputs, tags */
+  --radius-pill: 999px; /* swatches, counters, status dots */
+
+  /* ---- Elevation (used sparingly — overlays only) ---------------------- */
+  --shadow-pop: 0 12px 32px -12px rgba(27, 26, 22, 0.22);
+  --shadow-overlay: 0 32px 80px -24px rgba(27, 26, 22, 0.36);
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur: 260ms;
+  --dur-slow: 520ms;
+
+  /* ---- Layers ---------------------------------------------------------- */
+  --z-sticky: 40;
+  --z-header: 60;
+  --z-overlay: 80;
+  --z-drawer: 90;
+  --z-modal: 100;
+  --z-toast: 110;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-h: 60px;
+    --gutter: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur: 1ms;
+    --dur-slow: 1ms;
+  }
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your bag — Sorrel</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/checkout.css">
+</head>
+<body data-page="cart">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-slot="header"></div>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-head">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol><li><a href="index.html">Home</a></li><li><span aria-current="page">Bag</span></li></ol>
+        </nav>
+        <div class="page-head__row">
+          <h1 class="display-l page-head__title">Your bag<sup class="num" data-cart-count-text></sup></h1>
+          <a class="link-arrow" href="shop.html"><svg class="icon" style="transform:none"><use href="#i-arrow-left"/></svg> Continue shopping</a>
+        </div>
+      </header>
+
+      <!-- Filled state -->
+      <div class="cart" data-cart-filled>
+        <section class="cart__main" aria-label="Items in your bag">
+          <div class="ship-meter cart__meter" data-cart-meter></div>
+
+          <div class="cart__cols label muted" aria-hidden="true"><span>Product</span><span>Quantity</span><span>Total</span></div>
+          <div data-cart-lines></div>
+
+          <div class="accordion cart__extras">
+            <details class="accordion__item">
+              <summary><span class="row" style="gap:12px"><svg class="icon"><use href="#i-gift"/></svg> Is this a gift?</span> <span class="accordion__icon"></span></summary>
+              <div class="accordion__panel stack">
+                <label class="check"><input type="checkbox"> <span>Wrap it in recycled tissue and a Sorrel box <span class="muted">· $5</span></span></label>
+                <div class="field">
+                  <label class="field__label" for="gift-note">Gift note <span class="field__optional">Optional</span></label>
+                  <textarea class="textarea" id="gift-note" maxlength="200" placeholder="We’ll handwrite this on a card. Prices are left off the packing slip."></textarea>
+                </div>
+              </div>
+            </details>
+            <details class="accordion__item">
+              <summary><span class="row" style="gap:12px"><svg class="icon"><use href="#i-edit"/></svg> Add a note to your order</span> <span class="accordion__icon"></span></summary>
+              <div class="accordion__panel">
+                <textarea class="textarea" aria-label="Order note" placeholder="Delivery instructions, or anything we should know."></textarea>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <aside class="cart__aside" aria-label="Order summary">
+          <div class="panel cart__summary">
+            <h2 class="h3">Order summary</h2>
+            <div data-promo></div>
+            <div data-totals></div>
+            <p class="small muted">Express delivery and store pickup can be chosen at checkout.</p>
+            <a class="btn btn--lg btn--block" href="checkout.html"><svg class="icon"><use href="#i-lock"/></svg> Secure checkout</a>
+
+            <div class="divider">or pay faster with</div>
+            <div class="express">
+              <button class="express__btn" data-express="PayPal">PayPal</button>
+              <button class="express__btn" data-express="Apple Pay">Apple Pay</button>
+              <button class="express__btn" data-express="Google Pay">Google Pay</button>
+            </div>
+          </div>
+
+          <ul class="cart__trust">
+            <li><svg class="icon"><use href="#i-shield"/></svg><span><strong>Encrypted, secure payment</strong><br><span class="muted">We never store your card details.</span></span></li>
+            <li><svg class="icon"><use href="#i-returns"/></svg><span><strong>Free returns for 30 days</strong><br><span class="muted">Prepaid label in every box.</span></span></li>
+            <li><svg class="icon"><use href="#i-chat"/></svg><span><strong>Need a hand?</strong><br><span class="muted"><a class="link" href="help.html">Chat with us</a> or call 1-800-555-0142.</span></span></li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Empty state -->
+      <div class="hide" data-cart-empty>
+        <div class="empty">
+          <div class="empty__icon"><svg class="icon icon--lg"><use href="#i-bag"/></svg></div>
+          <h2 class="h2">Your bag is empty</h2>
+          <p>Nothing here yet. The new season has just arrived — or pick up from your wishlist.</p>
+          <div class="row row--wrap" style="justify-content:center">
+            <a class="btn btn--lg" href="shop.html">Shop new arrivals</a>
+            <a class="btn btn--secondary btn--lg" href="wishlist.html">View wishlist</a>
+          </div>
+          <p class="small"><a class="link" href="cart.html?reset=1">Mockup: restore the demo bag</a></p>
+        </div>
+      </div>
+    </div>
+
+    <section class="section section--rule mt-16" aria-labelledby="also-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__title">
+            <span class="eyebrow">Before you go</span>
+            <h2 class="h2" id="also-title">Goes well with what’s in your <em>bag</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <div class="rail-nav">
+              <button class="icon-btn icon-btn--bordered" data-rail="#also-rail" data-dir="-1" aria-label="Previous"><svg class="icon"><use href="#i-arrow-left"/></svg></button>
+              <button class="icon-btn icon-btn--bordered" data-rail="#also-rail" data-dir="1" aria-label="Next"><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="rail" style="--per:5" id="also-rail" data-products="ids:washed-twill-cap,camden-wool-blazer,canvas-daypack,chambray-work-shirt,loopback-sweatshirt,straight-leg-jean,round-wire-sunglasses" data-compact></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/cart.js"></script>
+</body>
+</html>

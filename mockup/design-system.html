@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system — Sorrel</title>
+  <meta name="description" content="Sorrel design system: colour, typography, spacing, icons and every UI component with its states.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/design-system.css">
+</head>
+<body data-page="design-system">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="ds">
+
+    <!-- ═══ Sidebar ═══════════════════════════════════════════════════════ -->
+    <aside class="ds-side">
+      <div class="ds-side__brand">
+        <a class="logo" href="index.html" aria-label="Sorrel — storefront home">Sorrel<i>.</i></a>
+        <span>Design system · v1.0</span>
+      </div>
+      <nav class="ds-nav" aria-label="Design system sections">
+        <div>
+          <h2 class="label">Foundations</h2>
+          <a href="#overview"><i>00</i>Overview</a>
+          <a href="#brand"><i>01</i>Brand</a>
+          <a href="#colour"><i>02</i>Colour</a>
+          <a href="#type"><i>03</i>Typography</a>
+          <a href="#layout"><i>04</i>Space &amp; layout</a>
+          <a href="#shape"><i>05</i>Shape &amp; motion</a>
+          <a href="#icons"><i>06</i>Icons</a>
+        </div>
+        <div>
+          <h2 class="label">Components</h2>
+          <a href="#buttons"><i>07</i>Buttons</a>
+          <a href="#forms"><i>08</i>Form controls</a>
+          <a href="#selection"><i>09</i>Selection</a>
+          <a href="#labels"><i>10</i>Badges &amp; status</a>
+          <a href="#product"><i>11</i>Product</a>
+          <a href="#navigation"><i>12</i>Navigation</a>
+          <a href="#feedback"><i>13</i>Feedback</a>
+          <a href="#overlays"><i>14</i>Overlays</a>
+          <a href="#commerce"><i>15</i>Commerce</a>
+        </div>
+        <div>
+          <h2 class="label">Reference</h2>
+          <a href="#screens"><i>16</i>Screens</a>
+          <a href="css-guide.html"><i>→</i>CSS guide</a>
+          <a href="admin/index.html"><i>→</i>Admin panel</a>
+          <a href="admin/design-system.html"><i>→</i>Admin design system</a>
+        </div>
+      </nav>
+      <div class="ds-side__foot">
+        <a class="link-arrow" href="index.html">View storefront <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </aside>
+
+    <main class="ds-main" id="main">
+
+      <!-- ═══ 00 Overview ═════════════════════════════════════════════════ -->
+      <header class="ds-cover" id="overview">
+        <span class="eyebrow">Sorrel design system</span>
+        <h1 class="display-l">One system, every <em>screen</em>.</h1>
+        <p class="lead">Everything the storefront is built from — tokens, type, icons and components — shown with the real CSS, not pictures of it. If it’s on this page you can use it. If it isn’t, it doesn’t exist yet.</p>
+
+        <dl class="ds-meta">
+          <div><dt class="label">Version</dt><dd>1.0 · December 2026</dd></div>
+          <div><dt class="label">Screens</dt><dd>14 pages · 3 breakpoints</dd></div>
+          <div><dt class="label">Type</dt><dd>Fraunces · Source Sans 3</dd></div>
+          <div><dt class="label">Source of truth</dt><dd><code class="ds-code">assets/css/tokens.css</code></dd></div>
+        </dl>
+
+        <div class="ds-principles">
+          <div class="ds-principle"><span class="index">01</span><div><h2 class="h4">White, with hairlines</h2><p>The page is pure white. Surfaces are told apart by a one-pixel border or a quiet sunken grey — never by a drop shadow. Colour comes from the photography and one accent.</p></div></div>
+          <div class="ds-principle"><span class="index">02</span><div><h2 class="h4">One italic word</h2><p>Headlines are set in Fraunces. Exactly one word per headline goes italic and sorrel. It’s the brand’s tone of voice made visible — never a whole line, never two words.</p></div></div>
+          <div class="ds-principle"><span class="index">03</span><div><h2 class="h4">Actions are square, choices are round</h2><p>Anything that does something is a 2px-radius rectangle. Anything that picks or filters is a pill or a circle. Size tiles are the one deliberate exception: they behave like a keypad.</p></div></div>
+          <div class="ds-principle"><span class="index">04</span><div><h2 class="h4">Hairlines over shadows</h2><p>Structure comes from 1px rules at 14% ink, generous space and the grid. Shadows appear only on things that float above the page: drawers, modals and toasts.</p></div></div>
+        </div>
+      </header>
+
+      <!-- ═══ 01 Brand ════════════════════════════════════════════════════ -->
+      <section class="ds-section" id="brand">
+        <header class="ds-section__head">
+          <span class="ds-section__num">01 — Foundations</span>
+          <h2 class="h1">Brand</h2>
+          <p class="lead">Sorrel is a placeholder name for the mockup. The wordmark is live text, so renaming the shop is a one-line change.</p>
+        </header>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Wordmark</h3><code class="ds-code">.logo</code><span class="ds-react">&lt;Logo size="md | lg" /&gt;</span></div>
+          <p class="ds-block__note">The word in Fraunces 460 at optical size 72, tracked −0.04em, closed with a sorrel full stop. Keep clear space equal to the height of the “S” on every side. Minimum size 20px.</p>
+          <div class="ds-spec ds-logos">
+            <div class="ds-logo ds-spec--paper"><div class="ds-clear"><span class="logo">Sorrel<i>.</i></span></div><small>Primary · on paper · clear space shown</small></div>
+            <div class="ds-logo ds-logo--pine on-dark"><span class="logo">Sorrel<i>.</i></span><small>Reversed · on pine</small></div>
+            <div class="ds-logo ds-spec--bone"><img src="assets/img/favicon.svg" alt="Sorrel monogram: italic S in a sorrel circle"><small>Monogram · favicon</small></div>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Voice</h3></div>
+          <p class="ds-block__note">Plain, specific and a little dry. Write the way a good shop assistant talks: say what the thing is, then why it matters.</p>
+          <div class="ds-rules">
+            <div class="ds-rule">
+              <h4 class="label"><svg class="icon icon--sm"><use href="#i-check"/></svg> Do</h4>
+              <ul>
+                <li>Sentence case everywhere. Uppercase only comes from <code>.label</code> in CSS.</li>
+                <li>Name the next step on buttons: “Continue to shipping”, not “Next”.</li>
+                <li>Errors say how to fix it: “Check the card number — it should be 15 or 16 digits.”</li>
+                <li>Use numerals and real dates: “Arrives Tue 9 – Thu 11 Dec”.</li>
+              </ul>
+            </div>
+            <div class="ds-rule ds-rule--dont">
+              <h4 class="label"><svg class="icon icon--sm"><use href="#i-close"/></svg> Don’t</h4>
+              <ul>
+                <li>Exclamation marks, “Oops!”, or apologising for the user’s typo.</li>
+                <li>Fake urgency — countdown timers, “3 people are looking at this”.</li>
+                <li>Typing capitals in HTML. Screen readers spell them out.</li>
+                <li>More than one italic word in a headline.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 02 Colour ═══════════════════════════════════════════════════ -->
+      <section class="ds-section" id="colour">
+        <header class="ds-section__head">
+          <span class="ds-section__num">02 — Foundations</span>
+          <h2 class="h1">Colour</h2>
+          <p class="lead">Warm neutrals do nine-tenths of the work. Pine is the dark surface. Sorrel is used like a red pen — sparingly, and only where it means something. Click any swatch to copy its token.</p>
+        </header>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Neutrals</h3><code class="ds-code">--c-*</code></div>
+          <p class="ds-block__note">The page is pure white and the greys are neutral — no cream or yellow tint — so colour comes only from the photography and the accent. The ratio in each chip is the best achievable text contrast on that colour.</p>
+          <div class="ds-swatches" data-swatches="--c-white:White:Inputs, cards, panels|--c-paper:Paper:Page background|--c-bone:Bone:Sunken surfaces, image placeholders|--c-oat:Oat:Strong dividers, disabled fills|--c-sand:Sand:Input borders|--c-stone:Stone:Placeholders, decorative text|--c-graphite:Graphite:Secondary text|--c-ink:Ink:Text, primary buttons"></div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Sorrel — accent</h3><code class="ds-code">--c-sorrel-*</code></div>
+          <p class="ds-block__note">The copper-red of sorrel seed heads. <strong>500</strong> is the brand colour for graphics; <strong>600</strong> is the one to use for text and fills because it clears AA on paper.</p>
+          <div class="ds-swatches" data-swatches="--c-sorrel-50:Sorrel 50:Tinted backgrounds|--c-sorrel-100:Sorrel 100:Text selection, halo|--c-sorrel-300:Sorrel 300:Accent on dark surfaces|--c-sorrel-500:Sorrel 500:Brand colour, dots, bars|--c-sorrel-600:Sorrel 600:Accent text, sale, hover|--c-sorrel-700:Sorrel 700:Pressed state"></div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Pine — dark surface</h3><code class="ds-code">--c-pine-*</code></div>
+          <p class="ds-block__note">Used for the announcement bar, footer and full-bleed editorial bands. Add <code>.on-dark</code> to a container and text, links and focus rings inside it switch automatically.</p>
+          <div class="ds-swatches" data-swatches="--c-pine-50:Pine 50:Tinted backgrounds|--c-pine-300:Pine 300:Muted graphics on dark|--c-pine-500:Pine 500:Code, secondary accents|--c-pine-700:Pine 700:Inverse surface|--c-pine-900:Pine 900:Deepest surface"></div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Feedback</h3><code class="ds-code">--c-success · --c-warning · --c-danger · --c-info</code></div>
+          <p class="ds-block__note">Each has a foreground and a tinted background that are always used as a pair. Colour is never the only signal — every message also carries an icon or a word.</p>
+          <div class="ds-swatches" data-swatches="--c-success:Success:In stock, applied, paid|--c-success-bg:Success bg:|--c-warning:Warning:Low stock, delays|--c-warning-bg:Warning bg:|--c-danger:Danger:Errors, declined|--c-danger-bg:Danger bg:|--c-info:Info:Neutral notices|--c-info-bg:Info bg:"></div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Semantic aliases</h3></div>
+          <p class="ds-block__note">Components never reference a primitive directly for surfaces, text or borders — they use these. Re-theming (a dark mode, a seasonal skin) means remapping this table and nothing else.</p>
+          <div class="table-scroll">
+            <table class="ds-table">
+              <thead><tr><th>Token</th><th>Resolves to</th><th>Value</th><th>Use</th></tr></thead>
+              <tbody>
+                <tr><td><code>--bg</code></td><td><code>--c-paper</code></td><td data-alias="--bg"></td><td class="muted">Page background</td></tr>
+                <tr><td><code>--surface</code></td><td><code>--c-white</code></td><td data-alias="--surface"></td><td class="muted">Inputs, panels, option cards</td></tr>
+                <tr><td><code>--surface-sunken</code></td><td><code>--c-bone</code></td><td data-alias="--surface-sunken"></td><td class="muted">Order summary, image placeholder, hover fill</td></tr>
+                <tr><td><code>--text</code></td><td><code>--c-ink</code></td><td data-alias="--text"></td><td class="muted">Body copy and headings</td></tr>
+                <tr><td><code>--text-muted</code></td><td><code>--c-graphite</code></td><td data-alias="--text-muted"></td><td class="muted">Secondary copy, meta, hints</td></tr>
+                <tr><td><code>--text-subtle</code></td><td><code>--c-stone</code></td><td data-alias="--text-subtle"></td><td class="muted">Placeholders, “Optional”, struck-through prices, upcoming steps</td></tr>
+                <tr><td><code>--border</code></td><td>ink @ 14%</td><td data-alias="--border"></td><td class="muted">Hairline dividers, card outlines</td></tr>
+                <tr><td><code>--border-input</code></td><td><code>--c-sand</code></td><td data-alias="--border-input"></td><td class="muted">Form control borders (3:1 against white)</td></tr>
+                <tr><td><code>--accent</code></td><td><code>--c-sorrel-500</code></td><td data-alias="--accent"></td><td class="muted">Graphics only</td></tr>
+                <tr><td><code>--accent-strong</code></td><td><code>--c-sorrel-600</code></td><td data-alias="--accent-strong"></td><td class="muted">Accent text, italic word, sale price</td></tr>
+                <tr><td><code>--inverse-bg</code></td><td><code>--c-pine-700</code></td><td data-alias="--inverse-bg"></td><td class="muted">Dark bands, footer</td></tr>
+                <tr><td><code>--inverse-text</code></td><td>—</td><td data-alias="--inverse-text"></td><td class="muted">Text on dark</td></tr>
+                <tr><td><code>--scrim</code></td><td>ink @ 42%</td><td data-alias="--scrim"></td><td class="muted">Behind drawers and modals</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Contrast</h3></div>
+          <p class="ds-block__note">Measured live from the stylesheet against WCAG 2.2. <strong>AA</strong> needs 4.5 : 1 for body text; <strong>AA large</strong> (3 : 1) is acceptable only for 24px+ text, icons and control borders.</p>
+          <div class="table-scroll">
+            <table class="ds-table" data-contrast>
+              <thead><tr><th>Sample</th><th>Pair</th><th>Used for</th><th>Ratio</th><th>WCAG</th></tr></thead>
+              <tbody>
+                <tr data-pair="--text/--bg"><td class="muted">Body copy, headings</td></tr>
+                <tr data-pair="--text-muted/--bg"><td class="muted">Secondary copy, product meta</td></tr>
+                <tr data-pair="--text-muted/--surface-sunken"><td class="muted">Secondary copy in the order summary</td></tr>
+                <tr data-pair="--text-subtle/--surface"><td class="muted">Placeholders inside inputs</td></tr>
+                <tr data-pair="--text-subtle/--bg"><td class="muted">“Optional”, counts, struck-through prices, upcoming steps</td></tr>
+                <tr data-pair="--text-subtle/--surface-sunken"><td class="muted">Supplementary only on sunken surfaces — use <code>--text-muted</code> for anything that matters</td></tr>
+                <tr data-pair="--accent-strong/--bg"><td class="muted">Italic headline word, sale price, link hover</td></tr>
+                <tr data-pair="--accent/--bg"><td class="muted">Graphics and large display type only</td></tr>
+                <tr data-pair="--c-paper/--c-ink"><td class="muted">Primary button</td></tr>
+                <tr data-pair="--c-white/--c-sorrel-600"><td class="muted">Accent button, sale badge</td></tr>
+                <tr data-pair="--inverse-text/--inverse-bg"><td class="muted">Text on pine</td></tr>
+                <tr data-pair="--inverse-muted/--inverse-bg"><td class="muted">Secondary text on pine</td></tr>
+                <tr data-pair="--c-sorrel-300/--inverse-bg"><td class="muted">Italic headline word on pine</td></tr>
+                <tr data-pair="--c-danger/--surface"><td class="muted">Field error text</td></tr>
+                <tr data-pair="--c-success/--c-success-bg"><td class="muted">Success status, promo applied</td></tr>
+                <tr data-pair="--c-warning/--c-warning-bg"><td class="muted">Warning status</td></tr>
+                <tr data-pair="--c-danger/--c-danger-bg"><td class="muted">Danger status</td></tr>
+                <tr data-pair="--c-info/--c-info-bg"><td class="muted">Info status</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 03 Typography ═══════════════════════════════════════════════ -->
+      <section class="ds-section" id="type">
+        <header class="ds-section__head">
+          <span class="ds-section__num">03 — Foundations</span>
+          <h2 class="h1">Typography</h2>
+          <p class="lead">Two families. A soft, old-style serif for anything the brand is <em style="font-family:var(--font-display);font-style:italic;color:var(--accent-strong)">saying</em>; a quiet grotesque for anything the interface is doing.</p>
+        </header>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Families</h3><code class="ds-code">--font-display · --font-sans</code></div>
+          <div class="ds-spec ds-faces">
+            <div class="ds-face">
+              <span class="label muted">Display</span>
+              <div class="ds-face__aa" style="font-family:var(--font-display);font-weight:340">Aa<em style="font-style:italic">Rr</em></div>
+              <p class="h3">Fraunces</p>
+              <p class="ds-face__glyphs" style="font-family:var(--font-display)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp;?!$€£</p>
+              <div class="ds-face__weights" style="font-family:var(--font-display)"><span style="font-weight:300;font-style:italic">Light italic 300</span><span style="font-weight:340">Display 340</span><span style="font-weight:380">Heading 380</span><span style="font-weight:460">Logo 460</span></div>
+              <dl><dt>Use</dt><dd>Display, H1–H3, drawer titles, index numerals</dd><dt>Source</dt><dd>Google Fonts · variable (opsz, wght, ital) · OFL</dd><dt>Fallback</dt><dd>Iowan Old Style, Palatino, Georgia</dd></dl>
+            </div>
+            <div class="ds-face">
+              <span class="label muted">Interface</span>
+              <div class="ds-face__aa" style="font-weight:500">Aa<span style="font-weight:400;color:var(--text-subtle)">Gg</span></div>
+              <p class="h3" style="font-family:var(--font-sans);font-weight:500;letter-spacing:-0.01em">Source Sans 3</p>
+              <p class="ds-face__glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp;?!$€£</p>
+              <div class="ds-face__weights"><span style="font-weight:400">Regular 400</span><span style="font-weight:500">Medium 500</span><span style="font-weight:600">Semibold 600</span></div>
+              <dl><dt>Use</dt><dd>Body, UI, labels, H4–H5, prices</dd><dt>Source</dt><dd>Google Fonts · variable (wght) · OFL</dd><dt>Fallback</dt><dd>Helvetica Neue, Arial</dd></dl>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Scale</h3><code class="ds-code">--fs-*</code><span class="ds-react">&lt;Heading level size /&gt; · &lt;Text variant /&gt;</span></div>
+          <p class="ds-block__note">Display and heading sizes are fluid (<code>clamp()</code>) — the values on the left are measured at your current window width, so resize to see the range. Body sizes are fixed.</p>
+          <div class="ds-spec">
+            <div class="ds-type"><div class="ds-type__meta"><b>Display XL</b><span class="ds-type__class">.display-xl</span><span data-type-meta></span></div><p class="ds-type__sample display-xl">Made to be <em>worn</em></p></div>
+            <div class="ds-type"><div class="ds-type__meta"><b>Display L</b><span class="ds-type__class">.display-l</span><span data-type-meta></span></div><p class="ds-type__sample display-l">We’ll <em>mend</em> it</p></div>
+            <div class="ds-type"><div class="ds-type__meta"><b>Heading 1</b><span class="ds-type__class">.h1</span><span data-type-meta></span></div><p class="ds-type__sample h1">Small batches, <em>on purpose</em></p></div>
+            <div class="ds-type"><div class="ds-type__meta"><b>Heading 2</b><span class="ds-type__class">.h2</span><span data-type-meta></span></div><p class="ds-type__sample h2">New this <em>week</em></p></div>
+            <div class="ds-type"><div class="ds-type__meta"><b>Heading 3</b><span class="ds-type__class">.h3</span><span data-type-meta></span></div><p class="ds-type__sample h3">Traceable wool</p></div>
+            <div class="ds-type"><div class="ds-type__meta"><b>Heading 4</b><span class="ds-type__class">.h4</span><span data-type-meta></span></div><p class="ds-type__sample h4">Orders &amp; delivery</p></div>
+            <div class="ds-type"><div class="ds-type__meta"><b>Heading 5</b><span class="ds-type__class">.h5</span><span data-type-meta></span></div><p class="ds-type__sample h5">Soft tailoring</p></div>
+            <div class="ds-type"><div class="ds-type__meta"><b>Lead</b><span class="ds-type__class">.lead</span><span data-type-meta></span></div><p class="ds-type__sample lead">Sorrel started with one waxed jacket and a stubborn idea: that clothes should get better the longer you own them.</p></div>
+            <div class="ds-type"><div class="ds-type__meta"><b>Body</b><span class="ds-type__class">body · 15px</span><span data-type-meta></span></div><p class="ds-type__sample" style="max-width:62ch">We cut what we expect to sell and not much more. When something sells out we make it again — usually in six weeks — rather than gambling on a warehouse full of stock we’ll have to discount.</p></div>
+            <div class="ds-type"><div class="ds-type__meta"><b>Small</b><span class="ds-type__class">.small</span><span data-type-meta></span></div><p class="ds-type__sample small">Shipping and taxes calculated at checkout. Free returns within 30 days.</p></div>
+            <div class="ds-type"><div class="ds-type__meta"><b>Label</b><span class="ds-type__class">.label</span><span data-type-meta></span></div><p class="ds-type__sample label">Free shipping over $150</p></div>
+            <div class="ds-type"><div class="ds-type__meta"><b>Eyebrow</b><span class="ds-type__class">.eyebrow</span><span data-type-meta></span></div><p class="ds-type__sample eyebrow">The Autumn Edit</p></div>
+            <div class="ds-type"><div class="ds-type__meta"><b>Index</b><span class="ds-type__class">.index</span><span data-type-meta></span></div><p class="ds-type__sample index">01 &nbsp; 02 &nbsp; 03</p></div>
+            <div class="ds-type"><div class="ds-type__meta"><b>Numerals</b><span class="ds-type__class">.num</span><span data-type-meta></span></div><p class="ds-type__sample num h4">$1,248.00 &nbsp;·&nbsp; $96.50 &nbsp;·&nbsp; 0123456789</p></div>
+          </div>
+          <div class="ds-rules">
+            <div class="ds-rule">
+              <h4 class="label"><svg class="icon icon--sm"><use href="#i-check"/></svg> Do</h4>
+              <ul>
+                <li>Wrap the single accent word in <code>&lt;em&gt;</code> — colour and italic come for free.</li>
+                <li>Use <code>.num</code> wherever digits line up in columns: prices, totals, quantities.</li>
+                <li>Keep body copy under ~68 characters a line (<code>.container--text</code>).</li>
+              </ul>
+            </div>
+            <div class="ds-rule ds-rule--dont">
+              <h4 class="label"><svg class="icon icon--sm"><use href="#i-close"/></svg> Don’t</h4>
+              <ul>
+                <li>Set running text in Fraunces below 20px — it’s a display face. (Italic index numerals are the one exception.)</li>
+                <li>Use bold (700) for emphasis in running text. Medium (500) is the ceiling.</li>
+                <li>Uppercase anything larger than 12px.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 04 Space & layout ═══════════════════════════════════════════ -->
+      <section class="ds-section" id="layout">
+        <header class="ds-section__head">
+          <span class="ds-section__num">04 — Foundations</span>
+          <h2 class="h1">Space &amp; layout</h2>
+          <p class="lead">A 4px spacing unit, a 12-column grid and three breakpoints. Whitespace is treated as a material — sections breathe at 64 to 120px.</p>
+        </header>
+
+        <div class="ds-grid" style="--n:2">
+          <div class="ds-block" style="margin-top:0">
+            <div class="ds-block__head"><h3 class="h4">Spacing scale</h3><code class="ds-code">--sp-*</code></div>
+            <ul class="ds-space" data-space></ul>
+          </div>
+          <div class="ds-block" style="margin-top:0">
+            <div class="ds-block__head"><h3 class="h4">Breakpoints</h3></div>
+            <table class="ds-table">
+              <thead><tr><th>Name</th><th>Range</th><th>What changes</th></tr></thead>
+              <tbody>
+                <tr><td>Mobile</td><td class="num nowrap">≤ 720px</td><td class="muted">2-up product grid, 12px gutter, 60px header, modals become bottom sheets, sticky add-to-bag bar</td></tr>
+                <tr><td>Tablet</td><td class="num nowrap">721 – 1024</td><td class="muted">3-up grid, navigation behind the burger, filters move into a drawer</td></tr>
+                <tr><td>Desktop</td><td class="num nowrap">≥ 1025px</td><td class="muted">4-up grid, full navigation, sidebar filters, two-column checkout</td></tr>
+                <tr><td>Max</td><td class="num nowrap">1440px</td><td class="muted"><code>--container</code>; content stops growing, margins take the rest</td></tr>
+              </tbody>
+            </table>
+            <p class="ds-cap" style="margin-top:var(--sp-4)">Two minor breakpoints exist for content only: 560px (form fields stack) and 900px (editorial splits stack).</p>
+
+            <div class="ds-block__head" style="margin-top:var(--sp-10)"><h3 class="h4">Layout tokens</h3></div>
+            <table class="ds-table">
+              <tbody>
+                <tr><td><code>--gutter</code></td><td class="muted">24px · 12px on mobile</td></tr>
+                <tr><td><code>--page-pad</code></td><td class="muted">clamp(16px → 44px) side padding</td></tr>
+                <tr><td><code>--section</code></td><td class="muted">clamp(64px → 120px) between sections</td></tr>
+                <tr><td><code>--container-narrow</code></td><td class="muted">1120px — account, cart, checkout</td></tr>
+                <tr><td><code>--container-text</code></td><td class="muted">680px — long-form reading</td></tr>
+                <tr><td><code>--header-h</code></td><td class="muted">72px · 60px on mobile</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Grid</h3><code class="ds-code">.container &gt; .grid</code><span class="ds-react">&lt;Container&gt; · &lt;Grid&gt;</span></div>
+          <p class="ds-block__note">12 fluid columns with a fixed gutter. Editorial layouts deliberately leave a column empty (a 6 / 1 / 5 split) so text never butts against imagery.</p>
+          <div class="ds-spec ds-spec--pad">
+            <div class="ds-cols"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i></div>
+            <div class="ds-spans hide-mobile">
+              <span style="grid-column:span 3">Filters · 3</span><span style="grid-column:span 9">Product grid · 9</span>
+              <span style="grid-column:span 7">Gallery · 7</span><span style="grid-column:9 / span 4">Buy box · 4</span>
+              <span style="grid-column:span 6">Image · 6</span><span style="grid-column:8 / span 5">Copy · 5</span>
+              <span style="grid-column:span 7">Checkout form · 7</span><span style="grid-column:span 5">Order summary · 5</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Image ratios</h3><code class="ds-code">.media--*</code><span class="ds-react">&lt;Media ratio="4x5" /&gt;</span></div>
+          <p class="ds-block__note">Every image sits in a ratio box so the page never jumps while photos load. Product imagery is always <strong>4 : 5</strong>.</p>
+          <div class="ds-spec ds-spec--pad">
+            <div class="ds-ratios">
+              <figure><div class="media media--4x5">4 : 5</div><figcaption>Product</figcaption></figure>
+              <figure><div class="media media--3x4">3 : 4</div><figcaption>Editorial portrait</figcaption></figure>
+              <figure><div class="media media--2x3">2 : 3</div><figcaption>Tall feature</figcaption></figure>
+              <figure><div class="media media--1x1">1 : 1</div><figcaption>Thumbnail</figcaption></figure>
+              <figure style="width:150px"><div class="media media--3x2">3 : 2</div><figcaption>Story, store</figcaption></figure>
+              <figure style="width:178px"><div class="media media--16x9">16 : 9</div><figcaption>Banner</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 05 Shape & motion ═══════════════════════════════════════════ -->
+      <section class="ds-section" id="shape">
+        <header class="ds-section__head">
+          <span class="ds-section__num">05 — Foundations</span>
+          <h2 class="h1">Shape, elevation &amp; motion</h2>
+          <p class="lead">Crisp corners, almost no shadow, and movement that settles quickly. Nothing bounces.</p>
+        </header>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Radius &amp; elevation</h3><code class="ds-code">--radius-* · --shadow-*</code></div>
+          <div class="ds-spec ds-spec--paper ds-spec--pad">
+            <div class="ds-shapes">
+              <div class="ds-shape"><i style="border-radius:var(--radius-0)"></i><b>Square</b><span>--radius-0 · 0<br>images, cards, drawers</span></div>
+              <div class="ds-shape"><i style="border-radius:var(--radius-1)"></i><b>Soft square</b><span>--radius-1 · 2px<br>buttons, inputs, badges</span></div>
+              <div class="ds-shape"><i style="border-radius:var(--radius-pill);"></i><b>Pill</b><span>--radius-pill<br>chips, swatches, counters</span></div>
+              <div class="ds-shape ds-shape--shadow"><i style="box-shadow:var(--shadow-pop)"></i><b>Pop</b><span>--shadow-pop<br>toasts, menus</span></div>
+              <div class="ds-shape ds-shape--shadow"><i style="box-shadow:var(--shadow-overlay)"></i><b>Overlay</b><span>--shadow-overlay<br>drawers, modals</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-grid" style="--n:2">
+          <div class="ds-block">
+            <div class="ds-block__head"><h3 class="h4">Motion</h3><code class="ds-code">--dur-* · --ease</code><button class="btn btn--secondary btn--sm" style="margin-left:auto" data-demo-motion>Play</button></div>
+            <p class="ds-block__note">One easing curve for almost everything: fast out, gentle landing. All durations collapse to 1ms under <code>prefers-reduced-motion</code>.</p>
+            <ul class="ds-motion">
+              <li><div>Fast<small>--dur-fast · 140ms · hover, colour</small></div><div class="ds-motion__track" style="--d:var(--dur-fast);--e:var(--ease)"><i></i></div></li>
+              <li><div>Base<small>--dur · 260ms · reveal, modal</small></div><div class="ds-motion__track" style="--d:var(--dur);--e:var(--ease)"><i></i></div></li>
+              <li><div>Drawer<small>420ms · drawers, scrim</small></div><div class="ds-motion__track" style="--d:420ms;--e:var(--ease)"><i></i></div></li>
+              <li><div>Slow<small>--dur-slow · 520ms · image cross-fade</small></div><div class="ds-motion__track" style="--d:var(--dur-slow);--e:var(--ease)"><i></i></div></li>
+              <li><div>In-out<small>--ease-in-out · carousels</small></div><div class="ds-motion__track" style="--d:var(--dur-slow);--e:var(--ease-in-out)"><i></i></div></li>
+            </ul>
+          </div>
+          <div class="ds-block">
+            <div class="ds-block__head"><h3 class="h4">Layers</h3><code class="ds-code">--z-*</code></div>
+            <p class="ds-block__note">Six named layers. Apart from the skip link, nothing in the codebase uses a raw <code>z-index</code> above 5.</p>
+            <ul class="ds-layers">
+              <li><span>110</span><code>--z-toast</code><span class="muted">Toasts — above everything</span></li>
+              <li><span>100</span><code>--z-modal</code><span class="muted">Size guide, image zoom, review form</span></li>
+              <li><span>90</span><code>--z-drawer</code><span class="muted">Bag, mobile menu, filters</span></li>
+              <li><span>80</span><code>--z-overlay</code><span class="muted">Search panel</span></li>
+              <li><span>60</span><code>--z-header</code><span class="muted">Sticky header</span></li>
+              <li><span>40</span><code>--z-sticky</code><span class="muted">Shop toolbar, add-to-bag bar</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 06 Icons ════════════════════════════════════════════════════ -->
+      <section class="ds-section" id="icons">
+        <header class="ds-section__head">
+          <span class="ds-section__num">06 — Foundations</span>
+          <h2 class="h1">Icons</h2>
+          <p class="lead"><span data-icon-count>—</span> icons on a 24px grid with a 1.5px stroke and round joins — drawn to match Lucide, so the React build can swap in <code class="ds-code">lucide-react</code> without anything shifting. Click to copy a name.</p>
+        </header>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Library</h3><code class="ds-code">&lt;svg class="icon"&gt;&lt;use href="#i-name"/&gt;&lt;/svg&gt;</code><span class="ds-react">&lt;Icon name size /&gt;</span></div>
+          <div class="ds-icons" data-icons></div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Sizes</h3></div>
+          <div class="ds-spec">
+            <div class="ds-row"><div class="ds-row__label"><b>Small</b>.icon--sm · 16px</div><div class="ds-row__items"><svg class="icon icon--sm"><use href="#i-truck"/></svg><svg class="icon icon--sm"><use href="#i-lock"/></svg><svg class="icon icon--sm"><use href="#i-check"/></svg><span class="small muted">Inside buttons, inline with 13px text</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Default</b>.icon · 20px</div><div class="ds-row__items"><svg class="icon"><use href="#i-search"/></svg><svg class="icon"><use href="#i-heart"/></svg><svg class="icon"><use href="#i-bag"/></svg><span class="small muted">Header tools, icon buttons, alerts</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Large</b>.icon--lg · 24px</div><div class="ds-row__items"><svg class="icon icon--lg"><use href="#i-search"/></svg><svg class="icon icon--lg"><use href="#i-bag"/></svg><span class="small muted">Search bar, empty states</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Feature</b>.icon--xl · 32px</div><div class="ds-row__items"><svg class="icon icon--xl"><use href="#i-truck"/></svg><svg class="icon icon--xl"><use href="#i-returns"/></svg><svg class="icon icon--xl"><use href="#i-scissors"/></svg><span class="small muted">Value props, help topics — stroke thins to 1.25px</span></div></div>
+          </div>
+          <p class="ds-cap">Icons inherit <code class="ds-code">currentColor</code>. Decorative icons are hidden from assistive tech; an icon-only button always carries an <code class="ds-code">aria-label</code>.</p>
+        </div>
+      </section>
+
+      <!-- ═══ 07 Buttons ══════════════════════════════════════════════════ -->
+      <section class="ds-section" id="buttons">
+        <header class="ds-section__head">
+          <span class="ds-section__num">07 — Components</span>
+          <h2 class="h1">Buttons</h2>
+          <p class="lead">Uppercase, tracked, rectangular. One primary action per view; everything else steps down to secondary, ghost or a text link.</p>
+        </header>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Button</h3><code class="ds-code">.btn</code><span class="ds-react">&lt;Button variant size loading block as /&gt;</span></div>
+          <p class="ds-block__note">Hover on the primary button warms from ink to sorrel — the one place the accent appears on interaction. <strong>Accent</strong> is reserved for promotional moments and isn’t used on any current screen.</p>
+          <div class="ds-spec ds-scroll">
+            <div class="ds-matrix" style="--cols:5">
+              <span class="ds-matrix__th">Variant</span><span class="ds-matrix__th">Default</span><span class="ds-matrix__th">Hover</span><span class="ds-matrix__th">Focus</span><span class="ds-matrix__th">Disabled</span><span class="ds-matrix__th">Loading</span>
+
+              <div class="ds-row__label"><b>Primary</b>.btn</div>
+              <div><button class="btn">Add to bag</button></div><div><button class="btn ds-hover">Add to bag</button></div><div><button class="btn ds-focus">Add to bag</button></div><div><button class="btn" disabled>Sold out</button></div><div><button class="btn is-loading">Add to bag</button></div>
+
+              <div class="ds-row__label"><b>Secondary</b>.btn--secondary</div>
+              <div><button class="btn btn--secondary">View bag</button></div><div><button class="btn btn--secondary ds-hover">View bag</button></div><div><button class="btn btn--secondary ds-focus">View bag</button></div><div><button class="btn btn--secondary" disabled>View bag</button></div><div><button class="btn btn--secondary is-loading">View bag</button></div>
+
+              <div class="ds-row__label"><b>Accent</b>.btn--accent</div>
+              <div><button class="btn btn--accent">Shop sale</button></div><div><button class="btn btn--accent ds-hover">Shop sale</button></div><div><button class="btn btn--accent ds-focus">Shop sale</button></div><div><button class="btn btn--accent" disabled>Shop sale</button></div><div><button class="btn btn--accent is-loading">Shop sale</button></div>
+
+              <div class="ds-row__label"><b>Ghost</b>.btn--ghost</div>
+              <div><button class="btn btn--ghost">Cancel</button></div><div><button class="btn btn--ghost ds-hover">Cancel</button></div><div><button class="btn btn--ghost ds-focus">Cancel</button></div><div><button class="btn btn--ghost" disabled>Cancel</button></div><div><button class="btn btn--ghost is-loading">Cancel</button></div>
+            </div>
+          </div>
+          <div class="ds-spec ds-spec--dark on-dark ds-scroll">
+            <div class="ds-matrix" style="--cols:5">
+              <div class="ds-row__label"><b>Inverse</b>.btn--inverse</div>
+              <div><button class="btn btn--inverse">Book a repair</button></div><div><button class="btn btn--inverse ds-hover">Book a repair</button></div><div><button class="btn btn--inverse ds-focus">Book a repair</button></div><div></div><div></div>
+              <div class="ds-row__label"><b>Inverse outline</b>.btn--inverse-outline</div>
+              <div><button class="btn btn--inverse-outline">Our story</button></div><div><button class="btn btn--inverse-outline ds-hover">Our story</button></div><div><button class="btn btn--inverse-outline ds-focus">Our story</button></div><div></div><div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Sizes &amp; content</h3></div>
+          <div class="ds-spec">
+            <div class="ds-row"><div class="ds-row__label"><b>Sizes</b>--sm 36 · 48 · --lg 56</div><div class="ds-row__items"><button class="btn btn--sm">Small</button><button class="btn">Default</button><button class="btn btn--lg">Large</button></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>With icon</b>16px, 10px gap</div><div class="ds-row__items"><button class="btn btn--lg"><svg class="icon"><use href="#i-lock"/></svg> Checkout · $134</button><button class="btn btn--secondary"><svg class="icon"><use href="#i-share"/></svg> Share list</button><button class="btn btn--sm"><svg class="icon"><use href="#i-plus"/></svg> Add to bag</button></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Block</b>.btn--block</div><div class="ds-row__items"><div class="ds-narrow"><button class="btn btn--lg btn--block">Continue to shipping</button></div></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Live</b>click to test</div><div class="ds-row__items"><button class="btn" data-demo-loading>Place order</button><span class="small muted">Loading keeps the button’s width and swaps the label for a spinner.</span></div></div>
+          </div>
+        </div>
+
+        <div class="ds-grid" style="--n:2">
+          <div class="ds-block">
+            <div class="ds-block__head"><h3 class="h4">Link arrow</h3><code class="ds-code">.link-arrow</code><span class="ds-react">&lt;LinkArrow /&gt;</span></div>
+            <p class="ds-block__note">The tertiary action. Ends a section (“View all”) or sits under editorial copy. The arrow travels 4px on hover.</p>
+            <div class="ds-spec ds-spec--paper"><div class="ds-row" style="grid-template-columns:1fr"><div class="ds-row__items"><a class="link-arrow" href="#buttons">Shop the collection <svg class="icon"><use href="#i-arrow-right"/></svg></a><a class="link" href="#buttons">Inline text link</a></div></div></div>
+            <div class="ds-spec ds-spec--dark on-dark"><div class="ds-row" style="grid-template-columns:1fr"><div class="ds-row__items"><a class="link-arrow" href="#buttons">Read the story <svg class="icon"><use href="#i-arrow-right"/></svg></a></div></div></div>
+          </div>
+          <div class="ds-block">
+            <div class="ds-block__head"><h3 class="h4">Icon button</h3><code class="ds-code">.icon-btn</code><span class="ds-react">&lt;IconButton label /&gt;</span></div>
+            <p class="ds-block__note">40px circular hit area (32px small). Hover the two on the right for the tooltip.</p>
+            <div class="ds-spec ds-spec--paper">
+              <div class="ds-row" style="grid-template-columns:1fr"><div class="ds-row__items">
+                <button class="icon-btn" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
+                <button class="icon-btn ds-hover" aria-label="Search (hover)"><svg class="icon"><use href="#i-search"/></svg></button>
+                <button class="icon-btn" aria-label="Bag, 2 items"><svg class="icon"><use href="#i-bag"/></svg><span class="count">2</span></button>
+                <button class="icon-btn icon-btn--bordered" aria-label="Previous"><svg class="icon"><use href="#i-arrow-left"/></svg></button>
+                <button class="icon-btn icon-btn--bordered" aria-label="Next"><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+                <button class="icon-btn" aria-pressed="true" aria-label="Saved to wishlist" data-tip="Saved"><svg class="icon"><use href="#i-heart"/></svg></button>
+                <button class="icon-btn icon-btn--sm icon-btn--bordered" aria-label="Remove" data-tip="Remove"><svg class="icon icon--sm"><use href="#i-close"/></svg></button>
+              </div></div>
+            </div>
+            <p class="ds-cap">default · hover · with <code class="ds-code">.count</code> · <code class="ds-code">--bordered</code> ×2 · <code class="ds-code">aria-pressed</code> · <code class="ds-code">--sm</code></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 08 Form controls ════════════════════════════════════════════ -->
+      <section class="ds-section" id="forms">
+        <header class="ds-section__head">
+          <span class="ds-section__num">08 — Components</span>
+          <h2 class="h1">Form controls</h2>
+          <p class="lead">Labels sit above the field and never disappear. Fields are 48px tall for thumbs, with a clear border so they read as “type here”, and validate when you leave them — not while you’re typing.</p>
+        </header>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Text field</h3><code class="ds-code">.field &gt; .field__label + .input</code><span class="ds-react">&lt;Field label hint error optional&gt;&lt;Input /&gt;&lt;/Field&gt;</span></div>
+          <p class="ds-block__note">Required is the default, so only <strong>optional</strong> fields are marked. Errors replace the hint, carry an icon and say how to fix the problem.</p>
+          <div class="ds-spec ds-spec--paper ds-fields">
+            <div><p class="ds-cap"><b>Default</b></p><div class="field"><label class="field__label" for="f1">Email address</label><input class="input" id="f1" type="email" placeholder="you@example.com"></div></div>
+            <div><p class="ds-cap"><b>Hover</b></p><div class="field"><label class="field__label" for="f2">Email address</label><input class="input ds-hover" id="f2" type="email" placeholder="you@example.com"></div></div>
+            <div><p class="ds-cap"><b>Focus</b></p><div class="field"><label class="field__label" for="f3">Email address</label><input class="input ds-focus" id="f3" type="email" value="maya@"></div></div>
+            <div><p class="ds-cap"><b>Filled</b></p><div class="field"><label class="field__label" for="f4">Email address</label><input class="input" id="f4" type="email" value="maya.lindqvist@example.com"></div></div>
+            <div><p class="ds-cap"><b>Valid</b>.is-valid</p><div class="field is-valid"><label class="field__label" for="f5">Email address</label><div class="input-wrap"><input class="input" id="f5" type="email" value="maya.lindqvist@example.com"><span class="input-wrap__end"><svg class="icon" style="color:var(--c-success)"><use href="#i-check"/></svg></span></div></div></div>
+            <div><p class="ds-cap"><b>Error</b>.is-invalid</p><div class="field is-invalid"><label class="field__label" for="f6">Email address</label><input class="input" id="f6" type="email" value="maya.lindqvist@" aria-invalid="true" aria-describedby="f6e"><p class="field__error" id="f6e"><svg class="icon"><use href="#i-alert"/></svg> Enter a valid email address.</p></div></div>
+            <div><p class="ds-cap"><b>Disabled</b></p><div class="field"><label class="field__label" for="f7">Country</label><input class="input" id="f7" value="United States" disabled></div></div>
+            <div><p class="ds-cap"><b>Hint + optional</b></p><div class="field"><label class="field__label" for="f8">Phone <span class="field__optional">Optional</span></label><input class="input" id="f8" type="tel" placeholder="(555) 000-0000"><p class="field__hint">Only used if the courier can’t find you.</p></div></div>
+            <div><p class="ds-cap"><b>Leading icon</b>.input-wrap--lead</p><div class="field"><label class="field__label" for="f9">Address</label><div class="input-wrap input-wrap--lead"><span class="input-wrap__start"><svg class="icon"><use href="#i-search"/></svg></span><input class="input" id="f9" placeholder="Start typing your address"></div></div></div>
+            <div><p class="ds-cap"><b>Password</b>.input-wrap</p><div class="field"><label class="field__label" for="f10">Password</label><div class="input-wrap"><input class="input" id="f10" type="password" value="sorrel-demo"><span class="input-wrap__end"><button type="button" class="icon-btn icon-btn--sm" data-toggle-password aria-label="Show password"><svg class="icon"><use href="#i-eye"/></svg></button></span></div></div></div>
+            <div><p class="ds-cap"><b>Select</b>.select</p><div class="field"><label class="field__label" for="f11">State</label><select class="select" id="f11"><option>Oregon</option><option>Washington</option><option>California</option></select></div></div>
+            <div><p class="ds-cap"><b>Joined</b>.input-join</p><div class="field"><label class="field__label" for="f12">Discount code</label><div class="input-join"><input class="input" id="f12" placeholder="Enter code"><button class="btn btn--secondary" type="button">Apply</button></div></div></div>
+            <div style="grid-column:1 / -1"><p class="ds-cap"><b>Textarea</b>.textarea</p><div class="field"><label class="field__label" for="f13">Message</label><textarea class="textarea" id="f13" placeholder="Tell us what’s happening and we’ll take it from there."></textarea></div></div>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Checkbox, radio, switch, stepper</h3><span class="ds-react">&lt;Checkbox /&gt; · &lt;Radio /&gt; · &lt;Switch /&gt; · &lt;QuantityStepper /&gt;</span></div>
+          <div class="ds-spec">
+            <div class="ds-row"><div class="ds-row__label"><b>Checkbox</b>.check</div><div class="ds-row__items"><label class="check"><input type="checkbox"> Unchecked</label><label class="check"><input type="checkbox" checked> Checked</label><label class="check"><input type="checkbox" disabled> Disabled</label><label class="check"><input type="checkbox" class="ds-focus"> Focus</label></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Radio</b>.check + type=radio</div><div class="ds-row__items"><label class="check"><input type="radio" name="ds-r"> Standard</label><label class="check"><input type="radio" name="ds-r" checked> Express</label><label class="check"><input type="radio" name="ds-r" disabled> Unavailable</label></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>With count</b>filters</div><div class="ds-row__items"><div style="width:220px;display:grid;gap:10px"><label class="check"><input type="checkbox" checked> Outerwear <span class="check__count">4</span></label><label class="check"><input type="checkbox"> Knitwear <span class="check__count">5</span></label></div></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Switch</b>.switch</div><div class="ds-row__items"><label class="switch"><input type="checkbox"> Off</label><label class="switch"><input type="checkbox" checked> On</label><span class="small muted">Takes effect immediately. If it needs a Save button, use a checkbox.</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Stepper</b>.qty · .qty--sm</div><div class="ds-row__items">
+              <div class="qty" role="group" aria-label="Quantity"><button data-qty="-1" aria-label="Decrease quantity"><svg class="icon"><use href="#i-minus"/></svg></button><input type="text" inputmode="numeric" value="1" aria-label="Quantity"><button data-qty="1" aria-label="Increase quantity"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+              <div class="qty qty--sm" role="group" aria-label="Quantity"><button data-qty="-1" aria-label="Decrease quantity"><svg class="icon"><use href="#i-minus"/></svg></button><input type="text" inputmode="numeric" value="2" aria-label="Quantity"><button data-qty="1" aria-label="Increase quantity"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+              <span class="small muted">Clamped 1–10. Small size is for bag lines.</span>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Form layout</h3><code class="ds-code">.form-grid</code><span class="ds-react">&lt;FormGrid&gt; · &lt;FormGrid.Full&gt; · &lt;FormGrid.Third&gt;</span></div>
+          <p class="ds-block__note">Six columns. A field is half-width unless marked <code>__full</code> or <code>__third</code>, and field width hints at the expected answer length. Everything stacks under 560px.</p>
+          <div class="ds-spec ds-spec--paper ds-spec--pad">
+            <div class="form-grid" style="max-width:640px">
+              <div class="field"><label class="field__label" for="g1">First name</label><input class="input" id="g1" value="Maya" autocomplete="off"></div>
+              <div class="field"><label class="field__label" for="g2">Last name</label><input class="input" id="g2" value="Lindqvist" autocomplete="off"></div>
+              <div class="field form-grid__full"><label class="field__label" for="g3">Address</label><input class="input" id="g3" value="2210 NW Kearney Street" autocomplete="off"></div>
+              <div class="field form-grid__third"><label class="field__label" for="g4">City</label><input class="input" id="g4" value="Portland" autocomplete="off"></div>
+              <div class="field form-grid__third"><label class="field__label" for="g5">State</label><select class="select" id="g5"><option>Oregon</option></select></div>
+              <div class="field form-grid__third"><label class="field__label" for="g6">ZIP code</label><input class="input num" id="g6" value="97210" inputmode="numeric" autocomplete="off"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 09 Selection ════════════════════════════════════════════════ -->
+      <section class="ds-section" id="selection">
+        <header class="ds-section__head">
+          <span class="ds-section__num">09 — Components</span>
+          <h2 class="h1">Selection</h2>
+          <p class="lead">Controls for choosing between things. Selected is always solid ink; unavailable is always struck through, never just greyed.</p>
+        </header>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Colour swatch &amp; size</h3><code class="ds-code">.swatch · .size</code><span class="ds-react">&lt;SwatchGroup /&gt; · &lt;SizeGroup /&gt;</span></div>
+          <p class="ds-block__note">Both are radio groups built on hidden native inputs, so arrow keys work for free. The selected colour’s name is always written next to the label — swatches alone aren’t accessible.</p>
+          <div class="ds-spec">
+            <div class="ds-row"><div class="ds-row__label"><b>Swatch</b>28px + 5px ring</div><div class="ds-row__items">
+              <div class="swatch-list" role="radiogroup" aria-label="Colour">
+                <span class="swatch is-selected" style="--sw:#5f5b3c" role="radio" aria-checked="true" aria-label="Olive" data-tip="Olive"></span>
+                <span class="swatch" style="--sw:#b98a5e" role="radio" aria-checked="false" aria-label="Camel" data-tip="Camel"></span>
+                <span class="swatch" style="--sw:#1b1a16" role="radio" aria-checked="false" aria-label="Ink" data-tip="Ink"></span>
+                <span class="swatch" style="--sw:#ece3d2" role="radio" aria-checked="false" aria-label="Cream" data-tip="Cream"></span>
+                <span class="swatch" style="--sw:#ffffff" role="radio" aria-checked="false" aria-label="White" data-tip="White"></span>
+              </div>
+              <span class="small"><span class="muted">Colour</span> &nbsp;<strong style="font-weight:500">Olive</strong></span>
+            </div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Swatch, small</b>.swatch--sm · 12px</div><div class="ds-row__items"><div class="swatch-list swatch-list--sm"><span class="swatch swatch--sm" style="--sw:#5f5b3c"></span><span class="swatch swatch--sm" style="--sw:#b98a5e"></span><span class="swatch swatch--sm" style="--sw:#1b1a16"></span></div><span class="small muted">Product cards — indicative only, not interactive</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Size</b>48px tile</div><div class="ds-row__items">
+              <div class="size-list" role="radiogroup" aria-label="Size">
+                <button class="size is-unavailable" role="radio" aria-checked="false" aria-disabled="true" aria-label="XS, sold out">XS</button>
+                <button class="size" role="radio" aria-checked="false">S</button>
+                <button class="size is-selected" role="radio" aria-checked="true">M</button>
+                <button class="size ds-hover" role="radio" aria-checked="false">L</button>
+                <button class="size" role="radio" aria-checked="false">XL</button>
+              </div>
+              <span class="small muted">unavailable · default · selected · hover · default</span>
+            </div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Size, small</b>.size--sm · 36px</div><div class="ds-row__items"><div class="size-list"><button class="size size--sm">28</button><button class="size size--sm is-selected">30</button><button class="size size--sm">32</button><button class="size size--sm">34</button><button class="size size--sm">One size</button></div><span class="small muted">Filter sidebar</span></div></div>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Chip &amp; segmented control</h3><code class="ds-code">.chip · .segmented</code><span class="ds-react">&lt;Chip selected onRemove /&gt; · &lt;Segmented options /&gt;</span></div>
+          <div class="ds-spec">
+            <div class="ds-row"><div class="ds-row__label"><b>Filter chip</b>toggle</div><div class="ds-row__items"><button class="chip" aria-pressed="true">All</button><button class="chip" aria-pressed="false">Outerwear <sup>4</sup></button><button class="chip" aria-pressed="false">Knitwear <sup>5</sup></button><button class="chip ds-hover" aria-pressed="false">Shirts <sup>3</sup></button></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Applied filter</b>.chip--sm + close</div><div class="ds-row__items"><button class="chip chip--sm">Women <svg class="icon"><use href="#i-close"/></svg></button><button class="chip chip--sm">Under $100 <svg class="icon"><use href="#i-close"/></svg></button><button class="link small">Clear all</button></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Segmented</b>2–4 views of one thing</div><div class="ds-row__items"><div class="segmented" role="group" aria-label="Units"><button aria-pressed="true">in</button><button aria-pressed="false">cm</button></div><div class="segmented" role="group" aria-label="Fit"><button aria-pressed="false">Slim</button><button aria-pressed="true">Regular</button><button aria-pressed="false">Relaxed</button></div></div></div>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Option card</h3><code class="ds-code">.option-group &gt; .option-card</code><span class="ds-react">&lt;OptionGroup&gt;&lt;OptionCard title desc end&gt;{panel}&lt;/OptionCard&gt;&lt;/OptionGroup&gt;</span></div>
+          <p class="ds-block__note">A radio with room to explain itself — shipping methods and payment methods. The selected card can reveal a panel (card fields, a redirect notice) directly beneath it.</p>
+          <div class="ds-grid" style="--n:2">
+            <div class="option-group" role="radiogroup" aria-label="Shipping method">
+              <label class="option-card"><span class="check"><input type="radio" name="ds-ship" checked></span><span class="option-card__body"><span class="option-card__title">Standard</span><span class="option-card__desc">Arrives Tue 9 – Thu 11 Dec · Tracked</span></span><span class="option-card__end">$6</span></label>
+              <label class="option-card"><span class="check"><input type="radio" name="ds-ship"></span><span class="option-card__body"><span class="option-card__title">Express</span><span class="option-card__desc">Arrives Mon 8 Dec · Signature on delivery</span></span><span class="option-card__end">$14</span></label>
+              <label class="option-card"><span class="check"><input type="radio" name="ds-ship"></span><span class="option-card__body"><span class="option-card__title">Collect in store</span><span class="option-card__desc">Tanner Row, Portland · Ready in 2 hours</span></span><span class="option-card__end">Free</span></label>
+            </div>
+            <div class="option-group" role="radiogroup" aria-label="Payment method">
+              <label class="option-card"><span class="check"><input type="radio" name="ds-pay" checked></span><span class="option-card__body"><span class="option-card__title">Credit or debit card</span></span><span class="option-card__end pay-marks"><span class="pay-mark">VISA</span><span class="pay-mark">MASTERCARD</span></span></label>
+              <div class="option-card__panel"><div class="field"><label class="field__label" for="ds-cc">Card number</label><div class="input-wrap"><input class="input num" id="ds-cc" placeholder="1234 1234 1234 1234" inputmode="numeric"><span class="input-wrap__end"><svg class="icon"><use href="#i-card"/></svg></span></div></div></div>
+              <label class="option-card"><span class="check"><input type="radio" name="ds-pay"></span><span class="option-card__body"><span class="option-card__title">PayPal</span><span class="option-card__desc">You’ll be redirected to complete payment</span></span><span class="option-card__end pay-marks"><span class="pay-mark">PAYPAL</span></span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 10 Badges & status ══════════════════════════════════════════ -->
+      <section class="ds-section" id="labels">
+        <header class="ds-section__head">
+          <span class="ds-section__num">10 — Components</span>
+          <h2 class="h1">Badges, status &amp; price</h2>
+          <p class="lead">Small pieces of read-only information. Badges describe a product, statuses describe an order, notices describe availability.</p>
+        </header>
+
+        <div class="ds-block">
+          <div class="ds-spec">
+            <div class="ds-row"><div class="ds-row__label"><b>Badge</b>.badge</div><div class="ds-row__items" style="background:var(--c-bone);padding:var(--sp-4);margin:calc(var(--sp-4) * -1) 0"><span class="badge">New</span><span class="badge badge--dark">Bestseller</span><span class="badge badge--sale">−15%</span><span class="badge">Low stock</span><span class="badge badge--muted">Sold out</span><span class="badge badge--pine">Organic</span><span class="badge badge--outline">Online only</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Status</b>.status</div><div class="ds-row__items"><span class="status">Processing</span><span class="status status--info">On its way</span><span class="status status--success">Delivered</span><span class="status status--warning">Delayed</span><span class="status status--danger">Payment failed</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Notice</b>.notice</div><div class="ds-row__items"><span class="notice"><span class="notice__dot"></span> In stock · ships today</span><span class="notice notice--low"><span class="notice__dot"></span> Only 2 left in M</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Price</b>.price</div><div class="ds-row__items"><span class="price">$189</span><span class="price"><span class="visually-hidden">Was</span><s class="price__was">$195</s><span class="visually-hidden">Now</span><span class="price__now--sale">$165</span></span><span class="h3 num">$189</span><span class="small muted">Whole dollars drop the decimals; anything else shows two.</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Rating</b>.stars · --v: 0–5</div><div class="ds-row__items"><span class="rating"><span class="stars" style="--v:4.7" role="img" aria-label="Rated 4.7 out of 5"></span><span>4.7</span><span class="muted">(128)</span></span><span class="stars stars--lg" style="--v:3.5" role="img" aria-label="Rated 3.5 out of 5"></span><span class="small muted">Fill is a CSS gradient, so any decimal works.</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Payment marks</b>.pay-mark</div><div class="ds-row__items"><div class="pay-marks"><span class="pay-mark">VISA</span><span class="pay-mark">MASTERCARD</span><span class="pay-mark">AMEX</span><span class="pay-mark">PAYPAL</span><span class="pay-mark">APPLE PAY</span><span class="pay-mark">GOOGLE PAY</span></div><span class="small muted">Text placeholders — swap for each scheme’s official mark.</span></div></div>
+          </div>
+          <p class="ds-cap"><span class="ds-react" style="margin:0">&lt;Badge tone /&gt; · &lt;Status tone /&gt; · &lt;StockNotice /&gt; · &lt;Price value compareAt /&gt; · &lt;Rating value count /&gt;</span></p>
+        </div>
+      </section>
+
+      <!-- ═══ 11 Product ══════════════════════════════════════════════════ -->
+      <section class="ds-section" id="product">
+        <header class="ds-section__head">
+          <span class="ds-section__num">11 — Components</span>
+          <h2 class="h1">Product</h2>
+          <p class="lead">The product card is the most repeated object in the shop, so it’s the quietest: photograph, name, price. Everything else waits for hover.</p>
+        </header>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Product card</h3><code class="ds-code">.product-card</code><span class="ds-react">&lt;ProductCard product compact /&gt;</span></div>
+          <p class="ds-block__note">On hover (or keyboard focus) the image cross-fades to a detail crop, the wishlist heart drops in, and a <strong>quick-add</strong> tray offers sizes — one click adds to the bag. On touch devices the heart is always visible and quick-add is replaced by tapping through.</p>
+          <div class="ds-cards">
+            <div><p class="ds-cap"><b>Default</b></p><div data-card="belted-wool-trench"></div></div>
+            <div class="ds-card-hover"><p class="ds-cap"><b>Hover</b>quick add</p><div data-card="waxed-field-jacket"></div></div>
+            <div><p class="ds-cap"><b>Sale</b>compare-at price</p><div data-card="harbour-bomber"></div></div>
+            <div><p class="ds-cap"><b>Sold out</b>.is-soldout</p><div data-card="rib-tank-set"></div></div>
+          </div>
+          <div class="ds-cards mt-10">
+            <div><p class="ds-cap"><b>Compact</b>.product-card--compact</p><div data-card="canvas-daypack" data-compact></div></div>
+            <div><p class="ds-cap"><b>Loading</b>.skeleton</p><div class="ds-skel" style="width:100%"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div></div>
+            <div style="grid-column:span 2; align-self:center">
+              <table class="ds-table">
+                <tbody>
+                  <tr><td>Image</td><td class="muted">4 : 5, <code>object-fit: cover</code>, bone placeholder</td></tr>
+                  <tr><td>Badge</td><td class="muted">Top-left, one only. Priority: Sold out → Sale → Low stock → New → Bestseller</td></tr>
+                  <tr><td>Name</td><td class="muted">15px medium, max two lines, links to the product</td></tr>
+                  <tr><td>Meta</td><td class="muted">Category · colour count, 13px graphite</td></tr>
+                  <tr><td>Grid</td><td class="muted">4 / 3 / 2 columns · row gap 32–48px</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Line item</h3><code class="ds-code">.line-item</code><span class="ds-react">&lt;LineItem line editable /&gt;</span></div>
+          <p class="ds-block__note">One product-variant in the bag. The full version edits quantity in place; the <strong>mini</strong> version is read-only for the checkout summary and shows quantity as a badge on the thumbnail.</p>
+          <div class="ds-grid" style="--n:2">
+            <div><p class="ds-cap" style="margin:0 0 var(--sp-3)"><b>Editable</b>bag drawer, cart page</p><div class="ds-spec ds-spec--paper ds-spec--pad"><div data-line="everyday-organic-tee|white|M|1"></div><div data-line="harbour-bomber|rust|L|1"></div></div></div>
+            <div><p class="ds-cap" style="margin:0 0 var(--sp-3)"><b>Mini</b>.line-item--mini · checkout, confirmation</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div data-line="everyday-organic-tee|white|M|2" data-mini></div><div data-line="tapered-utility-trouser|khaki|32|1" data-mini></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 12 Navigation ═══════════════════════════════════════════════ -->
+      <section class="ds-section" id="navigation">
+        <header class="ds-section__head">
+          <span class="ds-section__num">12 — Components</span>
+          <h2 class="h1">Navigation</h2>
+          <p class="lead">Wayfinding inside a page. The site header, search and footer are full-width compositions — see them live from the links at the bottom of this section.</p>
+        </header>
+
+        <div class="ds-block">
+          <div class="ds-spec ds-spec--paper">
+            <div class="ds-row"><div class="ds-row__label"><b>Breadcrumb</b>.breadcrumb</div><div class="ds-row__items"><nav class="breadcrumb" aria-label="Breadcrumb example"><ol><li><a href="#navigation">Home</a></li><li><a href="#navigation">Women</a></li><li><a href="#navigation">Outerwear</a></li><li><span aria-current="page">Waxed Field Jacket</span></li></ol></nav></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Tabs</b>.tabs</div><div class="ds-row__items"><div class="tabs ds-w-full" role="tablist" data-tabs="#ds-tabs-a" id="ds-tabs-a"><button class="tab" role="tab" aria-selected="true" data-tab="a">Sign in</button><button class="tab" role="tab" aria-selected="false" data-tab="b">Create account</button><button class="tab" role="tab" aria-selected="false" data-tab="c">Track an order</button></div></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Tabs, bare</b>.tabs--bare</div><div class="ds-row__items"><div class="tabs tabs--bare" role="tablist" data-tabs="#ds-tabs-b" id="ds-tabs-b"><button class="tab" role="tab" aria-selected="true" data-tab="a">All</button><button class="tab" role="tab" aria-selected="false" data-tab="b">Women</button><button class="tab" role="tab" aria-selected="false" data-tab="c">Men</button></div><span class="small muted">In-section filters where a full rule would be too heavy</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Pagination</b>.pagination</div><div class="ds-row__items"><nav class="pagination" aria-label="Pagination example"><a class="pagination__item" aria-disabled="true" aria-label="Previous page"><svg class="icon icon--sm"><use href="#i-chevron-left"/></svg></a><a class="pagination__item" aria-current="page" href="#navigation">1</a><a class="pagination__item" href="#navigation">2</a><a class="pagination__item" href="#navigation">3</a><span class="pagination__item" aria-hidden="true">…</span><a class="pagination__item" href="#navigation">8</a><a class="pagination__item" href="#navigation" aria-label="Next page"><svg class="icon icon--sm"><use href="#i-chevron-right"/></svg></a></nav><span class="small muted">For order history. The shop uses “Load more” with a progress bar instead.</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Steps</b>.steps</div><div class="ds-row__items"><ol class="steps" aria-label="Checkout progress example"><li class="is-done"><span class="steps__label"><span class="steps__num">1</span><span class="steps__text">Bag</span></span></li><li class="is-done"><span class="steps__label"><span class="steps__num">2</span><span class="steps__text">Details</span></span></li><li class="is-current"><span class="steps__label"><span class="steps__num">3</span><span class="steps__text">Shipping</span></span></li><li><span class="steps__label"><span class="steps__num">4</span><span class="steps__text">Payment</span></span></li></ol></div></div>
+            <div class="ds-row ds-row--top"><div class="ds-row__label"><b>Tracker</b>.tracker</div><div class="ds-row__items"><ol class="tracker ds-w-full" style="margin-top:0"><li class="is-done"><strong>Confirmed</strong><span>Fri 5 Dec</span></li><li class="is-done"><strong>Packed</strong><span>Sat 6 Dec</span></li><li class="is-current"><strong>On its way</strong><span>Left Portland hub</span></li><li><strong>Delivered</strong><span>By Thu 11 Dec</span></li></ol></div></div>
+            <div class="ds-row ds-row--top"><div class="ds-row__label"><b>Accordion</b>.accordion</div><div class="ds-row__items"><div class="accordion ds-w-full"><details class="accordion__item" open><summary>Materials &amp; care <span class="accordion__icon"></span></summary><div class="accordion__panel"><p>100% organic cotton, waxed in Dundee. Sponge clean with cold water; re-wax once a year.</p></div></details><details class="accordion__item"><summary>Shipping &amp; returns <span class="accordion__icon"></span></summary><div class="accordion__panel"><p>Free standard shipping over $150. Free returns within 30 days.</p></div></details></div></div></div>
+          </div>
+          <p class="ds-cap"><span class="ds-react" style="margin:0">&lt;Breadcrumb /&gt; · &lt;Tabs /&gt; · &lt;Pagination /&gt; · &lt;Steps /&gt; · &lt;OrderTracker /&gt; · &lt;Accordion /&gt;</span></p>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Site chrome — see it live</h3><span class="ds-react">&lt;Header /&gt; · &lt;MobileNav /&gt; · &lt;SearchPanel /&gt; · &lt;Footer /&gt;</span></div>
+          <div class="ds-links">
+            <a href="index.html"><strong>Header <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Logo left, links centred</p><span>index.html</span></a>
+            <a href="index.html?open=search"><strong>Search panel <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Live results as you type</p><span>?open=search</span></a>
+            <a href="index.html?open=mobile-nav"><strong>Mobile menu <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Left drawer, nested groups</p><span>?open=mobile-nav</span></a>
+            <a href="shop.html"><strong>Shop toolbar &amp; filters <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Sticky bar, sidebar → drawer</p><span>shop.html</span></a>
+            <a href="checkout.html"><strong>Minimal header <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Checkout, payment, sign in</p><span>.header-min</span></a>
+            <a href="index.html#footer"><strong>Footer <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Newsletter, links, legal</p><span>.footer</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 13 Feedback ═════════════════════════════════════════════════ -->
+      <section class="ds-section" id="feedback">
+        <header class="ds-section__head">
+          <span class="ds-section__num">13 — Components</span>
+          <h2 class="h1">Feedback</h2>
+          <p class="lead">How the shop answers back. Pick the quietest one that works: inline message first, toast for confirmations, alert only when something needs reading.</p>
+        </header>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Alert</h3><code class="ds-code">.alert</code><span class="ds-react">&lt;Alert tone title&gt;…&lt;/Alert&gt;</span></div>
+          <p class="ds-block__note">Sits in the flow next to what it describes. Lead with a bold summary, then one sentence on what to do. Errors use <code>role="alert"</code> so they’re announced.</p>
+          <div class="stack stack-3">
+            <div class="alert"><svg class="icon"><use href="#i-info"/></svg><p><strong>This style runs slightly large.</strong> If you’re between sizes, take the smaller one.</p></div>
+            <div class="alert alert--success"><svg class="icon"><use href="#i-check-circle"/></svg><p><strong>Password updated.</strong> Use it next time you sign in.</p></div>
+            <div class="alert alert--warning"><svg class="icon"><use href="#i-clock"/></svg><p><strong>Delivery is taking longer than usual.</strong> Orders to your area are arriving 1–2 days late this week.</p></div>
+            <div class="alert alert--danger"><svg class="icon"><use href="#i-x-circle"/></svg><p><strong>Your card was declined.</strong> You haven’t been charged. Check the details or try another payment method.</p></div>
+            <div class="alert alert--info"><svg class="icon"><use href="#i-info"/></svg><p><strong>Signed in as a guest.</strong> Create an account after checkout to track this order.</p></div>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Toast, tooltip, progress, skeleton</h3><span class="ds-react">toast() · &lt;Tooltip /&gt; · &lt;Progress /&gt; · &lt;ShippingMeter /&gt; · &lt;Skeleton /&gt;</span></div>
+          <div class="ds-spec ds-spec--paper">
+            <div class="ds-row"><div class="ds-row__label"><b>Toast</b>.toast · 3.2s</div><div class="ds-row__items"><div class="toast ds-toast-demo">Saved <strong>Belted Wool Trench</strong> · <a href="wishlist.html">View wishlist</a></div><button class="btn btn--secondary btn--sm" data-demo-toast="Code <strong>WELCOME10</strong> applied">Fire a toast</button><span class="small muted">Bottom-centre, one line, optional link. Never for errors.</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Tooltip</b>[data-tip]</div><div class="ds-row__items" style="padding-top:28px"><button class="icon-btn icon-btn--bordered ds-tip-open" data-tip="Remove" aria-label="Remove"><svg class="icon"><use href="#i-close"/></svg></button><span class="small muted">Names an icon-only control on hover and keyboard focus. Never holds essential information.</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Progress</b>.progress</div><div class="ds-row__items ds-row__items--stack"><div class="ds-narrow"><div class="progress" role="progressbar" aria-valuenow="36" aria-valuemin="0" aria-valuemax="100" aria-label="Example progress"><div class="progress__bar" style="--p:36%"></div></div><p class="small muted mt-2">Showing 8 of 22 pieces</p></div></div></div>
+            <div class="ds-row ds-row--top"><div class="ds-row__label"><b>Shipping meter</b>.ship-meter</div><div class="ds-row__items ds-row__items--top"><div class="ship-meter ds-shipmeter" data-ship-demo="96"></div><div class="ship-meter ds-shipmeter" data-ship-demo="189"></div></div></div>
+            <div class="ds-row ds-row--top"><div class="ds-row__label"><b>Skeleton</b>.skeleton</div><div class="ds-row__items"><div style="display:grid;gap:10px;width:260px"><div class="skeleton" style="height:14px;width:40%"></div><div class="skeleton" style="height:28px"></div><div class="skeleton" style="height:14px;width:70%"></div></div><span class="small muted">Mirrors the shape of what’s loading. Use instead of spinners for content; spinners are for actions.</span></div></div>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Empty state</h3><code class="ds-code">.empty</code><span class="ds-react">&lt;EmptyState icon title action&gt;…&lt;/EmptyState&gt;</span></div>
+          <p class="ds-block__note">Every list has one: bag, wishlist, search, orders, filtered results. Say what’s missing, then offer exactly one way forward.</p>
+          <div class="ds-grid ds-grid--tight" style="--n:2">
+            <div class="ds-spec ds-spec--paper"><div class="empty"><div class="empty__icon"><svg class="icon icon--lg"><use href="#i-bag"/></svg></div><h4 class="h3">Your bag is empty</h4><p>Nothing here yet. The new season has just arrived — have a look around.</p><a class="btn" href="shop.html">Shop new arrivals</a></div></div>
+            <div class="ds-spec ds-spec--paper"><div class="empty"><div class="empty__icon"><svg class="icon icon--lg"><use href="#i-search"/></svg></div><h4 class="h4">Nothing matched that</h4><p>Check the spelling, or try a broader word like “coat” or “knit”.</p><button class="btn btn--secondary">Clear filters</button></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 14 Overlays ═════════════════════════════════════════════════ -->
+      <section class="ds-section" id="overlays">
+        <header class="ds-section__head">
+          <span class="ds-section__num">14 — Components</span>
+          <h2 class="h1">Overlays</h2>
+          <p class="lead">Drawers keep you in context while you do a side task; modals ask for full attention. Both trap focus, close on Esc or scrim click, lock page scroll, and hand focus back to whatever opened them.</p>
+        </header>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Drawer &amp; modal</h3><code class="ds-code">.drawer · .modal</code><span class="ds-react">&lt;Drawer side open onClose /&gt; · &lt;Modal width open onClose /&gt;</span></div>
+          <div class="ds-spec">
+            <div class="ds-row"><div class="ds-row__label"><b>Drawer, right</b>460px · 420ms</div><div class="ds-row__items"><button class="btn btn--secondary" data-open="cart-drawer">Open the bag</button><span class="small muted">Bag. Sticky header and footer, scrolling body.</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Drawer, left</b>.drawer--left</div><div class="ds-row__items"><button class="btn btn--secondary" data-open="ds-drawer">Open a left drawer</button><span class="small muted">Mobile menu, filters on tablet and below.</span></div></div>
+            <div class="ds-row"><div class="ds-row__label"><b>Modal</b>--modal-w · 260ms</div><div class="ds-row__items"><button class="btn btn--secondary" data-open="ds-modal">Open a modal</button><span class="small muted">Size guide, review form. Becomes a bottom sheet on mobile.</span></div></div>
+          </div>
+          <div class="ds-rules">
+            <div class="ds-rule">
+              <h4 class="label"><svg class="icon icon--sm"><use href="#i-check"/></svg> Use a drawer for</h4>
+              <ul><li>The bag — add an item and keep shopping</li><li>Filters and navigation on small screens</li><li>Anything you might glance at and dismiss</li></ul>
+            </div>
+            <div class="ds-rule">
+              <h4 class="label"><svg class="icon icon--sm"><use href="#i-check"/></svg> Use a modal for</h4>
+              <ul><li>Reference content you compare against the page (size guide)</li><li>A short, self-contained form (write a review)</li><li>Never for checkout steps, errors or marketing pop-ups</li></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 15 Commerce ═════════════════════════════════════════════════ -->
+      <section class="ds-section" id="commerce">
+        <header class="ds-section__head">
+          <span class="ds-section__num">15 — Components</span>
+          <h2 class="h1">Commerce patterns</h2>
+          <p class="lead">The pieces that only exist because money is changing hands: totals, codes, containers and tables.</p>
+        </header>
+
+        <div class="ds-grid" style="--n:2">
+          <div class="ds-block" style="margin-top:0">
+            <div class="ds-block__head"><h3 class="h4">Order summary</h3><code class="ds-code">.panel--sunken · .summary</code></div>
+            <p class="ds-block__note">Always shows the full cost — shipping and tax included — before any payment detail is asked for.</p>
+            <div class="panel panel--sunken">
+              <div class="panel__head"><h4 class="h4">Order summary</h4><a class="link small" href="cart.html">Edit bag</a></div>
+              <div data-line="everyday-organic-tee|white|M|1" data-mini></div>
+              <div data-line="tapered-utility-trouser|khaki|32|1" data-mini></div>
+              <div class="promo-applied mt-4 mb-4"><svg class="icon icon--sm"><use href="#i-check-circle"/></svg><span><strong>WELCOME10</strong> applied · 10% off</span><button class="link small">Remove</button></div>
+              <div data-totals-demo></div>
+            </div>
+            <p class="ds-cap"><span class="ds-react" style="margin:0">&lt;OrderSummary /&gt; · &lt;Totals /&gt; · &lt;PromoCode /&gt;</span></p>
+          </div>
+
+          <div class="ds-block" style="margin-top:0">
+            <div class="ds-block__head"><h3 class="h4">Panel</h3><code class="ds-code">.panel</code><span class="ds-react">&lt;Panel tone /&gt;</span></div>
+            <p class="ds-block__note">The only “card” in the system. White with a hairline for things you act on; sunken bone for things you read.</p>
+            <div class="stack">
+              <div class="panel"><div class="panel__head"><h4 class="h5">Default address</h4><button class="link small">Edit</button></div><p class="muted">Maya Lindqvist<br>2210 NW Kearney Street<br>Portland, OR 97210</p></div>
+              <div class="panel panel--sunken"><p class="label muted mb-4">Need help?</p><p>Chat with us 9–6 PT, or email hello@sorrel.example.</p></div>
+            </div>
+
+            <div class="ds-block__head" style="margin-top:var(--sp-10)"><h3 class="h4">Divider</h3><code class="ds-code">.divider</code></div>
+            <div class="divider">or pay by card</div>
+          </div>
+        </div>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Table</h3><code class="ds-code">.table</code><span class="ds-react">&lt;Table columns rows /&gt;</span></div>
+          <p class="ds-block__note">Ink rule under the header, hairlines between rows, tabular numerals, no zebra striping. Wrap in <code>.table-scroll</code> so it scrolls sideways on small screens instead of breaking the page.</p>
+          <div class="ds-spec ds-spec--paper ds-spec--pad">
+            <div class="table-scroll">
+              <table class="table">
+                <thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Sleeve</th><th>Length</th></tr></thead>
+                <tbody>
+                  <tr><td>S</td><td>36–38</td><td>30–32</td><td>33</td><td>27½</td></tr>
+                  <tr><td>M</td><td>38–40</td><td>32–34</td><td>34</td><td>28½</td></tr>
+                  <tr><td>L</td><td>40–42</td><td>34–36</td><td>35</td><td>29½</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 16 Screens ══════════════════════════════════════════════════ -->
+      <section class="ds-section" id="screens">
+        <header class="ds-section__head">
+          <span class="ds-section__num">16 — Reference</span>
+          <h2 class="h1">Screens</h2>
+          <p class="lead">Every page in the mockup, in the order a customer meets them. Each is assembled only from what’s on this page.</p>
+        </header>
+
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Discover</h3></div>
+          <div class="ds-links">
+            <a href="index.html"><strong>Home <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Hero, categories, new arrivals, look, values</p><span>index.html</span></a>
+            <a href="shop.html"><strong>Shop / product listing <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Filters, sort, grid density, load more</p><span>shop.html</span></a>
+            <a href="product.html?id=waxed-field-jacket"><strong>Product detail <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Gallery, options, size guide, reviews</p><span>product.html?id=…</span></a>
+            <a href="wishlist.html"><strong>Wishlist <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Saved pieces, move to bag</p><span>wishlist.html</span></a>
+            <a href="about.html"><strong>Our story <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Brand, materials, repairs, stores</p><span>about.html</span></a>
+            <a href="help.html"><strong>Help &amp; contact <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>FAQ, channels, contact form</p><span>help.html</span></a>
+          </div>
+        </div>
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Buy</h3></div>
+          <div class="ds-links">
+            <a href="index.html?open=cart"><strong>Bag drawer <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Shipping meter, upsell, checkout</p><span>?open=cart</span></a>
+            <a href="cart.html"><strong>Bag page <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Edit lines, promo code, totals</p><span>cart.html</span></a>
+            <a href="checkout.html"><strong>Checkout <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Details → shipping → payment</p><span>checkout.html</span></a>
+            <a href="payment.html?hold=1"><strong>Payment verification <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>3-D Secure code entry</p><span>payment.html</span></a>
+            <a href="payment.html?state=declined"><strong>Payment declined <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Recovery without losing the order</p><span>?state=declined</span></a>
+            <a href="order-confirmation.html"><strong>Order confirmed <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Receipt, next steps, create account</p><span>order-confirmation.html</span></a>
+          </div>
+        </div>
+        <div class="ds-block">
+          <div class="ds-block__head"><h3 class="h4">Account &amp; system</h3></div>
+          <div class="ds-links">
+            <a href="login.html"><strong>Sign in / create account <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Tabs, social sign-in, guest route</p><span>login.html</span></a>
+            <a href="forgot-password.html"><strong>Reset password <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Request link, sent state</p><span>forgot-password.html</span></a>
+            <a href="account.html"><strong>Account <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Overview, orders, addresses, profile</p><span>account.html</span></a>
+            <a href="404.html"><strong>Not found <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Recovery links and bestsellers</p><span>404.html</span></a>
+            <a href="index.html?reset=1"><strong>Reset demo data <svg class="icon icon--sm"><use href="#i-arrow-up-right"/></svg></strong><p>Restores the sample bag and wishlist</p><span>?reset=1</span></a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Demo overlays for section 14 -->
+  <div class="drawer drawer--left" id="ds-drawer" role="dialog" aria-modal="true" aria-label="Example drawer">
+    <div class="scrim" data-close></div>
+    <div class="drawer__panel">
+      <div class="drawer__head"><h2 class="drawer__title">Filters</h2><button class="icon-btn" data-close data-autofocus aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div class="drawer__body">
+        <p class="label muted mb-4">.drawer__body</p>
+        <p class="muted">The body scrolls on its own; the head and foot stay put. On desktop the panel is 460px wide, on phones it fills the screen.</p>
+        <div class="accordion mt-8">
+          <details class="accordion__item" open><summary>Category <span class="accordion__icon"></span></summary><div class="accordion__panel stack stack-3"><label class="check"><input type="checkbox" checked> Outerwear <span class="check__count">4</span></label><label class="check"><input type="checkbox"> Knitwear <span class="check__count">5</span></label><label class="check"><input type="checkbox"> Shirts <span class="check__count">3</span></label></div></details>
+          <details class="accordion__item"><summary>Size <span class="accordion__icon"></span></summary><div class="accordion__panel"><div class="size-list"><button class="size size--sm">XS</button><button class="size size--sm">S</button><button class="size size--sm">M</button><button class="size size--sm">L</button></div></div></details>
+        </div>
+      </div>
+      <div class="drawer__foot row"><button class="btn btn--secondary grow" data-close>Clear</button><button class="btn grow" data-close>Show 12 pieces</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="ds-modal" role="dialog" aria-modal="true" aria-labelledby="ds-modal-title" style="--modal-w: 560px">
+    <div class="scrim" data-close></div>
+    <div class="modal__dialog">
+      <div class="modal__head"><h2 class="h3" id="ds-modal-title">Modal title</h2><button class="icon-btn" data-close data-autofocus aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div class="modal__body stack">
+        <p class="muted">A modal has a sticky head, a scrolling body and an optional foot for actions. Width is set per modal with <code class="ds-code">--modal-w</code> — 560px for forms, 760px for the size guide.</p>
+        <p class="muted">Press <strong>Esc</strong>, click outside, or use either button to close. Focus returns to the button that opened it.</p>
+      </div>
+      <div class="modal__foot"><button class="btn btn--ghost" data-close>Cancel</button><button class="btn" data-close>Confirm</button></div>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/design-system.js"></script>
+</body>
+</html>

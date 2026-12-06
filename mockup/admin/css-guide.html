@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin CSS guide — Sorrel admin</title>
+  <meta name="description" content="How CSS is written in the Sorrel admin: the .adm prefix, density overrides, tables, status colour and a review checklist.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/design-system.css">
+  <link rel="stylesheet" href="assets/admin.css">
+  <link rel="stylesheet" href="assets/admin-docs.css">
+</head>
+<body data-page="admin-css-guide">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="ds">
+    <aside class="ds-side">
+      <div class="ds-side__brand">
+        <a class="logo" href="index.html" aria-label="Sorrel admin — dashboard">Sorrel<i>.</i></a>
+        <span>Admin CSS guide · v1.0</span>
+      </div>
+      <nav class="ds-nav" aria-label="Admin CSS guide sections">
+        <div>
+          <h2 class="label">Admin CSS guide</h2>
+          <a href="#overview"><i>00</i>Overview</a><a href="#files"><i>01</i>Files &amp; load order</a><a href="#prefix"><i>02</i>The .adm prefix</a><a href="#density"><i>03</i>Density overrides</a><a href="#tokens"><i>04</i>Tokens</a><a href="#layout"><i>05</i>Layout</a><a href="#tables"><i>06</i>Tables &amp; numbers</a><a href="#status"><i>07</i>Status colour</a><a href="#responsive"><i>08</i>Responsive</a><a href="#hooks"><i>09</i>States &amp; hooks</a><a href="#app"><i>10</i>Moving to the app</a><a href="#checklist"><i>11</i>Review checklist</a>
+        </div>
+        <div>
+          <h2 class="label">Related</h2>
+          <a href="design-system.html"><i>→</i>Admin design system</a><a href="../css-guide.html"><i>→</i>Storefront CSS guide</a><a href="../docs/ADMIN_IMPLEMENTATION_PLAN.md"><i>→</i>Implementation plan</a>
+        </div>
+      </nav>
+      <div class="ds-side__foot">
+        <a class="link-arrow" href="index.html">Open the admin <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </aside>
+
+    <main class="ds-main" id="main">
+      <header class="ds-cover" id="overview">
+        <span class="eyebrow">Sorrel admin CSS guide</span>
+        <h1 class="display-l">How we write <em>admin CSS</em>.</h1>
+        <p class="lead">The admin follows every rule in the <a class="link" href="../css-guide.html">storefront CSS guide</a>: tokens first, block / element / modifier names, flat selectors. This page covers only what is different in the back office. What the components look like is on the <a class="link" href="design-system.html">admin design-system page</a>.</p>
+        <dl class="ds-meta"><div><dt class="label">Stylesheet</dt><dd><code class="ds-code">admin/assets/admin.css</code></dd></div><div><dt class="label">Prefix</dt><dd><code class="ds-code">.adm</code> and <code class="ds-code">.adm-*</code></dd></div><div><dt class="label">Breakpoints</dt><dd>1024 · 720</dd></div><div><dt class="label">New colours</dt><dd>None</dd></div></dl>
+        <div class="ds-principles"><div class="ds-principle"><span class="index">01</span><div><h2 class="h4">Reuse before you write</h2><p>If the storefront has the control, use it as it is. Admin CSS is for things only a back office has.</p></div></div><div class="ds-principle"><span class="index">02</span><div><h2 class="h4">Everything is prefixed</h2><p>A class that starts <code class="ds-code">.adm</code> can never collide with, or leak into, the storefront.</p></div></div><div class="ds-principle"><span class="index">03</span><div><h2 class="h4">Resize, don’t restyle</h2><p>Shared controls get smaller in the admin. Their colours, borders and states are left alone.</p></div></div><div class="ds-principle"><span class="index">04</span><div><h2 class="h4">Dense, not cramped</h2><p>Tighter than the shop, but every row is still at least 40px tall and every target is easy to hit.</p></div></div></div>
+      </header>
+      <section class="ds-section" id="files">
+        <header class="ds-section__head">
+          <span class="ds-section__num">01</span>
+          <h2 class="h1">Files &amp; <em>load order</em></h2>
+          <p class="lead">An admin page loads the storefront’s four stylesheets, then one more.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Load order</h3></div><p class="ds-block__note">There are no per-page admin stylesheets. The admin is small enough for one file, and almost nothing in it belongs to a single screen.</p><pre class="ds-pre"><code>1. ../assets/css/tokens.css        values
+2. ../assets/css/base.css          reset, type, utilities
+3. ../assets/css/components.css    button, field, tabs, modal, status ...
+4. ../assets/css/layout.css        the logo
+5. assets/admin.css                everything .adm</code></pre><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Put a rule in…</th><th>When</th></tr></thead><tbody><tr><td><code class="ds-code">tokens.css</code></td><td>It is a value both apps should share. Rare: ask first.</td></tr><tr><td><code class="ds-code">components.css</code></td><td>The component would be just as useful in the storefront</td></tr><tr><td><code class="ds-code">admin.css</code></td><td>Only the back office needs it. This is the usual answer.</td></tr><tr><td><code class="ds-code">admin-docs.css</code></td><td>It only exists to show a component on the documentation pages. Never loaded by a screen.</td></tr></tbody></table></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Inside admin.css</h3></div><p class="ds-block__note">Same dashed headings as the storefront files. A new component gets its own heading, in the place a reader would look for it.</p><pre class="ds-pre"><code>/* ---- Shell ----------- */   .adm  .adm__main  .adm__page
+/* ---- Sidebar --------- */   .adm-side  .adm-nav
+/* ---- Top bar --------- */   .adm-top  .adm-search  .adm-user
+/* ---- Page head ------- */   .adm-head  .adm-back
+/* ---- Card ------------ */   .adm-card  .adm-cols  .adm-stack  .adm-form-grid
+/* ---- KPI tiles ------- */   .adm-kpis  .adm-kpi  .adm-delta
+/* ---- Chart ----------- */   .adm-chart
+/* ---- Compact lists --- */   .adm-list  .adm-thumb  .adm-avatar  .adm-person
+/* ---- Data table ------ */   .adm-toolbar  .adm-filter  .adm-bulk  .adm-table
+/* ---- Order + product - */   .adm-dl  .adm-kv  .adm-timeline  .adm-media  .adm-savebar  .adm-tracks
+/* ---- Content editor -- */   .adm-preview  .adm-rows  .adm-drag
+/* ---- Sign in --------- */   .adm-login
+/* ---- Responsive ------ */   both media queries, together at the end</code></pre></div>
+      </section>
+      <section class="ds-section" id="prefix">
+        <header class="ds-section__head">
+          <span class="ds-section__num">02</span>
+          <h2 class="h1">The <em>.adm</em> prefix</h2>
+          <p class="lead">One prefix, used two ways. Reading a class tells you it is admin-only and what kind of thing it is.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">The pattern</h3></div><pre class="ds-pre"><code>.adm                  /* the shell — and the scope for admin overrides        */
+.adm__page            /* an element of the shell                              */
+.adm__page--narrow    /* a modifier of that element                           */
+
+.adm-card             /* a component: its own block, prefixed adm-            */
+.adm-card__head       /* an element of the component                          */
+.adm-card__body--flush/* a modifier                                           */
+
+.is-current           /* states are shared with the storefront, no prefix     */</code></pre><div class="ds-rules"><div class="ds-rule"><h4 class="label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg> Do</h4><ul><li>Start every new admin class with <code>adm-</code>.</li><li>Name the component for what it is: <code>.adm-timeline</code>, <code>.adm-savebar</code>.</li><li>Reuse the storefront’s state classes: <code>.is-current</code>, <code>.is-done</code>, <code>.is-invalid</code>, <code>.is-loading</code>.</li><li>Style ARIA state where it exists: <code>.adm-nav a[aria-current="page"]</code>.</li></ul></div><div class="ds-rule ds-rule--dont"><h4 class="label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-close"/></svg> Don’t</h4><ul><li>Name a class after the screen it first appeared on (<code>.adm-orders-table</code>).</li><li>Add an unprefixed class to <code>admin.css</code>.</li><li>Use an <code>adm-</code> class in the storefront.</li><li>Create <code>.adm-btn</code> or <code>.adm-input</code>: the shared ones already exist.</li></ul></div></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Short element names</h3></div><p class="ds-block__note">The admin styles a bare tag inside a component more often than the storefront does. That is allowed only when the element is the semantically correct one and there can be just one kind of it. Otherwise give it a class.</p><pre class="ds-pre"><code>.adm-kpi dt { … }             /* fine: the markup is fixed — a &lt;dl&gt; always has dt and dd  */
+.adm-timeline time { … }      /* fine: one &lt;time&gt; per entry, by definition               */
+.adm-card__head h2 { … }      /* fine: a card head has exactly one heading               */
+
+.adm-card div div span { … }  /* no: breaks the moment the markup changes                */</code></pre></div>
+      </section>
+      <section class="ds-section" id="density">
+        <header class="ds-section__head">
+          <span class="ds-section__num">03</span>
+          <h2 class="h1">Density <em>overrides</em></h2>
+          <p class="lead">The admin makes shared controls smaller. It does this in one way only: a rule scoped under <code>.adm</code> that changes the box, nothing else.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">The pattern</h3></div><p class="ds-block__note">Raw colours remain in two places in <code>admin.css</code>: the translucent white borders and hovers on the dark sidebar and bulk bar (<code>rgba(255, 255, 255, …)</code>), and the dark gradient over the hero preview image. The first are the on-dark equivalents of <code>--border</code>; if another use appears, make them tokens.</p><pre class="ds-pre"><code>/* The whole admin, set once on the body */
+body[data-admin] { background: var(--surface-sunken); font-size: 0.875rem; line-height: 1.5; }
+
+/* Shared controls, resized inside the shell */
+.adm .btn      { height: 40px; padding: 0 18px; }
+.adm .btn--sm  { height: 32px; padding: 0 12px; }
+.adm .input,
+.adm .select   { height: 42px; }
+
+/* A new look for a shared control is a set of its own variables */
+.adm .btn.adm-danger { --btn-fg: var(--c-danger); --btn-bg-h: var(--c-danger-bg); --btn-fg-h: var(--c-danger); }
+.adm-bulk .btn       { --btn-bg: transparent; --btn-fg: var(--c-white); --btn-bd: rgba(255, 255, 255, 0.3); }</code></pre><div class="ds-rules"><div class="ds-rule"><h4 class="label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg> Do</h4><ul><li>Override height and padding only.</li><li>Change a shared component’s colours through its variables (<code>--btn-bg</code>, <code>--btn-fg</code>…).</li><li>Keep all <code>.adm .something</code> overrides next to the component they serve.</li><li>Keep rows and controls at least 32px tall, and 40px where they are the main target.</li></ul></div><div class="ds-rule ds-rule--dont"><h4 class="label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-close"/></svg> Don’t</h4><ul><li>Redeclare <code>background</code>, <code>border</code> or <code>font</code> on a shared control.</li><li>Copy a storefront component into <code>admin.css</code> to tweak it.</li><li>Edit <code>components.css</code> to make the admin look right: it would change the shop too.</li><li>Shrink text below 12px. Labels and table headers are the floor.</li></ul></div></div></div>
+      </section>
+      <section class="ds-section" id="tokens">
+        <header class="ds-section__head">
+          <span class="ds-section__num">04</span>
+          <h2 class="h1">Tokens</h2>
+          <p class="lead">The admin uses the storefront’s tokens and adds three of its own, for the size of its frame.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Admin-only variables</h3></div><p class="ds-block__note">Admin type sizes that sit between tokens (14px body, 12px small print, 24px page title) are written in <code>rem</code> in <code>admin.css</code>. If the admin grows, promote them to <code>--adm-fs-*</code> variables in the same <code>:root</code> block.</p><pre class="ds-pre"><code>:root {
+  --adm-side: 232px;                       /* sidebar width           */
+  --adm-top: 60px;                         /* top bar height          */
+  --adm-pad: clamp(1rem, 2.4vw, 2rem);     /* page side padding       */
+}</code></pre><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Need</th><th>Use</th><th>Not</th></tr></thead><tbody><tr><td>Page background</td><td><code class="ds-code">var(--surface-sunken)</code></td><td>A new grey</td></tr><tr><td>Card</td><td><code class="ds-code">var(--surface)</code> + <code class="ds-code">1px solid var(--border)</code></td><td>A shadow</td></tr><tr><td>Sidebar</td><td><code class="ds-code">var(--inverse-bg)</code> <code class="ds-code">var(--inverse-text)</code> <code class="ds-code">var(--inverse-muted)</code></td><td>A hard-coded green</td></tr><tr><td>Secondary text</td><td><code class="ds-code">var(--text-muted)</code> · <code class="ds-code">var(--text-subtle)</code></td><td>Opacity on black</td></tr><tr><td>Good / waiting / wrong</td><td><code class="ds-code">--c-success</code> <code class="ds-code">--c-warning</code> <code class="ds-code">--c-danger</code> and their <code class="ds-code">-bg</code> pairs</td><td>Brand sorrel or pine</td></tr><tr><td>Space between cards</td><td><code class="ds-code">var(--sp-5)</code></td><td>An in-between value</td></tr><tr><td>Space inside a card</td><td><code class="ds-code">var(--sp-5)</code> sides · <code class="ds-code">var(--sp-4)</code> head · <code class="ds-code">var(--sp-3)</code> rows</td><td></td></tr></tbody></table></div></div>
+      </section>
+      <section class="ds-section" id="layout">
+        <header class="ds-section__head">
+          <span class="ds-section__num">05</span>
+          <h2 class="h1">Layout</h2>
+          <p class="lead">A screen is a page head followed by cards. Cards own the space between themselves; everything inside a card uses <code>gap</code>.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">The pattern</h3></div><p class="ds-block__note">The storefront rule is “components have no outside margin”. <code>.adm-card + .adm-card</code> is the deliberate exception, because cards are always stacked and always the same distance apart.</p><pre class="ds-pre"><code>.adm        { display: grid; grid-template-columns: var(--adm-side) minmax(0, 1fr); min-height: 100vh; }
+.adm__page  { max-width: 1320px; margin-inline: auto; padding: var(--sp-8) var(--adm-pad) var(--sp-16); }
+
+.adm-cols   { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--sp-5); align-items: start; }
+.adm-card + .adm-card { margin-top: var(--sp-5); }   /* the one place a component sets its own outside space */</code></pre><div class="ds-rules"><div class="ds-rule"><h4 class="label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg> Do</h4><ul><li>Put every piece of content in an <code>.adm-card</code>.</li><li>Use <code>.adm-cols</code> for main-and-side pages; main column first in the markup.</li><li>Use <code>.adm-card__body--flush</code> for a table or list that should touch the card edges.</li><li>Write grid tracks as <code>minmax(0, 1fr)</code> so a long email address can’t widen a column.</li></ul></div><div class="ds-rule ds-rule--dont"><h4 class="label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-close"/></svg> Don’t</h4><ul><li>Nest a card inside a card.</li><li>Add margins between cards by hand: the sibling rule already does it.</li><li>Use inline <code>style</code> for layout. A per-instance variable is the only exception.</li><li>Make a third column. Two is the limit at this width.</li></ul></div></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Sticky parts</h3></div><p class="ds-block__note">Use the layer tokens. Never write a number for <code>z-index</code>.</p><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Part</th><th>Position</th><th>Layer</th></tr></thead><tbody><tr><td>Sidebar</td><td><code class="ds-code">sticky; top: 0; height: 100vh</code></td><td><code class="ds-code">--z-header</code></td></tr><tr><td>Top bar</td><td><code class="ds-code">sticky; top: 0</code></td><td><code class="ds-code">--z-sticky</code></td></tr><tr><td>Save bar</td><td><code class="ds-code">sticky; bottom: 0</code>, pulled to the page edges with negative margins</td><td><code class="ds-code">--z-sticky</code></td></tr><tr><td>Sidebar as a drawer (under 1024px)</td><td><code class="ds-code">fixed</code> + <code class="ds-code">transform</code></td><td><code class="ds-code">--z-drawer</code>, scrim on <code class="ds-code">--z-overlay</code></td></tr></tbody></table></div></div>
+      </section>
+      <section class="ds-section" id="tables">
+        <header class="ds-section__head">
+          <span class="ds-section__num">06</span>
+          <h2 class="h1">Tables &amp; <em>numbers</em></h2>
+          <p class="lead">Most of the admin is tables. They are real <code>&lt;table&gt;</code> elements, and numbers in them line up.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">The pattern</h3></div><p class="ds-block__note">Padding is <code>10px var(--sp-4)</code>, with the first and last cells indented to <code>var(--sp-5)</code> so the text lines up with the card head above.</p><pre class="ds-pre"><code>&lt;div class=&quot;adm-table-wrap&quot;&gt;
+  &lt;table class=&quot;adm-table&quot;&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Order&lt;/th&gt;&lt;th&gt;Customer&lt;/th&gt;&lt;th class=&quot;text-right&quot;&gt;Total&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;&lt;a class=&quot;adm-link&quot; href=&quot;order.html?id=48231&quot;&gt;#48231&lt;/a&gt;&lt;/td&gt;
+        &lt;td&gt;Maya Lindqvist&lt;/td&gt;
+        &lt;td class=&quot;num text-right&quot;&gt;$150.72&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre><div class="ds-rules"><div class="ds-rule"><h4 class="label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg> Do</h4><ul><li>Use <code>&lt;table&gt;</code>, <code>&lt;th&gt;</code> and <code>scope</code> for anything with rows and columns.</li><li>Add <code>.num</code> to every figure so digits are the same width, and <code>.text-right</code> to amounts.</li><li>Wrap the table in <code>.adm-table-wrap</code> so it can scroll sideways on a phone.</li><li>Use <code>.muted</code> and <code>.nowrap</code> from <code>base.css</code> for secondary and unbreakable cells.</li></ul></div><div class="ds-rule ds-rule--dont"><h4 class="label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-close"/></svg> Don’t</h4><ul><li>Build a table from <code>div</code>s and grid.</li><li>Set column widths in pixels. Let content decide; use <code>width: 1%</code> to shrink a column to fit.</li><li>Centre-align numbers.</li><li>Put more than one link style in a row: one <code>.adm-link</code> to the record is enough.</li></ul></div></div></div>
+      </section>
+      <section class="ds-section" id="status">
+        <header class="ds-section__head">
+          <span class="ds-section__num">07</span>
+          <h2 class="h1">Status <em>colour</em></h2>
+          <p class="lead">Colour in the admin means something. It is never decoration, and never the only signal.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">What each tone means</h3></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Tone</th><th>Class</th><th>Means</th></tr></thead><tbody><tr><td>Green</td><td><code class="ds-code">.status--success</code> · <code class="ds-code">.adm-delta--up</code></td><td>Done, healthy, better</td></tr><tr><td>Amber</td><td><code class="ds-code">.status--warning</code> · <code class="ds-code">.adm-warn</code></td><td>Waiting on someone; needs attention soon</td></tr><tr><td>Blue</td><td><code class="ds-code">.status--info</code></td><td>In progress; nothing for staff to do</td></tr><tr><td>Red</td><td><code class="ds-code">.status--danger</code> · <code class="ds-code">.adm-delta--down</code> · <code class="ds-code">.adm-neg</code> · <code class="ds-code">.adm-danger</code></td><td>Went wrong, worse, or cannot be undone</td></tr><tr><td>Neutral</td><td><code class="ds-code">.status</code></td><td>Closed or inactive</td></tr></tbody></table></div><div class="ds-rules"><div class="ds-rule"><h4 class="label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg> Do</h4><ul><li>Take the tone from the one map of values to tones.</li><li>Pair colour with a word, a dot or an arrow.</li><li>Use the ink pill (<code>.adm-track .is-current</code>) for “you are here”. That is position, not health.</li><li>Keep the chart in one colour: <code>--c-pine-500</code>, darker on hover.</li></ul></div><div class="ds-rule ds-rule--dont"><h4 class="label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-close"/></svg> Don’t</h4><ul><li>Pick a pill colour per screen.</li><li>Use red for anything that is merely important.</li><li>Use sorrel or pine to mean a status: they are brand colours.</li><li>Colour whole table rows.</li></ul></div></div></div>
+      </section>
+      <section class="ds-section" id="responsive">
+        <header class="ds-section__head">
+          <span class="ds-section__num">08</span>
+          <h2 class="h1">Responsive</h2>
+          <p class="lead">The admin is built for a desktop and must stay usable on a phone. Two of the storefront’s four breakpoints are enough.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Breakpoints</h3></div><p class="ds-block__note">The exception to “both queries at the end”: a small component may keep its one media query directly beneath it, as <code>.adm-tracks</code> does.</p><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Query</th><th>What changes</th></tr></thead><tbody><tr><td><code class="ds-code">@media (max-width: 1024px)</code></td><td>The sidebar becomes a drawer with a menu button; <code>.adm-cols</code> stacks; KPI tiles go two across</td></tr><tr><td><code class="ds-code">@media (max-width: 720px)</code></td><td>Form grids go to one column; the user’s name hides; tables keep a 720px minimum width and scroll sideways; media grid goes three across</td></tr></tbody></table></div><pre class="ds-pre"><code>@media (max-width: 720px) {
+  .adm-card__body--flush, .adm-table-wrap { overflow-x: auto; }
+  .adm-table { min-width: 720px; }
+}</code></pre><div class="ds-rules"><div class="ds-rule"><h4 class="label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg> Do</h4><ul><li>Keep both queries together at the end of <code>admin.css</code>.</li><li>Let wide tables scroll inside their card.</li><li>Check every change at 1440, 900 and 390 pixels wide.</li></ul></div><div class="ds-rule ds-rule--dont"><h4 class="label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-close"/></svg> Don’t</h4><ul><li>Hide table columns on small screens: staff lose information without knowing.</li><li>Add a breakpoint. Use 900 or 560 only if the storefront guide’s reasons apply.</li><li>Turn tables into stacked cards on phones. It is a different component to maintain.</li></ul></div></div></div>
+      </section>
+      <section class="ds-section" id="hooks">
+        <header class="ds-section__head">
+          <span class="ds-section__num">09</span>
+          <h2 class="h1">States &amp; <em>hooks</em></h2>
+          <p class="lead">Classes are for looks, <code>data-</code> attributes are for behaviour. The admin has more behaviour than the shop, so it has more hooks.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Hooks the mockup uses</h3></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Attribute</th><th>On</th><th>Does</th></tr></thead><tbody><tr><td><code class="ds-code">data-admin=&quot;orders&quot;</code></td><td><code>&lt;body&gt;</code></td><td>Names the screen; turns on admin density</td></tr><tr><td><code class="ds-code">data-admin-nav</code> <code class="ds-code">data-admin-top</code></td><td>Sidebar and top bar</td><td>Filled in by the shell script</td></tr><tr><td><code class="ds-code">data-rows</code></td><td><code>&lt;tbody&gt;</code></td><td>Where a list draws its rows</td></tr><tr><td><code class="ds-code">data-list-search</code></td><td>Search input</td><td>Filters the list as you type</td></tr><tr><td><code class="ds-code">data-count=&quot;unfulfilled&quot;</code></td><td>Tab count</td><td>Shows how many rows match that tab</td></tr><tr><td><code class="ds-code">data-select</code> <code class="ds-code">data-select-all</code></td><td>Checkboxes</td><td>Row selection</td></tr><tr><td><code class="ds-code">data-bulk</code> <code class="ds-code">data-bulk-count</code> <code class="ds-code">data-bulk-action</code></td><td>Bulk bar</td><td>Appears with a selection; runs an action on it</td></tr><tr><td><code class="ds-code">data-action=&quot;ship&quot;</code></td><td>Button</td><td>Runs an order action, or opens its confirmation</td></tr><tr><td><code class="ds-code">data-confirm=&quot;ship&quot;</code></td><td><code>&lt;form&gt;</code> in a dialog</td><td>Submitting it runs that action</td></tr><tr><td><code class="ds-code">data-track=&quot;payment&quot;</code></td><td><code>&lt;ol&gt;</code></td><td>Where a status track is drawn</td></tr><tr><td><code class="ds-code">data-o=&quot;total&quot;</code> <code class="ds-code">data-p=&quot;price&quot;</code></td><td>Any element</td><td>Filled with a field of the order or product</td></tr></tbody></table></div><div class="ds-rules"><div class="ds-rule"><h4 class="label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg> Do</h4><ul><li>Hide with the <code>hidden</code> attribute and make sure the component respects it: <code>.adm-bulk[hidden] { display: none; }</code>.</li><li>Mark the current nav item with <code>aria-current="page"</code> and style that.</li><li>Give every icon-only button an <code>aria-label</code>.</li></ul></div><div class="ds-rule ds-rule--dont"><h4 class="label"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-close"/></svg> Don’t</h4><ul><li>Select a <code>data-</code> hook in CSS.</li><li>Toggle a class from JavaScript when an attribute already says it (<code>hidden</code>, <code>aria-selected</code>, <code>disabled</code>).</li><li>Remove the global focus ring. The search boxes replace it with a border, which is the only exception.</li></ul></div></div></div>
+      </section>
+      <section class="ds-section" id="app">
+        <header class="ds-section__head">
+          <span class="ds-section__num">10</span>
+          <h2 class="h1">Moving to the <em>app</em></h2>
+          <p class="lead">The class names survive the move unchanged, whichever framework the admin is built in.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">What changes</h3></div><p class="ds-block__note">Angular scopes component styles by default, which would break the <code>.adm .btn</code> overrides. Either keep admin CSS global, or turn encapsulation off for the components that use it. The step-by-step plan is in <a class="link" href="../docs/ADMIN_IMPLEMENTATION_PLAN.md">docs/ADMIN_IMPLEMENTATION_PLAN.md</a>.</p><div class="ds-scroll"><table class="ds-table"><thead><tr><th>In the mockup</th><th>In React</th><th>In Angular</th></tr></thead><tbody><tr><td><code class="ds-code">tokens.css</code> <code class="ds-code">base.css</code> <code class="ds-code">components.css</code></td><td>Imported once from the shared styles package</td><td>Listed in <code>angular.json</code> styles</td></tr><tr><td>A block in <code class="ds-code">admin.css</code></td><td><code class="ds-code">ui/Card/Card.css</code> imported by <code class="ds-code">Card.tsx</code></td><td><code class="ds-code">card.component.css</code> with <code class="ds-code">ViewEncapsulation.None</code></td></tr><tr><td>A modifier class</td><td>A prop that adds the class</td><td>An input bound with <code>[class.adm-card__body--flush]</code></td></tr><tr><td>A <code>data-</code> hook</td><td>Gone: replaced by props and handlers</td><td>Gone: replaced by inputs and outputs</td></tr><tr><td><code class="ds-code">body[data-admin]</code></td><td>Set once by the shell component</td><td>Set once by the shell component</td></tr></tbody></table></div></div>
+      </section>
+      <section class="ds-section" id="checklist">
+        <header class="ds-section__head">
+          <span class="ds-section__num">11</span>
+          <h2 class="h1">Review <em>checklist</em></h2>
+          <p class="lead">Run through this before an admin CSS change is considered finished. It adds to the storefront checklist; it does not replace it.</p>
+        </header>
+        
+      </section>
+<div class="ds-block"><ul class="ds-check"><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span>The storefront has no component that already does this</span></li><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span>Every new class starts with <code>adm-</code> and sits under the right heading in <code>admin.css</code></span></li><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span>Shared controls are resized under <code>.adm</code> or re-coloured through their variables, never restyled</span></li><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span>No new colours; no raw values where a token exists</span></li><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span>Figures use <code>.num</code>; amounts are right-aligned</span></li><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span>Status colour comes from the tone map and is paired with a word or icon</span></li><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span>It works at 1440, 900 and 390 pixels wide, using only the 1024 and 720 breakpoints</span></li><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span>Tables scroll sideways on a phone; nothing is hidden</span></li><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span>Keyboard focus is visible on everything interactive</span></li><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span>No <code>data-</code> attribute is used as a styling hook</span></li><li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span>The component, with its states, is on the admin design-system page</span></li></ul></div>
+    </main>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="assets/admin.js"></script>
+  <script src="../assets/js/pages/design-system.js"></script>
+  <script src="assets/admin-docs.js"></script>
+</body>
+</html>

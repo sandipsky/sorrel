@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin design system — Sorrel admin</title>
+  <meta name="description" content="Every component the Sorrel admin is built from, live, with class names.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/design-system.css">
+  <link rel="stylesheet" href="assets/admin.css">
+  <link rel="stylesheet" href="assets/admin-docs.css">
+</head>
+<body data-page="admin-design-system">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="ds">
+    <aside class="ds-side">
+      <div class="ds-side__brand">
+        <a class="logo" href="index.html" aria-label="Sorrel admin — dashboard">Sorrel<i>.</i></a>
+        <span>Admin components · v1.0</span>
+      </div>
+      <nav class="ds-nav" aria-label="Admin design system sections">
+        <div>
+          <h2 class="label">Admin design system</h2>
+          <a href="#overview"><i>00</i>Overview</a><a href="#foundations"><i>01</i>Foundations</a><a href="#shell"><i>02</i>Shell</a><a href="#head"><i>03</i>Page head</a><a href="#cards"><i>04</i>Cards &amp; layout</a><a href="#numbers"><i>05</i>Numbers</a><a href="#data"><i>06</i>Data table</a><a href="#status"><i>07</i>Status</a><a href="#lists"><i>08</i>Lists &amp; identity</a><a href="#detail"><i>09</i>Detail pieces</a><a href="#forms"><i>10</i>Forms &amp; saving</a><a href="#screens"><i>11</i>Screens</a>
+        </div>
+        <div>
+          <h2 class="label">Related</h2>
+          <a href="css-guide.html"><i>→</i>Admin CSS guide</a><a href="../docs/ADMIN_IMPLEMENTATION_PLAN.md"><i>→</i>Implementation plan</a><a href="../design-system.html"><i>→</i>Storefront design system</a>
+        </div>
+      </nav>
+      <div class="ds-side__foot">
+        <a class="link-arrow" href="index.html">Open the admin <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </aside>
+
+    <main class="ds-main" id="main">
+      <header class="ds-cover" id="overview">
+        <span class="eyebrow">Sorrel admin design system</span>
+        <h1 class="display-l">The back office, <em>piece by piece</em>.</h1>
+        <p class="lead">Every component the admin mockup is built from, live, with the class names to use. It plays the role a Figma component library would: build a screen by combining what is here, and add a component here before using it anywhere else. Colours, type and the shared controls are on the <a class="link" href="../design-system.html">storefront design-system page</a>.</p>
+        <dl class="ds-meta"><div><dt class="label">Built on</dt><dd>The storefront’s tokens, base and components</dd></div><div><dt class="label">Adds</dt><dd><code class="ds-code">admin/assets/admin.css</code> · every class starts <code class="ds-code">.adm</code></dd></div><div><dt class="label">Density</dt><dd>14px text · 40px buttons · 42px inputs</dd></div><div><dt class="label">Breakpoints</dt><dd>1024 · 720</dd></div></dl>
+        <div class="ds-principles"><div class="ds-principle"><span class="index">01</span><div><h2 class="h4">A tool, not a shop window</h2><p>Sans-serif only, tighter spacing, more on screen. Staff work here all day and need to scan, not browse.</p></div></div><div class="ds-principle"><span class="index">02</span><div><h2 class="h4">Same parts, same names</h2><p>Buttons, fields, tabs, pills and dialogs are the storefront’s own. Nothing is restyled, only resized.</p></div></div><div class="ds-principle"><span class="index">03</span><div><h2 class="h4">Three page patterns</h2><p>A list, an editor and a detail page. A new screen should be one of the three.</p></div></div><div class="ds-principle"><span class="index">04</span><div><h2 class="h4">The state decides the buttons</h2><p>A screen shows only the actions that are allowed right now. Nothing is greyed out without a reason.</p></div></div></div>
+      </header>
+      <section class="ds-section" id="foundations">
+        <header class="ds-section__head">
+          <span class="ds-section__num">01</span>
+          <h2 class="h1">Foundations</h2>
+          <p class="lead">The admin adds no colours and no type sizes. It changes how tightly the existing ones are packed.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">What changes from the storefront</h3></div><p class="ds-block__note">These overrides are scoped under <code>.adm</code>, so the storefront is never affected.</p><div class="ds-scroll"><table class="ds-table"><thead><tr><th></th><th>Storefront</th><th>Admin</th><th>Set by</th></tr></thead><tbody><tr><td>Page background</td><td>White</td><td>Sunken grey, cards are white</td><td><code class="ds-code">body[data-admin]</code></td></tr><tr><td>Base text</td><td>16px</td><td>14px</td><td><code class="ds-code">body[data-admin]</code></td></tr><tr><td>Headings</td><td>Fraunces (serif)</td><td>Source Sans 3, semibold</td><td><code class="ds-code">.adm-head h1</code> <code class="ds-code">.adm-card__head h2</code></td></tr><tr><td>Button height</td><td>48px · small 36px</td><td>40px · small 32px</td><td><code class="ds-code">.adm .btn</code></td></tr><tr><td>Input height</td><td>48px</td><td>42px</td><td><code class="ds-code">.adm .input</code> <code class="ds-code">.adm .select</code></td></tr><tr><td>Section spacing</td><td>Generous, editorial</td><td><code class="ds-code">--sp-5</code> between cards</td><td><code class="ds-code">.adm-card + .adm-card</code></td></tr><tr><td>Brand colour</td><td>Sorrel accents throughout</td><td>Pine sidebar; sorrel only for counts and avatars</td><td><code class="ds-code">.adm-side</code></td></tr></tbody></table></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Controls at admin size</h3><span class="ds-react">&lt;Button&gt;</span></div><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><div class="adm-demo-row"><button class="btn"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"/></svg> Primary</button><button class="btn btn--secondary">Secondary</button><button class="btn btn--ghost">Ghost</button><button class="btn btn--ghost adm-danger"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x-circle"/></svg> Danger</button><button class="btn btn--sm">Small</button><button class="btn btn--sm btn--secondary">Small secondary</button><div class="segmented" role="group" aria-label="Period"><button aria-pressed="false">7 days</button><button aria-pressed="true">14 days</button><button aria-pressed="false">30 days</button></div></div></div></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Use</th><th>For</th></tr></thead><tbody><tr><td>Primary</td><td>The one main action on the screen or card: Save, Mark as shipped</td></tr><tr><td>Secondary</td><td>Other actions that change something</td></tr><tr><td>Ghost</td><td>Navigation-like actions: Print, Export, Discard</td></tr><tr><td><code class="ds-code">.adm-danger</code> on a ghost button</td><td>An action that cannot be undone. It always opens a confirmation.</td></tr></tbody></table></div></div>
+      </section>
+      <section class="ds-section" id="shell">
+        <header class="ds-section__head">
+          <span class="ds-section__num">02</span>
+          <h2 class="h1">Shell</h2>
+          <p class="lead">The frame around every signed-in screen: a fixed sidebar, a sticky top bar and the page area.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Sidebar, top bar and page</h3><span class="ds-react">&lt;AdminShell&gt; &lt;Sidebar&gt; &lt;TopBar&gt;</span></div><p class="ds-block__note">Under 1024px the sidebar becomes a drawer opened from a menu button in the top bar.</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><div class="adm-demo-shell">
+  <aside class="adm-side" data-admin-nav></aside>
+  <div class="adm-demo-shell__main"><header class="adm-top" data-admin-top></header><div class="adm-demo-shell__page">.adm__page — the screen goes here, capped at 1320px</div></div>
+</div></div></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Part</th><th>Class</th><th>Notes</th></tr></thead><tbody><tr><td>Shell</td><td><code class="ds-code">.adm</code> <code class="ds-code">.adm__main</code></td><td>Two-column grid; the sidebar is 232px</td></tr><tr><td>Sidebar</td><td><code class="ds-code">.adm-side</code> <code class="ds-code">.adm-nav</code></td><td>Current page is marked with <code class="ds-code">aria-current=&quot;page&quot;</code>. A count badge shows work waiting, such as orders to fulfil.</td></tr><tr><td>Top bar</td><td><code class="ds-code">.adm-top</code> <code class="ds-code">.adm-search</code> <code class="ds-code">.adm-user</code></td><td>Global search, notifications, the signed-in user, sign out</td></tr><tr><td>Page</td><td><code class="ds-code">.adm__page</code> · <code class="ds-code">--narrow</code></td><td>Capped at 1320px; 1080px for editors and settings</td></tr></tbody></table></div></div>
+      </section>
+      <section class="ds-section" id="head">
+        <header class="ds-section__head">
+          <span class="ds-section__num">03</span>
+          <h2 class="h1">Page <em>head</em></h2>
+          <p class="lead">The first thing on every screen: where you are, the state of the thing, and what you can do to it.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">List page</h3><span class="ds-react">&lt;PageHead&gt;</span></div><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><div class="adm-head">
+  <div class="adm-head__title"><h1>Orders</h1></div>
+  <div class="adm-head__actions"><button class="btn btn--secondary"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"/></svg> Create order</button></div>
+</div></div></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Detail page</h3></div><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><a class="adm-back" href="orders.html"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-left"/></svg> Orders</a>
+<div class="adm-head">
+  <div class="adm-head__title"><h1>Order #48231</h1><span class="status status--success">Paid</span><span class="status status--warning">Unfulfilled</span><p class="adm-head__sub">Placed 6 Dec, 13:42 on the online store</p></div>
+  <div class="adm-head__actions"><button class="btn btn--ghost">Print</button></div>
+</div></div></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Part</th><th>Class</th><th>Rule</th></tr></thead><tbody><tr><td>Back link</td><td><code class="ds-code">.adm-back</code></td><td>Only on pages reached from a list. Names the list it returns to.</td></tr><tr><td>Title</td><td><code class="ds-code">.adm-head__title</code> h1</td><td>The name of the thing, not the name of the screen: “Order #48231”.</td></tr><tr><td>Status</td><td><code class="ds-code">.status</code> beside the title</td><td>The same pills the list uses, so the two always agree.</td></tr><tr><td>Sub-line</td><td><code class="ds-code">.adm-head__sub</code></td><td>One muted line of context.</td></tr><tr><td>Actions</td><td><code class="ds-code">.adm-head__actions</code></td><td>Page-level actions only. At most one primary button.</td></tr></tbody></table></div></div>
+      </section>
+      <section class="ds-section" id="cards">
+        <header class="ds-section__head">
+          <span class="ds-section__num">04</span>
+          <h2 class="h1">Cards &amp; <em>layout</em></h2>
+          <p class="lead">Everything on a screen sits in a card. Cards stack in one column, or in a two-to-one pair of columns.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Card</h3><span class="ds-react">&lt;Card&gt;</span></div><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><section class="adm-card">
+  <div class="adm-card__head"><div><h2>Card title</h2><p>One line saying what this card is for.</p></div><button class="btn btn--secondary btn--sm">Action</button></div>
+  <div class="adm-card__body"><div class="adm-demo-slot">.adm-card__body</div></div>
+  <div class="adm-card__foot"><span>.adm-card__foot — counts, paging, secondary links</span></div>
+</section></div></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Part</th><th>Class</th></tr></thead><tbody><tr><td>Card</td><td><code class="ds-code">.adm-card</code></td></tr><tr><td>Head: title, optional description, optional action</td><td><code class="ds-code">.adm-card__head</code></td></tr><tr><td>Body</td><td><code class="ds-code">.adm-card__body</code> · <code class="ds-code">--flush</code> for tables and lists that run edge to edge</td></tr><tr><td>Foot</td><td><code class="ds-code">.adm-card__foot</code></td></tr></tbody></table></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Columns</h3><span class="ds-react">&lt;Columns&gt; &lt;FormGrid&gt;</span></div><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><div class="adm-cols"><div><div class="adm-demo-slot">Main column · 2fr<br>the thing being worked on</div></div><div><div class="adm-demo-slot">Side column · 1fr<br>status, customer, organisation</div></div></div></div></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Class</th><th>Does</th></tr></thead><tbody><tr><td><code class="ds-code">.adm-cols</code></td><td>Main and side columns, 2:1. Stacks under 1024px, main first.</td></tr><tr><td><code class="ds-code">.adm-stack</code> · <code class="ds-code">--tight</code></td><td>Vertical spacing between things inside a card</td></tr><tr><td><code class="ds-code">.adm-form-grid</code> · child <code class="ds-code">.full</code></td><td>Two fields side by side; a child can span both columns</td></tr></tbody></table></div></div>
+      </section>
+      <section class="ds-section" id="numbers">
+        <header class="ds-section__head">
+          <span class="ds-section__num">05</span>
+          <h2 class="h1">Numbers</h2>
+          <p class="lead">Figures staff check every morning. Big enough to read at a glance, always with what they are compared to.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">KPI tiles</h3><span class="ds-react">&lt;KpiTile&gt;</span></div><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><dl class="adm-kpis"><div class="adm-kpi"><dt>Net sales</dt><dd><strong>$38,460</strong><span class="adm-delta adm-delta--up"><svg class="icon " aria-hidden="true"><use href="#i-chevron-up"/></svg>12.4%</span><small>vs. previous 14 days</small></dd></div><div class="adm-kpi"><dt>Orders</dt><dd><strong>312</strong><span class="adm-delta adm-delta--up"><svg class="icon " aria-hidden="true"><use href="#i-chevron-up"/></svg>8.1%</span><small>22 a day on average</small></dd></div><div class="adm-kpi"><dt>Average order</dt><dd><strong>$123.27</strong><span class="adm-delta adm-delta--up"><svg class="icon " aria-hidden="true"><use href="#i-chevron-up"/></svg>3.9%</span><small>Free shipping starts at $150</small></dd></div><div class="adm-kpi"><dt>Conversion rate</dt><dd><strong>2.6%</strong><span class="adm-delta adm-delta--down"><svg class="icon " aria-hidden="true"><use href="#i-chevron-down"/></svg>0.3 pts</span><small>11,980 sessions</small></dd></div></dl></div></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Part</th><th>Class</th><th>Rule</th></tr></thead><tbody><tr><td>Row of tiles</td><td><code class="ds-code">.adm-kpis</code></td><td>Four across; two under 1024px</td></tr><tr><td>Tile</td><td><code class="ds-code">.adm-kpi</code></td><td>Label, value, change, one line of context</td></tr><tr><td>Change</td><td><code class="ds-code">.adm-delta--up</code> <code class="ds-code">.adm-delta--down</code></td><td>Colour and an arrow, never colour alone. Green means better, not higher.</td></tr></tbody></table></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Bar chart</h3><span class="ds-react">&lt;BarChart&gt;</span></div><p class="ds-block__note">One series, so no legend: the card title names it. Hover or tab to a bar for its value. A hidden table carries the same numbers for screen readers. Use it for one measure over time; two measures get two charts.</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><section class="adm-card"><div class="adm-card__head"><div><h2>Net sales</h2><p>Daily, 23 Nov – 6 Dec. Today is a partial day.</p></div></div><div class="adm-card__body"><div class="adm-chart" data-demo-chart></div></div></section></div></div></div>
+      </section>
+      <section class="ds-section" id="data">
+        <header class="ds-section__head">
+          <span class="ds-section__num">06</span>
+          <h2 class="h1">Data <em>table</em></h2>
+          <p class="lead">The list page pattern: tabs to narrow by status, a search, the table, and a bar that appears when rows are selected.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">List with selection</h3><span class="ds-react">&lt;ListToolbar&gt; &lt;BulkBar&gt; &lt;DataTable&gt;</span></div><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><section class="adm-card">
+  <div class="adm-toolbar"><div class="tabs" role="tablist" data-tabs><button class="tab" role="tab" data-tab="all" aria-selected="true">All<sup class="num">14</sup></button><button class="tab" role="tab" data-tab="unfulfilled" aria-selected="false">To fulfil<sup class="num">3</sup></button><button class="tab" role="tab" data-tab="unpaid" aria-selected="false">Unpaid<sup class="num">2</sup></button><button class="tab" role="tab" data-tab="shipped" aria-selected="false">Shipped<sup class="num">3</sup></button></div></div>
+  <div class="adm-filter">
+    <label class="adm-search"><span class="visually-hidden">Filter this list</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Search by order number, name or email"></label>
+    <button class="btn btn--secondary btn--sm"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-filter"/></svg> Filters</button>
+    <button class="btn btn--ghost btn--sm"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"/></svg> Export</button>
+  </div>
+  <div class="adm-bulk"><strong>2 selected</strong><button class="btn btn--sm">Mark as shipped</button><button class="btn btn--sm">Print packing slips</button><button class="btn btn--sm">Archive</button></div>
+  <div class="adm-table-wrap"><table class="adm-table">
+    <thead><tr><th class="adm-table__check"><label class="check"><input type="checkbox" data-demo-indeterminate><span class="visually-hidden">Select all</span></label></th><th>Order</th><th>Date</th><th>Customer</th><th>Payment</th><th>Fulfilment</th><th>Items</th><th class="text-right">Total</th></tr></thead>
+    <tbody><tr><td class="adm-table__check"><label class="check"><input type="checkbox" checked><span class="visually-hidden">Select order 48231</span></label></td><td><a class="adm-link" href="order.html?id=48231">#48231</a></td><td class="muted nowrap">6 Dec, 13:42</td><td><span class="adm-person"><span class="adm-avatar adm-avatar--sm" aria-hidden="true">ML</span>Maya Lindqvist</span></td><td><span class="status status--success">Paid</span></td><td><span class="status status--warning">Unfulfilled</span></td><td class="muted">2 items</td><td class="num text-right">$150.72</td></tr><tr><td class="adm-table__check"><label class="check"><input type="checkbox" checked><span class="visually-hidden">Select order 48228</span></label></td><td><a class="adm-link" href="order.html?id=48228">#48228</a></td><td class="muted nowrap">5 Dec, 21:03</td><td><span class="adm-person"><span class="adm-avatar adm-avatar--sm" aria-hidden="true">LM</span>Lucas Moreau</span></td><td><span class="status status--warning">Pending</span></td><td><span class="status status--warning">Unfulfilled</span></td><td class="muted">1 item</td><td class="num text-right">$109.68</td></tr><tr><td class="adm-table__check"><label class="check"><input type="checkbox" ><span class="visually-hidden">Select order 48227</span></label></td><td><a class="adm-link" href="order.html?id=48227">#48227</a></td><td class="muted nowrap">5 Dec, 18:31</td><td><span class="adm-person"><span class="adm-avatar adm-avatar--sm" aria-hidden="true">HR</span>Hannah Rowe</span></td><td><span class="status status--success">Paid</span></td><td><span class="status status--info">Shipped</span></td><td class="muted">3 items</td><td class="num text-right">$172.80</td></tr><tr><td class="adm-table__check"><label class="check"><input type="checkbox" ><span class="visually-hidden">Select order 48221</span></label></td><td><a class="adm-link" href="order.html?id=48221">#48221</a></td><td class="muted nowrap">3 Dec, 20:44</td><td><span class="adm-person"><span class="adm-avatar adm-avatar--sm" aria-hidden="true">ML</span>Maya Lindqvist</span></td><td><span class="status ">Refunded</span></td><td><span class="status ">Returned</span></td><td class="muted">1 item</td><td class="num text-right">$122.64</td></tr></tbody>
+  </table></div>
+  <div class="adm-card__foot"><span>Showing 4 of 14 orders</span>
+    <nav class="pagination" aria-label="Pages"><a class="pagination__item" aria-disabled="true" href="#data"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-left"/></svg></a><a class="pagination__item" aria-current="page" href="#data">1</a><a class="pagination__item" href="#data">2</a><a class="pagination__item" href="#data">3</a><a class="pagination__item" href="#data"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></nav>
+  </div>
+</section></div></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Part</th><th>Class</th><th>Rule</th></tr></thead><tbody><tr><td>Tabs</td><td><code class="ds-code">.adm-toolbar</code> + <code class="ds-code">.tabs</code></td><td>Each tab shows its count. “All” is always first.</td></tr><tr><td>Filter row</td><td><code class="ds-code">.adm-filter</code> + <code class="ds-code">.adm-search</code></td><td>Search filters as you type. Extra filters open in a drawer.</td></tr><tr><td>Bulk bar</td><td><code class="ds-code">.adm-bulk</code></td><td>Hidden until a row is selected. Actions apply only to rows that allow them, and say how many were skipped.</td></tr><tr><td>Table</td><td><code class="ds-code">.adm-table</code> in <code class="ds-code">.adm-table-wrap</code></td><td>First column links to the record. Numbers use <code class="ds-code">.num</code> and <code class="ds-code">.text-right</code>.</td></tr><tr><td>Select column</td><td><code class="ds-code">.adm-table__check</code></td><td>The header box selects the page and shows a dash when only some rows are selected.</td></tr><tr><td>Foot</td><td><code class="ds-code">.adm-card__foot</code> + <code class="ds-code">.pagination</code></td><td>How many are shown; paging only when there is more than one page.</td></tr></tbody></table></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Empty result</h3></div><p class="ds-block__note">Say why the list is empty and what to try. The table header stays so the page doesn’t jump.</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><section class="adm-card"><div class="adm-table-wrap"><table class="adm-table">
+  <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th class="text-right">Total</th></tr></thead>
+  <tbody><tr><td colspan="4"><div class="empty"><span class="empty__icon"><svg class="icon " aria-hidden="true"><use href="#i-search"/></svg></span><p>No orders match. Try another status or clear the search.</p></div></td></tr></tbody>
+</table></div></section></div></div></div>
+      </section>
+      <section class="ds-section" id="status">
+        <header class="ds-section__head">
+          <span class="ds-section__num">07</span>
+          <h2 class="h1">Status</h2>
+          <p class="lead">How the state of an order, product or discount is shown, and how it is changed.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Status pills</h3><span class="ds-react">&lt;StatusPill&gt;</span></div><p class="ds-block__note">The tone for each value comes from one map (<code>TONE</code> in <code>admin.js</code>), so a status looks the same everywhere. Every pill has a dot and a word; the colour only reinforces it.</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><div class="adm-demo-row" data-demo-pills="paid,pending,failed,refunded"></div><div class="adm-demo-row" style="margin-top:var(--sp-4)" data-demo-pills="unfulfilled,shipped,delivered,returned,cancelled"></div><div class="adm-demo-row" style="margin-top:var(--sp-4)" data-demo-pills="active,scheduled,draft,expired,archived"></div></div></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Tone</th><th>Class</th><th>Means</th><th>Used for</th></tr></thead><tbody><tr><td>Green</td><td><code class="ds-code">.status--success</code></td><td>Done, healthy</td><td>Paid, Delivered, Active</td></tr><tr><td>Amber</td><td><code class="ds-code">.status--warning</code></td><td>Waiting on someone</td><td>Pending, Unfulfilled, low stock</td></tr><tr><td>Blue</td><td><code class="ds-code">.status--info</code></td><td>In progress, nothing to do</td><td>Shipped, Scheduled</td></tr><tr><td>Red</td><td><code class="ds-code">.status--danger</code></td><td>Went wrong</td><td>Failed, Sold out</td></tr><tr><td>Neutral</td><td><code class="ds-code">.status</code></td><td>Closed, no longer active</td><td>Refunded, Returned, Cancelled, Draft, Expired, Archived</td></tr></tbody></table></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Status card</h3><span class="ds-react">&lt;StatusTracks&gt; &lt;ActionList&gt;</span></div><p class="ds-block__note">Try it on <a class="link" href="order.html?id=48231">an order</a>. The rules behind it are in the <a class="link" href="../docs/ADMIN_IMPLEMENTATION_PLAN.md">implementation plan</a>, section 8.</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><section class="adm-card">
+  <div class="adm-card__head"><div><h2>Status: Ready to fulfil</h2><p>Paid and waiting to be packed.</p></div><button class="btn btn--ghost btn--sm">Reset</button></div>
+  <div class="adm-card__body"><div class="adm-tracks">
+    <div><h3>Payment</h3><ol class="adm-track"><li class="is-done">Pending</li><li class="is-current">Paid</li><li class="">Refunded</li></ol></div>
+    <div><h3>Fulfilment</h3><ol class="adm-track"><li class="is-current">Unfulfilled</li><li class="">Shipped</li><li class="">Delivered</li><li class="">Returned</li></ol></div>
+  </div></div>
+  <ul class="adm-rows adm-rows--top">
+    <li><span class="grow"><strong>Mark as shipped</strong><small>Pack the items, then add tracking to notify the customer.</small></span><button class="btn btn--sm"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-truck"/></svg> Mark as shipped</button></li>
+    <li><span class="grow"><strong>Refund</strong><small>Sends the money back to the original payment method.</small></span><button class="btn btn--sm btn--secondary"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-card"/></svg> Refund</button></li>
+    <li><span class="grow"><strong>Cancel order</strong><small>Stops the order before it ships and releases the stock.</small></span><button class="btn btn--sm btn--ghost adm-danger"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x-circle"/></svg> Cancel order</button></li>
+  </ul>
+</section></div></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Part</th><th>Class</th><th>Rule</th></tr></thead><tbody><tr><td>Tracks</td><td><code class="ds-code">.adm-tracks</code> <code class="ds-code">.adm-track</code></td><td>One track per status. Steps passed are <code class="ds-code">.is-done</code>, the current one is <code class="ds-code">.is-current</code>.</td></tr><tr><td>Action rows</td><td><code class="ds-code">.adm-rows</code> <code class="ds-code">.adm-rows--top</code></td><td>Only the actions the current state allows. Each says what will happen. The first is the primary button.</td></tr><tr><td>Danger action</td><td><code class="ds-code">.adm-danger</code></td><td>Last in the list, and always confirmed in a dialog.</td></tr></tbody></table></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Timeline</h3><span class="ds-react">&lt;Timeline&gt;</span></div><p class="ds-block__note"><code>.adm-timeline</code>. Newest first. Each entry says what happened, the detail, then when and who.</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><section class="adm-card"><div class="adm-card__head"><div><h2>Timeline</h2></div></div><div class="adm-card__body"><ol class="adm-timeline">
+  <li><b>Marked as shipped</b><span>UPS · tracking 1Z 84A 2F0 03 — customer emailed</span><time>Just now · Sam Keller</time></li>
+  <li><b>Payment captured</b><span>Card ending 4242, verified by the bank</span><time>6 Dec, 13:43</time></li>
+  <li><b>Order placed</b><span>Online store, guest checkout</span><time>6 Dec, 13:42</time></li>
+</ol></div></section></div></div></div>
+      </section>
+      <section class="ds-section" id="lists">
+        <header class="ds-section__head">
+          <span class="ds-section__num">08</span>
+          <h2 class="h1">Lists &amp; <em>identity</em></h2>
+          <p class="lead">Small repeating pieces: a row in a card, a person, a product, a code.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Compact list</h3><span class="ds-react">&lt;CompactList&gt;</span></div><p class="ds-block__note"><code>.adm-list</code> inside a flush card body. An image or icon, two lines of text in <code>.grow</code>, and one trailing value.</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><section class="adm-card adm-demo-narrow"><div class="adm-card__head"><div><h2>Low stock</h2></div></div><div class="adm-card__body adm-card__body--flush"><ul class="adm-list" data-demo-list></ul></div></section></div></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">People, products, codes</h3><span class="ds-react">&lt;Avatar&gt; &lt;Person&gt;</span></div><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><div class="adm-demo-row">
+  <span class="adm-person"><span class="adm-avatar " aria-hidden="true">ML</span><span><strong>Maya Lindqvist</strong><small class="muted">maya.lindqvist@example.com</small></span></span>
+  <span class="adm-person"><span class="adm-avatar adm-avatar--sm" aria-hidden="true">HR</span>Hannah Rowe</span>
+  <a class="adm-link" href="order.html?id=48231">#48231</a>
+  <span class="adm-code">WELCOME10</span>
+  <span class="adm-code">SKU EVE-38</span>
+  <span class="adm-neg num">−$24.00</span>
+  <span class="adm-warn">3 left</span>
+</div></div></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Class</th><th>For</th></tr></thead><tbody><tr><td><code class="ds-code">.adm-avatar</code> · <code class="ds-code">--sm</code></td><td>Initials for a customer or member of staff. 34px, or 24px in table rows.</td></tr><tr><td><code class="ds-code">.adm-person</code> <code class="ds-code">.adm-product</code></td><td>Avatar or thumbnail with one or two lines of text</td></tr><tr><td><code class="ds-code">.adm-thumb</code> · <code class="ds-code">--lg</code></td><td>Product image at 4:5. 40px wide in lists, 52px for order items.</td></tr><tr><td><code class="ds-code">.adm-link</code></td><td>The link from a row to its record</td></tr><tr><td><code class="ds-code">.adm-code</code></td><td>Anything typed exactly: discount codes, SKUs, tracking numbers, URL paths</td></tr><tr><td><code class="ds-code">.adm-neg</code> <code class="ds-code">.adm-warn</code></td><td>A negative amount; a value that needs attention</td></tr></tbody></table></div></div>
+      </section>
+      <section class="ds-section" id="detail">
+        <header class="ds-section__head">
+          <span class="ds-section__num">09</span>
+          <h2 class="h1">Detail <em>pieces</em></h2>
+          <p class="lead">The parts of the order page, the product editor and the content editor.</p>
+        </header>
+        <div class="ds-grid" style="--n:2"><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Summary list</h3><span class="ds-react">&lt;SummaryList&gt;</span></div><p class="ds-block__note"><code>.adm-dl</code>. Label left, amount right, the total row separated by a rule.</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><section class="adm-card adm-demo-narrow"><div class="adm-card__head"><div><h2>Payment</h2><p>Visa ending 4242</p></div></div><div class="adm-card__body"><dl class="adm-dl">
+  <div><dt>Subtotal</dt><dd class="num">$134.00</dd></div><div><dt>Shipping · Standard</dt><dd class="num">$6.00</dd></div><div><dt>Tax</dt><dd class="num">$10.72</dd></div><div class="total"><dt>Total</dt><dd class="num">$150.72</dd></div>
+</dl></div></section></div></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Key and value groups</h3><span class="ds-react">&lt;KeyValue&gt;</span></div><p class="ds-block__note"><code>.adm-kv</code>. Small uppercase label, then the value. For addresses and contact details.</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><section class="adm-card adm-demo-narrow"><div class="adm-card__head"><div><h2>Customer</h2></div><a class="link" href="customers.html">View</a></div><div class="adm-card__body"><div class="adm-kv">
+  <div class="adm-person"><span class="adm-avatar " aria-hidden="true">ML</span><span><strong>Maya Lindqvist</strong><small class="muted">7 orders · $1,284 spent</small></span></div>
+  <div><h3>Contact</h3><p>maya.lindqvist@example.com</p><p class="muted">(503) 555-0142</p></div>
+  <div><h3>Ship to</h3><address>Maya Lindqvist<br>2218 NW Kearney Street, Apt 4B<br>Portland, OR 97210<br>United States</address></div>
+</div></div></section></div></div></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Media grid</h3><span class="ds-react">&lt;MediaGrid&gt;</span></div><p class="ds-block__note"><code>.adm-media</code>. Five across, 4:5. The first image carries a “Cover” badge; the last cell adds an image. Reorder by drag, and by keyboard.</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><div class="adm-media" data-demo-media></div></div></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Sortable rows</h3><span class="ds-react">&lt;SortableRows&gt;</span></div><p class="ds-block__note"><code>.adm-rows</code> with <code>.adm-drag</code>. A handle, two lines, a switch to show or hide, and an edit button.</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><section class="adm-card"><div class="adm-card__head"><div><h2>Home page sections</h2><p>Drag to reorder. Switch a section off to hide it.</p></div></div><ul class="adm-rows"><li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Hero</strong><small>The Autumn Collection · 1 image · 1 button</small></span><label class="switch"><input type="checkbox" role="switch" checked><span class="visually-hidden">Show Hero</span></label><button class="icon-btn icon-btn--sm" aria-label="Edit Hero"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li><li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Trending now</strong><small>Newest 4 products, automatic</small></span><label class="switch"><input type="checkbox" role="switch" checked><span class="visually-hidden">Show Trending now</span></label><button class="icon-btn icon-btn--sm" aria-label="Edit Trending now"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li><li><span class="adm-drag"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg></span><span class="grow"><strong>Journal</strong><small>No articles yet</small></span><label class="switch"><input type="checkbox" role="switch" ><span class="visually-hidden">Show Journal</span></label><button class="icon-btn icon-btn--sm" aria-label="Edit Journal"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-edit"/></svg></button></li></ul></section></div></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Live preview</h3><span class="ds-react">&lt;HeroPreview&gt;</span></div><p class="ds-block__note"><code>.adm-preview</code>. A small copy of the storefront hero that updates as the fields beside it are typed in.</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><div class="adm-demo-narrow"><div class="adm-preview"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=640&h=360&q=70" alt=""><div class="adm-preview__body"><small>New in store</small><strong>The Autumn Collection</strong><p>Wool, waxed cotton and heavyweight knits in the colours of late October.</p><span>Shop the collection</span></div></div></div></div></div></div>
+      </section>
+      <section class="ds-section" id="forms">
+        <header class="ds-section__head">
+          <span class="ds-section__num">10</span>
+          <h2 class="h1">Forms &amp; <em>saving</em></h2>
+          <p class="lead">Fields are the storefront’s own, at admin height. What is specific to the admin is how a change is saved and how a risky one is confirmed.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Fields in a card</h3></div><p class="ds-block__note">One card per subject (Details, Pricing, Media…). Labels above fields, hints below, “Optional” marked on the label. Errors use the storefront’s <code>.field.is-invalid</code>.</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><section class="adm-card"><div class="adm-card__head"><div><h2>Pricing</h2></div></div><div class="adm-card__body"><div class="adm-form-grid">
+  <label class="field"><span class="field__label">Price</span><input class="input num" type="number" value="248"></label>
+  <label class="field"><span class="field__label">Compare-at price<span class="field__optional">Optional</span></span><input class="input num" type="number" placeholder="—"><span class="field__hint">Fill this in to show the product as on sale.</span></label>
+  <label class="field full"><span class="field__label">Tax class</span><select class="select"><option>Standard clothing</option><option>Exempt</option></select></label>
+</div></div></section></div></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Save bar</h3><span class="ds-react">&lt;SaveBar&gt;</span></div><p class="ds-block__note"><code>.adm-savebar</code> sticks to the bottom of the window on editor pages, so Save is always in reach.</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><div class="adm-savebar"><p>Unsaved changes</p><button class="btn btn--ghost">Discard</button><button class="btn">Save product</button></div></div></div><div class="ds-scroll"><table class="ds-table"><thead><tr><th>State</th><th>Shows</th></tr></thead><tbody><tr><td>Nothing changed</td><td>The bar is hidden</td></tr><tr><td>Changed</td><td>“Unsaved changes”, Discard, Save</td></tr><tr><td>Saving</td><td>Save shows a spinner (<code class="ds-code">.btn.is-loading</code>) and both buttons are disabled</td></tr><tr><td>Saved</td><td>The bar hides and a toast confirms</td></tr><tr><td>Failed</td><td>The bar stays; an alert at the top of the form says why</td></tr></tbody></table></div></div><div class="ds-block"><div class="ds-block__head"><h3 class="h4">Confirmation dialog</h3><span class="ds-react">&lt;ConfirmDialog&gt;</span></div><p class="ds-block__note">The storefront’s <code>.modal</code>, holding a form. The title asks the question, the body says what will happen, the confirm button repeats the verb. The safe choice is on the left.</p><div class="ds-spec ds-spec--bone ds-spec--pad"><div class="adm adm-demo "><div class="adm-demo-modal">
+  <div class="modal__head"><h2 class="h4">Cancel order #48231?</h2><button type="button" class="icon-btn" aria-label="Close"><svg class="icon " aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="modal__body stack">
+    <div class="alert alert--warning" role="note"><svg class="icon " aria-hidden="true"><use href="#i-alert"/></svg><div><p>This can’t be undone. If the order is paid, the full amount is refunded. The items go back into stock.</p></div></div>
+    <label class="field"><span class="field__label">Reason</span><select class="select"><option>Customer asked to cancel</option><option>Item out of stock</option></select></label>
+  </div>
+  <div class="modal__foot"><button type="button" class="btn btn--ghost">Keep order</button><button class="btn btn--accent">Cancel order</button></div>
+</div></div></div></div>
+      </section>
+      <section class="ds-section" id="screens">
+        <header class="ds-section__head">
+          <span class="ds-section__num">11</span>
+          <h2 class="h1">Screens</h2>
+          <p class="lead">Which page pattern each screen follows, and the components it is made from.</p>
+        </header>
+        <div class="ds-block"><div class="ds-block__head"><h3 class="h4">Every screen</h3></div><p class="ds-block__note">A new screen that fits none of the three patterns is a design question first. Add its new parts to this page before building it.</p><div class="ds-scroll"><table class="ds-table"><thead><tr><th>Screen</th><th>Pattern</th><th>Built from</th></tr></thead><tbody><tr><td><a class="link" href="index.html">Dashboard</a></td><td>Dashboard</td><td>PageHead · KpiTile · BarChart · DataTable · CompactList</td></tr><tr><td><a class="link" href="orders.html">Orders</a></td><td>List</td><td>PageHead · ListToolbar · BulkBar · DataTable · StatusPill</td></tr><tr><td><a class="link" href="order.html?id=48231">Order</a></td><td>Detail</td><td>PageHead · StatusTracks · ActionList · CompactList · SummaryList · Timeline · KeyValue · ConfirmDialog</td></tr><tr><td><a class="link" href="products.html">Products</a></td><td>List</td><td>PageHead · ListToolbar · BulkBar · DataTable · StatusPill</td></tr><tr><td><a class="link" href="product.html?id=waxed-field-jacket">Product</a></td><td>Editor</td><td>PageHead · Columns · Card · FormGrid · MediaGrid · DataTable · SaveBar</td></tr><tr><td><a class="link" href="customers.html">Customers</a></td><td>List</td><td>PageHead · ListToolbar · DataTable · Person</td></tr><tr><td><a class="link" href="discounts.html">Discounts</a></td><td>List + dialog</td><td>PageHead · DataTable · StatusPill · ConfirmDialog with a form</td></tr><tr><td><a class="link" href="content.html">Content</a></td><td>Editor</td><td>PageHead · Columns · SortableRows · HeroPreview · SaveBar</td></tr><tr><td><a class="link" href="settings.html">Settings</a></td><td>Editor, tabbed</td><td>PageHead · Tabs · Card · FormGrid · DataTable · SaveBar</td></tr><tr><td><a class="link" href="login.html">Sign in</a></td><td>Form</td><td><code class="ds-code">.adm-login</code> · Field · Button</td></tr></tbody></table></div></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="../assets/js/icons.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="assets/admin.js"></script>
+  <script src="../assets/js/pages/design-system.js"></script>
+  <script src="assets/admin-docs.js"></script>
+</body>
+</html>
