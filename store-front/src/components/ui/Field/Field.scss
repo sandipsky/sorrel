@@ -1,0 +1,66 @@
+// From mockup/assets/css/components.css — "Form controls" (field and form grid)
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    min-height: 21px;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+
+    .icon { display: block; }
+  }
+  &-optional {
+    font-weight: var(--fw-regular);
+    color: var(--text-subtle);
+  }
+  &-hint {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+  }
+  &-error {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-sm);
+    color: var(--c-danger);
+
+    .icon {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  &.is-invalid {
+    .input,
+    .select,
+    .textarea {
+      border-color: var(--c-danger);
+      box-shadow: 0 0 0 1px var(--c-danger);
+    }
+  }
+  &.is-valid .input { border-color: var(--c-success); }
+}
+
+// Six columns; fields are half-width unless marked full / third
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--sp-4);
+
+  > * { grid-column: span 3; }
+  > .form-grid-full { grid-column: 1 / -1; }
+  > .form-grid-third { grid-column: span 2; }
+
+  @media (max-width: 560px) {
+    > * { grid-column: 1 / -1; }
+    > .form-grid-third { grid-column: span 3; }
+    > .form-grid-third:first-of-type { grid-column: 1 / -1; }
+  }
+}

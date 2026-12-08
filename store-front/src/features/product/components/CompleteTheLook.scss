@@ -1,0 +1,27 @@
+// From mockup/assets/css/pages/product.css — "Complete the look"
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sp-10) var(--gutter);
+  align-items: start;
+
+  &-intro {
+    grid-column: 1 / 5;
+    position: sticky;
+    top: calc(var(--header-h) + var(--sp-8));
+
+    .h1 { margin: var(--sp-5) 0; }
+    .lead { margin-bottom: var(--sp-8); max-width: 32ch; }
+  }
+
+  &-grid { grid-column: 5 / 13; }
+
+  @media (max-width: 1024px) {
+    &-intro,
+    &-grid {
+      grid-column: 1 / -1;
+      position: static;
+    }
+  }
+}

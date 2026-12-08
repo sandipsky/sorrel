@@ -1,0 +1,28 @@
+// From mockup/assets/css/pages/product.css — accordion, bullets and share row
+
+.pdp-accordion { margin-top: var(--sp-8); }
+
+.pdp-bullets {
+  display: grid;
+  gap: 8px;
+
+  li { position: relative; padding-left: 18px; }
+  li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 8px;
+    height: 1px;
+    background: var(--c-stone);
+  }
+}
+
+.pdp-share {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--sp-5);
+
+  button { display: inline-flex; align-items: center; gap: 6px; }
+}

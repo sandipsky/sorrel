@@ -1,0 +1,96 @@
+// From mockup/assets/css/components.css — "Progress", "Steps" and "Tracker"
+
+.progress {
+  height: 3px;
+  background: var(--c-oat);
+  overflow: hidden;
+
+  &-bar {
+    height: 100%;
+    width: var(--p, 0%);
+    background: var(--c-ink);
+    transition: width var(--dur-slow) var(--ease);
+  }
+  &.accent .progress-bar { background: var(--c-sorrel-500); }
+}
+
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-sm);
+  color: var(--text-subtle);
+
+  li { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+  li + li::before { content: ""; width: 28px; height: 1px; background: var(--c-sand); }
+
+  &-num {
+    width: 22px;
+    height: 22px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.6875rem;
+    font-weight: var(--fw-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+  &-label { display: inline-flex; align-items: center; gap: 8px; }
+
+  .is-current { color: var(--c-ink); font-weight: var(--fw-medium); }
+  .is-current .steps-num { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-paper); }
+  .is-done { color: var(--c-ink); }
+  .is-done + li::before { background: var(--c-ink); }
+  .is-done .steps-num { font-size: 0; }
+  .is-done .steps-num::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    background: currentColor;
+    clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 10%, 37% 70%);
+  }
+  a.steps-text:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 720px) {
+    li:not(.is-current) .steps-text { display: none; }
+    li + li::before { width: 14px; }
+  }
+}
+
+.tracker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: var(--sp-6);
+
+  li { position: relative; padding-top: 28px; font-size: 0.875rem; }
+  li::before { content: ""; position: absolute; top: 5px; left: 0; right: 0; height: 1px; background: var(--c-sand); }
+  li::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 11px;
+    height: 11px;
+    background: var(--surface);
+    border: 1px solid var(--c-sand);
+    border-radius: 50%;
+  }
+  li.is-done::before { background: var(--c-ink); }
+  li.is-done::after,
+  li.is-current::after { background: var(--c-ink); border-color: var(--c-ink); }
+  li.is-current::after { box-shadow: 0 0 0 4px var(--c-sorrel-100); background: var(--c-sorrel-500); border-color: var(--c-sorrel-500); }
+  li:last-child::before { display: none; }
+
+  strong { display: block; font-weight: var(--fw-medium); }
+  span { color: var(--text-muted); font-size: var(--fs-sm); }
+  li:not(.is-done):not(.is-current) strong { color: var(--text-subtle); }
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+    gap: 0;
+
+    li { padding: 0 0 var(--sp-5) 28px; }
+    li::before { top: 5px; bottom: -5px; left: 5px; right: auto; width: 1px; height: auto; }
+    li::after { top: 4px; }
+  }
+}

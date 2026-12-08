@@ -1,0 +1,29 @@
+// The error page. Not in the mockup; laid out like the 404's text column.
+
+.oops {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-5);
+  max-width: calc(40rem + var(--page-pad) * 2);
+  padding-block: clamp(3rem, 8vw, 6rem);
+
+  &-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-pill);
+    background: var(--c-sorrel-100);
+    color: var(--c-sorrel-700);
+  }
+
+  &-detail {
+    width: 100%;
+    max-height: 16rem;
+    overflow: auto;
+    padding: var(--sp-4);
+    background: var(--surface-sunken);
+    font-size: 0.75rem;
+    white-space: pre-wrap;
+  }
+}

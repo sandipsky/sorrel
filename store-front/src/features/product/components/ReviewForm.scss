@@ -1,0 +1,28 @@
+// From mockup/assets/css/pages/product.css — star input. Row-reversed so `:hover ~ label` fills leftwards.
+
+.rate {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  gap: 4px;
+
+  span {
+    font-size: 32px;
+    line-height: 1;
+    color: var(--c-sand);
+    cursor: pointer;
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  label:hover span,
+  label:hover ~ label span,
+  label:has(input:checked) span,
+  label:has(input:checked) ~ label span { color: var(--c-ink); }
+
+  label:has(input:focus-visible) span { outline: 2px solid var(--c-ink); outline-offset: 2px; }
+}
+
+.review-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+}

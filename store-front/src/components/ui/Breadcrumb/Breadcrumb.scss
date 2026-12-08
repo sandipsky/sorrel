@@ -1,0 +1,15 @@
+// From mockup/assets/css/components.css — "Breadcrumb"
+
+.breadcrumb {
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+  }
+  li + li::before { content: "/"; margin-right: 8px; color: var(--c-sand); }
+  a:hover { color: var(--c-ink); text-decoration: underline; text-underline-offset: 3px; }
+  [aria-current] { color: var(--c-ink); }
+}

@@ -1,0 +1,16 @@
+// From mockup/assets/css/pages/account.css — wishlist cards
+
+.wish-body { padding-bottom: var(--section); }
+
+.wish-card {
+  position: relative;
+
+  &-actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    margin-top: var(--sp-3);
+
+    .btn { padding-inline: 12px; }
+  }
+}

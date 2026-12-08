@@ -1,0 +1,26 @@
+// A CMS page: a narrow column of rich text. Not in the mockup; follows the help page's type and spacing.
+
+.content-page {
+  padding-bottom: var(--section);
+
+  &-body {
+    font-size: var(--fs-md);
+    line-height: 1.7;
+
+    h2 { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.2; margin: var(--sp-10) 0 var(--sp-4); }
+    h3 { font-size: var(--fs-lg); font-weight: var(--fw-medium); margin: var(--sp-8) 0 var(--sp-3); }
+    ul, ol { padding-left: 1.25em; margin: 1em 0; }
+    ul { list-style: disc; }
+    ol { list-style: decimal; }
+    li + li { margin-top: 0.4em; }
+  }
+
+  &-more { margin-top: var(--sp-16); }
+
+  &-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3) var(--sp-6);
+    margin-top: var(--sp-5);
+  }
+}

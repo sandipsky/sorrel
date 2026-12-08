@@ -282,6 +282,34 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 0; }
 }
 .on-bone { background: var(--surface-sunken); }
 
+// Tooltip — CSS only, enough for icon labels: <button data-tip="Save">
+[data-tip] {
+  position: relative;
+
+  &::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    transform: translate(-50%, 4px);
+    padding: 5px 9px;
+    background: var(--c-ink);
+    color: var(--c-paper);
+    font-size: 0.75rem;
+    font-weight: var(--fw-regular);
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+    border-radius: var(--radius-1);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    z-index: 5;
+  }
+  &:hover::after,
+  &:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+}
+
 // Icon base — 1.5px stroke, inherits colour. Rendered by components/ui/Icon.
 .icon {
   width: 20px; height: 20px;

@@ -1,0 +1,50 @@
+// From mockup/assets/css/pages/product.css — "Sticky buy bar"
+
+.buybar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -12px 32px -20px rgba(27, 26, 22, 0.3);
+  transform: translateY(105%);
+  transition: transform 420ms var(--ease);
+
+  &.is-visible { transform: none; }
+
+  &-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    height: 76px;
+  }
+
+  &-product {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    min-width: 0;
+
+    .media { width: 44px; flex: none; }
+  }
+
+  &-name {
+    font-weight: var(--fw-medium);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &-actions { display: flex; gap: var(--sp-3); flex: none; }
+  &-size { width: 140px; }
+
+  @media (max-width: 720px) {
+    &-product { display: none; }
+    &-actions { flex: 1; }
+    &-size { width: 42%; }
+    &-actions .btn { flex: 1; padding-inline: 12px; }
+  }
+}

@@ -1,0 +1,37 @@
+// From mockup/assets/css/layout.css — "Page header"
+
+.page-head {
+  padding-block: var(--sp-8) var(--sp-10);
+
+  .breadcrumb { margin-bottom: var(--sp-8); }
+
+  &-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-8);
+
+    @media (max-width: 720px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-4);
+    }
+  }
+
+  &-title sup {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: var(--fw-medium);
+    letter-spacing: 0;
+    color: var(--text-muted);
+    vertical-align: top;
+    position: relative;
+    top: 0.6em;
+    margin-left: 6px;
+  }
+
+  &-desc {
+    max-width: 44ch;
+    color: var(--text-muted);
+  }
+}

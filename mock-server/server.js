@@ -2,6 +2,7 @@
 //   npm start        run it          npm run dev     run it and restart on changes
 //   npm run reset    put the data back to the seed
 import { createServer } from 'node:http';
+import { pathToFileURL } from 'node:url';
 import { CONFIG, createApp } from './src/http.js';
 import { db, load, save } from './src/db.js';
 import { attachSession } from './src/auth.js';
@@ -19,7 +20,8 @@ export function build() {
   return { server: createServer((req, res) => app.handle(req, res)), app, source };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// pathToFileURL, not `file://${argv[1]}`: on Windows argv[1] is C:\… and the two never match
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { server, app, source } = build();
   server.listen(CONFIG.port, () => {
     const base = `http://localhost:${CONFIG.port}`;

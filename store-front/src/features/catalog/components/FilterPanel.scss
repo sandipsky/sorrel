@@ -1,0 +1,38 @@
+// From mockup/assets/css/pages/shop.css — ".filters"
+
+.filters {
+  // The sidebar, from 1025px up. Below that the panel sits in a Drawer instead.
+  position: sticky;
+  top: calc(var(--header-h) + 56px + var(--sp-6));
+  max-height: calc(100vh - var(--header-h) - 56px - var(--sp-10));
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 4px;
+
+  &-body {
+    .accordion-item:first-child > summary { padding-top: 0; }
+    .accordion-panel { color: var(--text); padding-right: 0; }
+  }
+
+  &-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+
+  &-list {
+    display: grid;
+    gap: 12px;
+
+    > * + * { margin-top: 0; }
+  }
+
+  &-color { display: inline-flex; align-items: center; gap: 10px; }
+
+  &-switches { display: grid; gap: var(--sp-4); padding-top: var(--sp-6); font-size: 0.875rem; }
+
+  // The drawer's footer: "Clear all" beside "Show 25 pieces"
+  &-foot {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--sp-3);
+
+    .btn { padding-inline: 12px; }
+  }
+}

@@ -1,33 +1,36 @@
 import { useId, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 import { Icon } from '@/components/ui';
+import { newsletterSchema, useSubscribe, type INewsletterValues } from '@/features/content';
+import { toApiError } from '@/lib';
 import './NewsletterForm.scss';
-
-// Moves to features/content/content.schemas.ts (newsletterSchema) along with the API call.
-const newsletterSchema = z.object({
-  email: z.email('Enter a valid email address, like name@example.com.'),
-});
-type INewsletterValues = z.infer<typeof newsletterSchema>;
 
 /** The footer's email sign-up. */
 export const NewsletterForm = () => {
   const inputId = useId();
   const msgId = useId();
   const [subscribed, setSubscribed] = useState(false);
+  const subscribe = useSubscribe();
   const {
     register,
     handleSubmit,
     reset,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<INewsletterValues>({ resolver: zodResolver(newsletterSchema) });
 
-  const onSubmit = handleSubmit(async () => {
-    // TODO(phase 3): call POST /newsletter through useSubscribe() from @/features/content,
-    // and show its error here if it fails. Until then this behaves like the mockup's demo form.
-    reset();
-    setSubscribed(true);
+  const onSubmit = handleSubmit(async ({ email }) => {
+    try {
+      await subscribe.mutateAsync({ email, source: 'footer' });
+      reset();
+      setSubscribed(true);
+    } catch (e) {
+      const apiError = toApiError(e);
+      setError('email', {
+        message: apiError.fields?.email?.[0] ?? apiError.message,
+      });
+    }
   });
 
   const error = errors.email?.message;

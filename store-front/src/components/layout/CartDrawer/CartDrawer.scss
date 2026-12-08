@@ -1,0 +1,53 @@
+// From mockup/assets/css/layout.css — "Cart drawer"
+
+.cart-drawer-loading {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: var(--sp-4);
+}
+
+.cart-upsell {
+  margin-top: var(--sp-6);
+
+  h3 {
+    margin-bottom: var(--sp-3);
+    color: var(--text-muted);
+  }
+
+  &-item {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: var(--sp-3);
+    align-items: center;
+    padding: var(--sp-3);
+    background: var(--surface);
+    border: 1px solid var(--border);
+
+    p { font-size: var(--fs-sm); }
+  }
+}
+
+.cart-foot {
+  &-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-medium);
+  }
+  &-note {
+    margin: 6px 0 var(--sp-4);
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+
+    &.danger {
+      color: var(--c-danger);
+      margin-top: 0;
+    }
+  }
+  &-links {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--sp-4);
+  }
+}

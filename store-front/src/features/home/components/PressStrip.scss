@@ -1,0 +1,35 @@
+// From mockup/assets/css/pages/home.css — "Press strip"
+
+.press {
+  padding: var(--sp-5) var(--sp-5) 0;
+
+  &-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-5); }
+
+  &-item {
+    display: grid;
+    place-items: center;
+    height: 108px;
+    padding-inline: var(--sp-3);
+    border: 1px solid var(--border);
+    font-size: 1.125rem;
+    color: var(--c-ink);
+    text-align: center;
+    white-space: nowrap;
+
+    &.serif { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.03em; }
+    &.italic { font-family: var(--font-display); font-style: italic; font-size: 1.375rem; }
+    &.wide { font-weight: var(--fw-semibold); font-size: 0.875rem; letter-spacing: 0.28em; }
+    &.mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9375rem; letter-spacing: 0.06em; }
+  }
+
+  @media (max-width: 1024px) {
+    &-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 720px) {
+    padding-inline: var(--page-pad);
+
+    &-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+    &-item { height: 76px; }
+  }
+}

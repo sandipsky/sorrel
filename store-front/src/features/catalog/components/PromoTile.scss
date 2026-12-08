@@ -1,0 +1,30 @@
+// From mockup/assets/css/pages/shop.css — "Editorial tile dropped into the grid"
+
+.promo-tile {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100%;
+
+  &-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--sp-8);
+    padding: clamp(1.25rem, 2.4vw, 2.25rem);
+
+    .h2 { margin-top: var(--sp-4); }
+    p { color: var(--inverse-muted); font-size: 0.875rem; margin-top: var(--sp-3); max-width: 26ch; }
+    .link-arrow { align-self: flex-start; }
+  }
+
+  .media { height: 100%; min-height: 240px; }
+  img { transition: transform 1100ms var(--ease); }
+  &:hover img { transform: scale(1.04); }
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+
+    .media { order: -1; aspect-ratio: 16 / 9; min-height: 0; }
+  }
+}

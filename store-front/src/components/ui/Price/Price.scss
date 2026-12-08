@@ -1,0 +1,34 @@
+// From mockup/assets/css/components.css — "Price · Rating"
+
+.price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  &-was { color: var(--text-subtle); text-decoration: line-through; font-size: 0.9em; }
+  &-now.sale { color: var(--accent-strong); }
+}
+
+.stars {
+  --v: 5;
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, var(--c-ink) calc(var(--v) / 5 * 100%), var(--c-sand) 0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  &::before { content: "★★★★★"; }
+  &.lg { font-size: 18px; letter-spacing: 2px; }
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-sm);
+}

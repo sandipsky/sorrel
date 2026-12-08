@@ -1,0 +1,22 @@
+// From mockup/assets/css/components.css — "Text action with travelling arrow"
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 5px;
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  transition: color var(--dur-fast) var(--ease), gap var(--dur) var(--ease);
+
+  .icon { width: 14px; height: 14px; transition: transform var(--dur) var(--ease); }
+
+  &:hover { color: var(--accent-strong); }
+  &:hover .icon { transform: translateX(4px); }
+  &.left:hover .icon { transform: translateX(-4px); }
+
+  .on-dark &:hover { color: var(--c-sorrel-300); }
+}

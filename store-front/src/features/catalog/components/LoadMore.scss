@@ -1,0 +1,12 @@
+// From mockup/assets/css/pages/shop.css — ".plp__more"
+
+.plp-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-top: var(--sp-16);
+
+  .progress { width: min(240px, 60%); }
+  .btn { margin-top: var(--sp-3); min-width: 220px; }
+}

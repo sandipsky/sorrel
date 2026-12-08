@@ -1,0 +1,39 @@
+// From mockup/assets/css/pages/home.css — "Why choose us"
+
+.why {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: var(--sp-8) var(--gutter);
+  align-items: start;
+
+  > .eyebrow { padding-top: 10px; }
+
+  &-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-8) var(--sp-10);
+
+    li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-4); align-items: start; }
+    .h4 { margin-bottom: var(--sp-2); line-height: 32px; }
+  }
+
+  &-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-pill);
+    background: var(--c-sorrel-100);
+    color: var(--c-sorrel-700);
+  }
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+
+    > .eyebrow { padding-top: 0; }
+  }
+
+  @media (max-width: 720px) {
+    &-list { grid-template-columns: 1fr; }
+  }
+}

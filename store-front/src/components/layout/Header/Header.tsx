@@ -9,7 +9,8 @@ export interface IHeaderProps {
   links: INavLink[];
   cartCount?: number;
   wishlistCount?: number;
-  /** The overlays (MobileNav, SearchPanel, CartDrawer) aren't built yet; until they are, these may be left out. */
+  /** /account when signed in, /login otherwise. */
+  accountHref?: string;
   onOpenMenu?: () => void;
   onOpenSearch?: () => void;
   onOpenCart?: () => void;
@@ -20,6 +21,7 @@ export const Header = ({
   links,
   cartCount = 0,
   wishlistCount = 0,
+  accountHref = '/login',
   onOpenMenu,
   onOpenSearch,
   onOpenCart,
@@ -52,7 +54,7 @@ export const Header = ({
 
       <div className="header-tools">
         <IconButton icon="search" label="Search" aria-haspopup="dialog" onClick={onOpenSearch} />
-        <IconButton className="hide-mobile" icon="user" label="Account" href="/login" />
+        <IconButton className="hide-mobile" icon="user" label="Account" href={accountHref} />
         <IconButton
           className="hide-mobile"
           icon="heart"

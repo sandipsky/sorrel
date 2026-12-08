@@ -9,54 +9,368 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root';
+import { Route as AuthRouteImport } from './routes/_auth';
+import { Route as CheckoutRouteImport } from './routes/_checkout';
 import { Route as ShopRouteImport } from './routes/_shop';
-import { Route as LoginRouteImport } from './routes/login';
+import { Route as AuthForgotPasswordRouteImport } from './routes/_auth/forgot-password';
+import { Route as AuthLoginRouteImport } from './routes/_auth/login';
+import { Route as AuthResetPasswordRouteImport } from './routes/_auth/reset-password';
+import { Route as AuthVerifyEmailRouteImport } from './routes/_auth/verify-email';
 import { Route as ShopIndexRouteImport } from './routes/_shop/index';
+import { Route as ShopAboutRouteImport } from './routes/_shop/about';
+import { Route as ShopAccountRouteImport } from './routes/_shop/account';
+import { Route as ShopCartRouteImport } from './routes/_shop/cart';
+import { Route as ShopHelpRouteImport } from './routes/_shop/help';
+import { Route as ShopSearchRouteImport } from './routes/_shop/search';
+import { Route as ShopWishlistRouteImport } from './routes/_shop/wishlist';
+import { Route as CheckoutCheckoutIndexRouteImport } from './routes/_checkout/checkout/index';
+import { Route as CheckoutCheckoutPaymentRouteImport } from './routes/_checkout/checkout/payment';
+import { Route as ShopAccountIndexRouteImport } from './routes/_shop/account/index';
+import { Route as ShopAccountAddressesRouteImport } from './routes/_shop/account/addresses';
+import { Route as ShopAccountProfileRouteImport } from './routes/_shop/account/profile';
+import { Route as ShopPagesSlugRouteImport } from './routes/_shop/pages/$slug';
+import { Route as ShopProductsSlugRouteImport } from './routes/_shop/products/$slug';
+import { Route as ShopShopIndexRouteImport } from './routes/_shop/shop/index';
+import { Route as ShopShopSaleRouteImport } from './routes/_shop/shop/sale';
+import { Route as ShopAccountOrdersIndexRouteImport } from './routes/_shop/account/orders/index';
+import { Route as ShopAccountOrdersOrderNumberRouteImport } from './routes/_shop/account/orders/$orderNumber';
+import { Route as ShopOrderOrderNumberConfirmedRouteImport } from './routes/_shop/order/$orderNumber/confirmed';
+import { Route as ShopShopDepartmentIndexRouteImport } from './routes/_shop/shop/$department/index';
+import { Route as ShopShopDepartmentCategoryRouteImport } from './routes/_shop/shop/$department/$category';
 
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/_checkout',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ShopRoute = ShopRouteImport.update({
   id: '/_shop',
   getParentRoute: () => rootRouteImport,
 } as any);
-const LoginRoute = LoginRouteImport.update({
+const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => AuthRoute,
+} as any);
+const AuthLoginRoute = AuthLoginRouteImport.update({
   id: '/login',
   path: '/login',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthRoute,
+} as any);
+const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => AuthRoute,
+} as any);
+const AuthVerifyEmailRoute = AuthVerifyEmailRouteImport.update({
+  id: '/verify-email',
+  path: '/verify-email',
+  getParentRoute: () => AuthRoute,
 } as any);
 const ShopIndexRoute = ShopIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => ShopRoute,
 } as any);
+const ShopAboutRoute = ShopAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => ShopRoute,
+} as any);
+const ShopAccountRoute = ShopAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => ShopRoute,
+} as any);
+const ShopCartRoute = ShopCartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => ShopRoute,
+} as any);
+const ShopHelpRoute = ShopHelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => ShopRoute,
+} as any);
+const ShopSearchRoute = ShopSearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => ShopRoute,
+} as any);
+const ShopWishlistRoute = ShopWishlistRouteImport.update({
+  id: '/wishlist',
+  path: '/wishlist',
+  getParentRoute: () => ShopRoute,
+} as any);
+const CheckoutCheckoutIndexRoute = CheckoutCheckoutIndexRouteImport.update({
+  id: '/checkout/',
+  path: '/checkout/',
+  getParentRoute: () => CheckoutRoute,
+} as any);
+const CheckoutCheckoutPaymentRoute = CheckoutCheckoutPaymentRouteImport.update({
+  id: '/checkout/payment',
+  path: '/checkout/payment',
+  getParentRoute: () => CheckoutRoute,
+} as any);
+const ShopAccountIndexRoute = ShopAccountIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ShopAccountRoute,
+} as any);
+const ShopAccountAddressesRoute = ShopAccountAddressesRouteImport.update({
+  id: '/addresses',
+  path: '/addresses',
+  getParentRoute: () => ShopAccountRoute,
+} as any);
+const ShopAccountProfileRoute = ShopAccountProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => ShopAccountRoute,
+} as any);
+const ShopPagesSlugRoute = ShopPagesSlugRouteImport.update({
+  id: '/pages/$slug',
+  path: '/pages/$slug',
+  getParentRoute: () => ShopRoute,
+} as any);
+const ShopProductsSlugRoute = ShopProductsSlugRouteImport.update({
+  id: '/products/$slug',
+  path: '/products/$slug',
+  getParentRoute: () => ShopRoute,
+} as any);
+const ShopShopIndexRoute = ShopShopIndexRouteImport.update({
+  id: '/shop/',
+  path: '/shop/',
+  getParentRoute: () => ShopRoute,
+} as any);
+const ShopShopSaleRoute = ShopShopSaleRouteImport.update({
+  id: '/shop/sale',
+  path: '/shop/sale',
+  getParentRoute: () => ShopRoute,
+} as any);
+const ShopAccountOrdersIndexRoute = ShopAccountOrdersIndexRouteImport.update({
+  id: '/orders/',
+  path: '/orders/',
+  getParentRoute: () => ShopAccountRoute,
+} as any);
+const ShopAccountOrdersOrderNumberRoute =
+  ShopAccountOrdersOrderNumberRouteImport.update({
+    id: '/orders/$orderNumber',
+    path: '/orders/$orderNumber',
+    getParentRoute: () => ShopAccountRoute,
+  } as any);
+const ShopOrderOrderNumberConfirmedRoute =
+  ShopOrderOrderNumberConfirmedRouteImport.update({
+    id: '/order/$orderNumber/confirmed',
+    path: '/order/$orderNumber/confirmed',
+    getParentRoute: () => ShopRoute,
+  } as any);
+const ShopShopDepartmentIndexRoute = ShopShopDepartmentIndexRouteImport.update({
+  id: '/shop/$department/',
+  path: '/shop/$department/',
+  getParentRoute: () => ShopRoute,
+} as any);
+const ShopShopDepartmentCategoryRoute =
+  ShopShopDepartmentCategoryRouteImport.update({
+    id: '/shop/$department/$category',
+    path: '/shop/$department/$category',
+    getParentRoute: () => ShopRoute,
+  } as any);
 
 export interface FileRoutesByFullPath {
   '/': typeof ShopIndexRoute;
-  '/login': typeof LoginRoute;
+  '/forgot-password': typeof AuthForgotPasswordRoute;
+  '/login': typeof AuthLoginRoute;
+  '/reset-password': typeof AuthResetPasswordRoute;
+  '/verify-email': typeof AuthVerifyEmailRoute;
+  '/about': typeof ShopAboutRoute;
+  '/account': typeof ShopAccountRouteWithChildren;
+  '/cart': typeof ShopCartRoute;
+  '/help': typeof ShopHelpRoute;
+  '/search': typeof ShopSearchRoute;
+  '/wishlist': typeof ShopWishlistRoute;
+  '/checkout/payment': typeof CheckoutCheckoutPaymentRoute;
+  '/account/addresses': typeof ShopAccountAddressesRoute;
+  '/account/profile': typeof ShopAccountProfileRoute;
+  '/pages/$slug': typeof ShopPagesSlugRoute;
+  '/products/$slug': typeof ShopProductsSlugRoute;
+  '/shop/sale': typeof ShopShopSaleRoute;
+  '/checkout/': typeof CheckoutCheckoutIndexRoute;
+  '/account/': typeof ShopAccountIndexRoute;
+  '/shop/': typeof ShopShopIndexRoute;
+  '/account/orders/$orderNumber': typeof ShopAccountOrdersOrderNumberRoute;
+  '/order/$orderNumber/confirmed': typeof ShopOrderOrderNumberConfirmedRoute;
+  '/shop/$department/$category': typeof ShopShopDepartmentCategoryRoute;
+  '/account/orders/': typeof ShopAccountOrdersIndexRoute;
+  '/shop/$department/': typeof ShopShopDepartmentIndexRoute;
 }
 export interface FileRoutesByTo {
-  '/login': typeof LoginRoute;
   '/': typeof ShopIndexRoute;
+  '/forgot-password': typeof AuthForgotPasswordRoute;
+  '/login': typeof AuthLoginRoute;
+  '/reset-password': typeof AuthResetPasswordRoute;
+  '/verify-email': typeof AuthVerifyEmailRoute;
+  '/about': typeof ShopAboutRoute;
+  '/cart': typeof ShopCartRoute;
+  '/help': typeof ShopHelpRoute;
+  '/search': typeof ShopSearchRoute;
+  '/wishlist': typeof ShopWishlistRoute;
+  '/checkout/payment': typeof CheckoutCheckoutPaymentRoute;
+  '/account/addresses': typeof ShopAccountAddressesRoute;
+  '/account/profile': typeof ShopAccountProfileRoute;
+  '/pages/$slug': typeof ShopPagesSlugRoute;
+  '/products/$slug': typeof ShopProductsSlugRoute;
+  '/shop/sale': typeof ShopShopSaleRoute;
+  '/checkout': typeof CheckoutCheckoutIndexRoute;
+  '/account': typeof ShopAccountIndexRoute;
+  '/shop': typeof ShopShopIndexRoute;
+  '/account/orders/$orderNumber': typeof ShopAccountOrdersOrderNumberRoute;
+  '/order/$orderNumber/confirmed': typeof ShopOrderOrderNumberConfirmedRoute;
+  '/shop/$department/$category': typeof ShopShopDepartmentCategoryRoute;
+  '/account/orders': typeof ShopAccountOrdersIndexRoute;
+  '/shop/$department': typeof ShopShopDepartmentIndexRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
+  '/_auth': typeof AuthRouteWithChildren;
+  '/_checkout': typeof CheckoutRouteWithChildren;
   '/_shop': typeof ShopRouteWithChildren;
-  '/login': typeof LoginRoute;
+  '/_auth/forgot-password': typeof AuthForgotPasswordRoute;
+  '/_auth/login': typeof AuthLoginRoute;
+  '/_auth/reset-password': typeof AuthResetPasswordRoute;
+  '/_auth/verify-email': typeof AuthVerifyEmailRoute;
+  '/_shop/about': typeof ShopAboutRoute;
+  '/_shop/account': typeof ShopAccountRouteWithChildren;
+  '/_shop/cart': typeof ShopCartRoute;
+  '/_shop/help': typeof ShopHelpRoute;
+  '/_shop/search': typeof ShopSearchRoute;
+  '/_shop/wishlist': typeof ShopWishlistRoute;
   '/_shop/': typeof ShopIndexRoute;
+  '/_checkout/checkout/payment': typeof CheckoutCheckoutPaymentRoute;
+  '/_shop/account/addresses': typeof ShopAccountAddressesRoute;
+  '/_shop/account/profile': typeof ShopAccountProfileRoute;
+  '/_shop/pages/$slug': typeof ShopPagesSlugRoute;
+  '/_shop/products/$slug': typeof ShopProductsSlugRoute;
+  '/_shop/shop/sale': typeof ShopShopSaleRoute;
+  '/_checkout/checkout/': typeof CheckoutCheckoutIndexRoute;
+  '/_shop/account/': typeof ShopAccountIndexRoute;
+  '/_shop/shop/': typeof ShopShopIndexRoute;
+  '/_shop/account/orders/$orderNumber': typeof ShopAccountOrdersOrderNumberRoute;
+  '/_shop/order/$orderNumber/confirmed': typeof ShopOrderOrderNumberConfirmedRoute;
+  '/_shop/shop/$department/$category': typeof ShopShopDepartmentCategoryRoute;
+  '/_shop/account/orders/': typeof ShopAccountOrdersIndexRoute;
+  '/_shop/shop/$department/': typeof ShopShopDepartmentIndexRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/' | '/login';
+  fullPaths:
+    | '/'
+    | '/forgot-password'
+    | '/login'
+    | '/reset-password'
+    | '/verify-email'
+    | '/about'
+    | '/account'
+    | '/cart'
+    | '/help'
+    | '/search'
+    | '/wishlist'
+    | '/checkout/payment'
+    | '/account/addresses'
+    | '/account/profile'
+    | '/pages/$slug'
+    | '/products/$slug'
+    | '/shop/sale'
+    | '/checkout/'
+    | '/account/'
+    | '/shop/'
+    | '/account/orders/$orderNumber'
+    | '/order/$orderNumber/confirmed'
+    | '/shop/$department/$category'
+    | '/account/orders/'
+    | '/shop/$department/';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/login' | '/';
-  id: '__root__' | '/_shop' | '/login' | '/_shop/';
+  to:
+    | '/'
+    | '/forgot-password'
+    | '/login'
+    | '/reset-password'
+    | '/verify-email'
+    | '/about'
+    | '/cart'
+    | '/help'
+    | '/search'
+    | '/wishlist'
+    | '/checkout/payment'
+    | '/account/addresses'
+    | '/account/profile'
+    | '/pages/$slug'
+    | '/products/$slug'
+    | '/shop/sale'
+    | '/checkout'
+    | '/account'
+    | '/shop'
+    | '/account/orders/$orderNumber'
+    | '/order/$orderNumber/confirmed'
+    | '/shop/$department/$category'
+    | '/account/orders'
+    | '/shop/$department';
+  id:
+    | '__root__'
+    | '/_auth'
+    | '/_checkout'
+    | '/_shop'
+    | '/_auth/forgot-password'
+    | '/_auth/login'
+    | '/_auth/reset-password'
+    | '/_auth/verify-email'
+    | '/_shop/about'
+    | '/_shop/account'
+    | '/_shop/cart'
+    | '/_shop/help'
+    | '/_shop/search'
+    | '/_shop/wishlist'
+    | '/_shop/'
+    | '/_checkout/checkout/payment'
+    | '/_shop/account/addresses'
+    | '/_shop/account/profile'
+    | '/_shop/pages/$slug'
+    | '/_shop/products/$slug'
+    | '/_shop/shop/sale'
+    | '/_checkout/checkout/'
+    | '/_shop/account/'
+    | '/_shop/shop/'
+    | '/_shop/account/orders/$orderNumber'
+    | '/_shop/order/$orderNumber/confirmed'
+    | '/_shop/shop/$department/$category'
+    | '/_shop/account/orders/'
+    | '/_shop/shop/$department/';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
+  AuthRoute: typeof AuthRouteWithChildren;
+  CheckoutRoute: typeof CheckoutRouteWithChildren;
   ShopRoute: typeof ShopRouteWithChildren;
-  LoginRoute: typeof LoginRoute;
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/_auth': {
+      id: '/_auth';
+      path: '';
+      fullPath: '/';
+      preLoaderRoute: typeof AuthRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/_checkout': {
+      id: '/_checkout';
+      path: '';
+      fullPath: '/';
+      preLoaderRoute: typeof CheckoutRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/_shop': {
       id: '/_shop';
       path: '';
@@ -64,12 +378,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    '/login': {
-      id: '/login';
+    '/_auth/forgot-password': {
+      id: '/_auth/forgot-password';
+      path: '/forgot-password';
+      fullPath: '/forgot-password';
+      preLoaderRoute: typeof AuthForgotPasswordRouteImport;
+      parentRoute: typeof AuthRoute;
+    };
+    '/_auth/login': {
+      id: '/_auth/login';
       path: '/login';
       fullPath: '/login';
-      preLoaderRoute: typeof LoginRouteImport;
-      parentRoute: typeof rootRouteImport;
+      preLoaderRoute: typeof AuthLoginRouteImport;
+      parentRoute: typeof AuthRoute;
+    };
+    '/_auth/reset-password': {
+      id: '/_auth/reset-password';
+      path: '/reset-password';
+      fullPath: '/reset-password';
+      preLoaderRoute: typeof AuthResetPasswordRouteImport;
+      parentRoute: typeof AuthRoute;
+    };
+    '/_auth/verify-email': {
+      id: '/_auth/verify-email';
+      path: '/verify-email';
+      fullPath: '/verify-email';
+      preLoaderRoute: typeof AuthVerifyEmailRouteImport;
+      parentRoute: typeof AuthRoute;
     };
     '/_shop/': {
       id: '/_shop/';
@@ -78,22 +413,239 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopIndexRouteImport;
       parentRoute: typeof ShopRoute;
     };
+    '/_shop/about': {
+      id: '/_shop/about';
+      path: '/about';
+      fullPath: '/about';
+      preLoaderRoute: typeof ShopAboutRouteImport;
+      parentRoute: typeof ShopRoute;
+    };
+    '/_shop/account': {
+      id: '/_shop/account';
+      path: '/account';
+      fullPath: '/account';
+      preLoaderRoute: typeof ShopAccountRouteImport;
+      parentRoute: typeof ShopRoute;
+    };
+    '/_shop/cart': {
+      id: '/_shop/cart';
+      path: '/cart';
+      fullPath: '/cart';
+      preLoaderRoute: typeof ShopCartRouteImport;
+      parentRoute: typeof ShopRoute;
+    };
+    '/_shop/help': {
+      id: '/_shop/help';
+      path: '/help';
+      fullPath: '/help';
+      preLoaderRoute: typeof ShopHelpRouteImport;
+      parentRoute: typeof ShopRoute;
+    };
+    '/_shop/search': {
+      id: '/_shop/search';
+      path: '/search';
+      fullPath: '/search';
+      preLoaderRoute: typeof ShopSearchRouteImport;
+      parentRoute: typeof ShopRoute;
+    };
+    '/_shop/wishlist': {
+      id: '/_shop/wishlist';
+      path: '/wishlist';
+      fullPath: '/wishlist';
+      preLoaderRoute: typeof ShopWishlistRouteImport;
+      parentRoute: typeof ShopRoute;
+    };
+    '/_checkout/checkout/': {
+      id: '/_checkout/checkout/';
+      path: '/checkout';
+      fullPath: '/checkout/';
+      preLoaderRoute: typeof CheckoutCheckoutIndexRouteImport;
+      parentRoute: typeof CheckoutRoute;
+    };
+    '/_checkout/checkout/payment': {
+      id: '/_checkout/checkout/payment';
+      path: '/checkout/payment';
+      fullPath: '/checkout/payment';
+      preLoaderRoute: typeof CheckoutCheckoutPaymentRouteImport;
+      parentRoute: typeof CheckoutRoute;
+    };
+    '/_shop/account/': {
+      id: '/_shop/account/';
+      path: '/';
+      fullPath: '/account/';
+      preLoaderRoute: typeof ShopAccountIndexRouteImport;
+      parentRoute: typeof ShopAccountRoute;
+    };
+    '/_shop/account/addresses': {
+      id: '/_shop/account/addresses';
+      path: '/addresses';
+      fullPath: '/account/addresses';
+      preLoaderRoute: typeof ShopAccountAddressesRouteImport;
+      parentRoute: typeof ShopAccountRoute;
+    };
+    '/_shop/account/profile': {
+      id: '/_shop/account/profile';
+      path: '/profile';
+      fullPath: '/account/profile';
+      preLoaderRoute: typeof ShopAccountProfileRouteImport;
+      parentRoute: typeof ShopAccountRoute;
+    };
+    '/_shop/pages/$slug': {
+      id: '/_shop/pages/$slug';
+      path: '/pages/$slug';
+      fullPath: '/pages/$slug';
+      preLoaderRoute: typeof ShopPagesSlugRouteImport;
+      parentRoute: typeof ShopRoute;
+    };
+    '/_shop/products/$slug': {
+      id: '/_shop/products/$slug';
+      path: '/products/$slug';
+      fullPath: '/products/$slug';
+      preLoaderRoute: typeof ShopProductsSlugRouteImport;
+      parentRoute: typeof ShopRoute;
+    };
+    '/_shop/shop/': {
+      id: '/_shop/shop/';
+      path: '/shop';
+      fullPath: '/shop/';
+      preLoaderRoute: typeof ShopShopIndexRouteImport;
+      parentRoute: typeof ShopRoute;
+    };
+    '/_shop/shop/sale': {
+      id: '/_shop/shop/sale';
+      path: '/shop/sale';
+      fullPath: '/shop/sale';
+      preLoaderRoute: typeof ShopShopSaleRouteImport;
+      parentRoute: typeof ShopRoute;
+    };
+    '/_shop/account/orders/': {
+      id: '/_shop/account/orders/';
+      path: '/orders';
+      fullPath: '/account/orders/';
+      preLoaderRoute: typeof ShopAccountOrdersIndexRouteImport;
+      parentRoute: typeof ShopAccountRoute;
+    };
+    '/_shop/account/orders/$orderNumber': {
+      id: '/_shop/account/orders/$orderNumber';
+      path: '/orders/$orderNumber';
+      fullPath: '/account/orders/$orderNumber';
+      preLoaderRoute: typeof ShopAccountOrdersOrderNumberRouteImport;
+      parentRoute: typeof ShopAccountRoute;
+    };
+    '/_shop/order/$orderNumber/confirmed': {
+      id: '/_shop/order/$orderNumber/confirmed';
+      path: '/order/$orderNumber/confirmed';
+      fullPath: '/order/$orderNumber/confirmed';
+      preLoaderRoute: typeof ShopOrderOrderNumberConfirmedRouteImport;
+      parentRoute: typeof ShopRoute;
+    };
+    '/_shop/shop/$department/': {
+      id: '/_shop/shop/$department/';
+      path: '/shop/$department';
+      fullPath: '/shop/$department/';
+      preLoaderRoute: typeof ShopShopDepartmentIndexRouteImport;
+      parentRoute: typeof ShopRoute;
+    };
+    '/_shop/shop/$department/$category': {
+      id: '/_shop/shop/$department/$category';
+      path: '/shop/$department/$category';
+      fullPath: '/shop/$department/$category';
+      preLoaderRoute: typeof ShopShopDepartmentCategoryRouteImport;
+      parentRoute: typeof ShopRoute;
+    };
   }
 }
 
+interface AuthRouteChildren {
+  AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute;
+  AuthLoginRoute: typeof AuthLoginRoute;
+  AuthResetPasswordRoute: typeof AuthResetPasswordRoute;
+  AuthVerifyEmailRoute: typeof AuthVerifyEmailRoute;
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthForgotPasswordRoute: AuthForgotPasswordRoute,
+  AuthLoginRoute: AuthLoginRoute,
+  AuthResetPasswordRoute: AuthResetPasswordRoute,
+  AuthVerifyEmailRoute: AuthVerifyEmailRoute,
+};
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren);
+
+interface CheckoutRouteChildren {
+  CheckoutCheckoutPaymentRoute: typeof CheckoutCheckoutPaymentRoute;
+  CheckoutCheckoutIndexRoute: typeof CheckoutCheckoutIndexRoute;
+}
+
+const CheckoutRouteChildren: CheckoutRouteChildren = {
+  CheckoutCheckoutPaymentRoute: CheckoutCheckoutPaymentRoute,
+  CheckoutCheckoutIndexRoute: CheckoutCheckoutIndexRoute,
+};
+
+const CheckoutRouteWithChildren = CheckoutRoute._addFileChildren(
+  CheckoutRouteChildren,
+);
+
+interface ShopAccountRouteChildren {
+  ShopAccountAddressesRoute: typeof ShopAccountAddressesRoute;
+  ShopAccountProfileRoute: typeof ShopAccountProfileRoute;
+  ShopAccountIndexRoute: typeof ShopAccountIndexRoute;
+  ShopAccountOrdersOrderNumberRoute: typeof ShopAccountOrdersOrderNumberRoute;
+  ShopAccountOrdersIndexRoute: typeof ShopAccountOrdersIndexRoute;
+}
+
+const ShopAccountRouteChildren: ShopAccountRouteChildren = {
+  ShopAccountAddressesRoute: ShopAccountAddressesRoute,
+  ShopAccountProfileRoute: ShopAccountProfileRoute,
+  ShopAccountIndexRoute: ShopAccountIndexRoute,
+  ShopAccountOrdersOrderNumberRoute: ShopAccountOrdersOrderNumberRoute,
+  ShopAccountOrdersIndexRoute: ShopAccountOrdersIndexRoute,
+};
+
+const ShopAccountRouteWithChildren = ShopAccountRoute._addFileChildren(
+  ShopAccountRouteChildren,
+);
+
 interface ShopRouteChildren {
+  ShopAboutRoute: typeof ShopAboutRoute;
+  ShopAccountRoute: typeof ShopAccountRouteWithChildren;
+  ShopCartRoute: typeof ShopCartRoute;
+  ShopHelpRoute: typeof ShopHelpRoute;
+  ShopSearchRoute: typeof ShopSearchRoute;
+  ShopWishlistRoute: typeof ShopWishlistRoute;
   ShopIndexRoute: typeof ShopIndexRoute;
+  ShopPagesSlugRoute: typeof ShopPagesSlugRoute;
+  ShopProductsSlugRoute: typeof ShopProductsSlugRoute;
+  ShopShopSaleRoute: typeof ShopShopSaleRoute;
+  ShopShopIndexRoute: typeof ShopShopIndexRoute;
+  ShopOrderOrderNumberConfirmedRoute: typeof ShopOrderOrderNumberConfirmedRoute;
+  ShopShopDepartmentCategoryRoute: typeof ShopShopDepartmentCategoryRoute;
+  ShopShopDepartmentIndexRoute: typeof ShopShopDepartmentIndexRoute;
 }
 
 const ShopRouteChildren: ShopRouteChildren = {
+  ShopAboutRoute: ShopAboutRoute,
+  ShopAccountRoute: ShopAccountRouteWithChildren,
+  ShopCartRoute: ShopCartRoute,
+  ShopHelpRoute: ShopHelpRoute,
+  ShopSearchRoute: ShopSearchRoute,
+  ShopWishlistRoute: ShopWishlistRoute,
   ShopIndexRoute: ShopIndexRoute,
+  ShopPagesSlugRoute: ShopPagesSlugRoute,
+  ShopProductsSlugRoute: ShopProductsSlugRoute,
+  ShopShopSaleRoute: ShopShopSaleRoute,
+  ShopShopIndexRoute: ShopShopIndexRoute,
+  ShopOrderOrderNumberConfirmedRoute: ShopOrderOrderNumberConfirmedRoute,
+  ShopShopDepartmentCategoryRoute: ShopShopDepartmentCategoryRoute,
+  ShopShopDepartmentIndexRoute: ShopShopDepartmentIndexRoute,
 };
 
 const ShopRouteWithChildren = ShopRoute._addFileChildren(ShopRouteChildren);
 
 const rootRouteChildren: RootRouteChildren = {
+  AuthRoute: AuthRouteWithChildren,
+  CheckoutRoute: CheckoutRouteWithChildren,
   ShopRoute: ShopRouteWithChildren,
-  LoginRoute: LoginRoute,
 };
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

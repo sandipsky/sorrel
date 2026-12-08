@@ -1,0 +1,55 @@
+// From mockup/assets/css/layout.css — "Minimal header (checkout, payment, auth)"
+
+.header-min {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+
+  &-inner {
+    height: var(--header-h);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--sp-4);
+  }
+
+  &-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    justify-self: start;
+
+    &:hover { color: var(--c-ink); }
+  }
+
+  &-secure {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    justify-self: end;
+  }
+}
+
+.footer-min {
+  border-top: 1px solid var(--border);
+  padding-block: var(--sp-6);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+
+  &-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--sp-3) var(--sp-6);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-5);
+  }
+  a:hover { color: var(--c-ink); }
+}

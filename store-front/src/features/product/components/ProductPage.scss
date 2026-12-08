@@ -1,0 +1,20 @@
+// From mockup/assets/css/pages/product.css — the page grid
+
+.pdp-crumb {
+  padding-block: var(--sp-6);
+
+  @media (max-width: 720px) { padding-block: var(--sp-4); }
+}
+
+.pdp {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 5.5rem);
+  align-items: start;
+  padding-bottom: var(--section);
+
+  @media (max-width: 1024px) {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: var(--sp-16);
+  }
+}

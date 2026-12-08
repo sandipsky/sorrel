@@ -1,0 +1,201 @@
+// From mockup/assets/css/pages/checkout.css — "Checkout"
+
+.checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  min-height: calc(100vh - var(--header-h) - 1px);
+
+  .footer-min { margin-top: auto; }
+
+  &-main {
+    padding: var(--sp-10) clamp(1.5rem, 4.5vw, 4.5rem) 0 var(--page-pad);
+
+    .checkout-inner {
+      max-width: 620px;
+      margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+  }
+
+  &-aside {
+    background: var(--surface-sunken);
+    border-left: 1px solid var(--border);
+    padding: var(--sp-10) var(--page-pad) var(--sp-10) clamp(1.5rem, 4.5vw, 4.5rem);
+
+    .checkout-inner {
+      max-width: 440px;
+      position: sticky;
+      top: var(--sp-10);
+      display: grid;
+      gap: var(--sp-6);
+    }
+  }
+
+  &-form { margin-top: var(--sp-8); }
+
+  &-placing {
+    display: grid;
+    justify-items: center;
+    gap: var(--sp-4);
+    padding-block: var(--sp-16);
+    text-align: center;
+  }
+
+  @media (max-width: 1024px) {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+
+    &-main {
+      padding: var(--sp-8) var(--page-pad) 0;
+
+      .checkout-inner { max-width: 620px; margin-inline: auto; }
+    }
+
+    &-aside {
+      order: -1;
+      border-left: 0;
+      border-bottom: 1px solid var(--border);
+      padding: var(--sp-6) var(--page-pad);
+      display: none;
+
+      &.is-open { display: block; }
+
+      .checkout-inner { max-width: 620px; margin-inline: auto; position: static; }
+    }
+  }
+}
+
+// A step is one of: upcoming (collapsed, muted) · current (open) · done (collapsed, with a summary and Edit)
+.co-step {
+  border-top: 1px solid var(--border);
+
+  &:last-of-type { border-bottom: 1px solid var(--border); }
+
+  &-head {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    padding: var(--sp-5) 0;
+
+    h2 { flex: 1; }
+  }
+
+  &-num {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--c-sand);
+    border-radius: 50%;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--text-subtle);
+  }
+
+  &:not(.is-current):not(.is-done) h2 { color: var(--text-subtle); }
+
+  &-body { padding: var(--sp-2) 0 var(--sp-10); animation: co-step-in var(--dur-slow) var(--ease); }
+
+  &.is-current &-num { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-paper); }
+
+  &.is-done &-num {
+    border-color: var(--c-ink);
+    color: transparent;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      background: var(--c-ink);
+      clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 10%, 37% 70%);
+    }
+  }
+
+  &-done {
+    display: grid;
+    gap: 2px;
+    padding: 0 0 var(--sp-5) calc(28px + var(--sp-4));
+    margin-top: calc(var(--sp-2) * -1);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+
+    strong { color: var(--text); font-weight: var(--fw-medium); }
+  }
+
+  &-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+    margin-top: var(--sp-8);
+
+    &.pay {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--sp-4);
+
+      .link { align-self: center; }
+    }
+
+    @media (max-width: 720px) {
+      flex-direction: column;
+      align-items: stretch;
+
+      .link { align-self: center; }
+    }
+  }
+
+  &-note { display: flex; align-items: center; gap: 8px; }
+}
+
+@keyframes co-step-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.co-saved { margin-bottom: var(--sp-6); }
+
+// The order summary column
+.co-items { display: grid; gap: var(--sp-2); padding-bottom: var(--sp-5); border-bottom: 1px solid var(--border); }
+.co-promo { padding-bottom: var(--sp-5); border-bottom: 1px solid var(--border); }
+
+.co-assure {
+  display: grid;
+  gap: 10px;
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+
+  li { display: flex; align-items: center; gap: 10px; }
+}
+
+// Below 1025px: a bar that shows and hides the summary
+.co-toggle {
+  display: none;
+
+  @media (max-width: 1024px) {
+    order: -2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--sp-4) var(--page-pad);
+    background: var(--surface-sunken);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+
+    strong { font-size: var(--fs-lg); font-weight: var(--fw-medium); }
+  }
+
+  &-label { display: flex; align-items: center; gap: 10px; }
+  &-chev { transition: transform var(--dur) var(--ease); }
+  &[aria-expanded='true'] &-chev { transform: rotate(180deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .co-step-body { animation: none; }
+}

@@ -1,0 +1,23 @@
+// From mockup/assets/css/pages/home.css — "Reviews"
+
+.voices {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--sp-12) clamp(2rem, 7vw, 7rem);
+  align-items: start;
+
+  &-lead { display: grid; justify-items: start; gap: var(--sp-5); }
+
+  &-list {
+    display: grid;
+    gap: var(--sp-10);
+
+    li { display: grid; justify-items: start; gap: var(--sp-3); }
+    p { color: var(--text); }
+    strong { font-weight: var(--fw-medium); }
+  }
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}

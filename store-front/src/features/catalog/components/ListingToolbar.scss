@@ -1,0 +1,82 @@
+// From mockup/assets/css/pages/shop.css — "Toolbar (sticks under the header)"
+
+.toolbar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-height: 56px;
+  background: var(--bg);
+  border-block: 1px solid var(--border);
+
+  &-filter {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 56px;
+    padding-right: var(--sp-5);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    border-right: 1px solid var(--border);
+
+    &:hover { color: var(--accent-strong); }
+  }
+
+  &-filter-count {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    display: inline-grid;
+    place-items: center;
+    background: var(--c-ink);
+    color: var(--c-paper);
+    font-size: 0.6875rem;
+    font-weight: var(--fw-semibold);
+    border-radius: var(--radius-pill);
+  }
+
+  &-active {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  &-clear {
+    flex: none;
+    margin-left: 6px;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover { color: var(--c-ink); }
+  }
+
+  &-end { flex: none; display: flex; align-items: center; gap: var(--sp-6); margin-left: auto; }
+  &-sort { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+
+  &-view {
+    display: flex;
+    gap: 2px;
+    padding-left: var(--sp-4);
+    border-left: 1px solid var(--border);
+
+    [aria-pressed='false'] { color: var(--c-sand); }
+    [aria-pressed='false']:hover { color: var(--c-graphite); }
+    .icon-btn[aria-pressed='true'] .icon { fill: none; stroke: currentColor; }
+  }
+
+  @media (max-width: 720px) {
+    &-end { gap: var(--sp-3); }
+    &-active { display: none; }
+  }
+}

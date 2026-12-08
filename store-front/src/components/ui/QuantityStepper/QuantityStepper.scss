@@ -1,0 +1,42 @@
+// From mockup/assets/css/components.css — "Quantity stepper"
+
+.qty {
+  display: inline-flex;
+  align-items: stretch;
+  height: 48px;
+  background: var(--surface);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-1);
+
+  button {
+    width: 40px;
+    display: grid;
+    place-items: center;
+    color: var(--text-muted);
+    transition: color var(--dur-fast) var(--ease);
+
+    &:hover { color: var(--c-ink); }
+    &:disabled { color: var(--c-sand); cursor: not-allowed; }
+    .icon { width: 14px; height: 14px; }
+  }
+
+  input {
+    width: 32px;
+    padding: 0;
+    text-align: center;
+    background: transparent;
+    border: 0;
+    font-weight: var(--fw-medium);
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  }
+
+  &.sm {
+    height: 34px;
+    button { width: 30px; }
+    input { width: 26px; font-size: var(--fs-sm); }
+  }
+}

@@ -23,12 +23,13 @@ export const Footer = ({ columns, legalLinks, socialLinks = [], payMethods = [] 
             Letters from the <em>studio</em>
           </h2>
           <p className="muted">
-            New collections, restocks and the occasional essay on making things properly. Twice a month. 10% off
-            your first order.
+            New collections, restocks and the occasional essay on making things properly. Twice a month. 10% off your
+            first order.
           </p>
           <NewsletterForm />
           <p className="footer-consent">
-            By subscribing you agree to our <HrefLink href="/legal/privacy">Privacy Policy</HrefLink>. Unsubscribe any time.
+            By subscribing you agree to our <HrefLink href="/pages/privacy">Privacy Policy</HrefLink>. Unsubscribe any
+            time.
           </p>
         </div>
 

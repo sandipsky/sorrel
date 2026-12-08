@@ -1,0 +1,20 @@
+// From mockup/assets/css/pages/product.css — size guide modal and ".measure"
+
+.size-guide-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+}
+
+.measure {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-6) var(--sp-8);
+
+  li { display: flex; gap: var(--sp-4); }
+
+  @media (max-width: 720px) { grid-template-columns: 1fr; }
+}

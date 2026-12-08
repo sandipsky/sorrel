@@ -1,0 +1,109 @@
+// From mockup/assets/css/pages/static.css — "Help"
+
+.help-hero {
+  padding-block: clamp(2.5rem, 6vw, 5rem) var(--sp-12);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-6);
+}
+
+.help-search {
+  width: min(620px, 100%);
+
+  .input { height: 60px; font-size: var(--fs-md); }
+}
+
+.help-popular { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+.topics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  background: var(--surface);
+
+  @media (max-width: 1024px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.topic {
+  padding: var(--sp-8) var(--sp-6);
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+  transition: background var(--dur) var(--ease);
+
+  & + & { border-left: 1px solid var(--border); }
+  &:hover { background: var(--surface-sunken); }
+
+  .icon { color: var(--accent-strong); margin-bottom: var(--sp-4); }
+  p { color: var(--text-muted); font-size: 0.875rem; }
+
+  @media (max-width: 1024px) {
+    &:nth-child(odd) { border-left: 0; }
+    &:nth-child(n + 3) { border-top: 1px solid var(--border); }
+  }
+}
+
+.faq {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sp-8) var(--gutter);
+  align-items: start;
+
+  &-nav {
+    grid-column: 1 / 4;
+    position: sticky;
+    top: calc(var(--header-h) + var(--sp-8));
+    display: grid;
+    gap: var(--sp-3);
+
+    a { color: var(--text-muted); transition: color var(--dur-fast) var(--ease); }
+    a:hover { color: var(--c-ink); }
+  }
+
+  &-groups { grid-column: 5 / 13; display: grid; gap: var(--sp-16); }
+  &-group h2 { margin-bottom: var(--sp-6); }
+  &-group { scroll-margin-top: calc(var(--header-h) + var(--sp-6)); }
+
+  @media (max-width: 1024px) {
+    &-nav { grid-column: 1 / -1; position: static; display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6); }
+    &-groups { grid-column: 1 / -1; }
+  }
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sp-10) var(--gutter);
+
+  &-intro {
+    grid-column: 1 / 6;
+
+    .h1 { margin: var(--sp-5) 0; }
+  }
+
+  &-channels {
+    display: grid;
+    margin-top: var(--sp-8);
+    border-top: 1px solid var(--border);
+
+    li {
+      display: grid;
+      grid-template-columns: 20px 1fr auto;
+      gap: var(--sp-4);
+      align-items: center;
+      padding: var(--sp-4) 0;
+      border-bottom: 1px solid var(--border);
+    }
+    strong { font-weight: var(--fw-medium); display: block; }
+    span.small { color: var(--text-muted); }
+  }
+
+  &-form { grid-column: 7 / 13; padding: var(--sp-8); }
+
+  @media (max-width: 1024px) {
+    &-intro,
+    &-form { grid-column: 1 / -1; }
+    &-form { padding: var(--sp-6); }
+  }
+}

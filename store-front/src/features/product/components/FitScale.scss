@@ -1,0 +1,43 @@
+// From mockup/assets/css/pages/product.css — "Fit scale (shared with reviews)"
+
+.fit-scale {
+  margin-top: var(--sp-5);
+
+  &-track {
+    position: relative;
+    height: 1px;
+    background: var(--c-sand);
+    margin: 10px 0;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      width: 1px;
+      height: 9px;
+      background: var(--c-sand);
+    }
+    &::before { left: 0; }
+    &::after { right: 0; }
+  }
+
+  &-dot {
+    position: absolute;
+    top: 50%;
+    left: var(--x, 50%);
+    width: 11px;
+    height: 11px;
+    background: var(--c-ink);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+
+  &-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+}

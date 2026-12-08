@@ -1,0 +1,140 @@
+// From mockup/assets/css/pages/auth.css — sign in, create account, reset password.
+
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  min-height: 100vh;
+
+  &-panel { display: flex; flex-direction: column; padding: var(--sp-6) var(--page-pad); }
+  &-top { display: flex; align-items: center; justify-content: space-between; height: 48px; }
+
+  &-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+
+    &:hover { color: var(--c-ink); }
+  }
+
+  &-body {
+    width: min(420px, 100%);
+    margin: auto;
+    padding-block: var(--sp-12);
+
+    .tabs { margin-bottom: var(--sp-10); }
+    .tab { flex: 1; text-align: center; font-size: var(--fs-base); }
+  }
+
+  &-title { margin-bottom: var(--sp-3); }
+  &-lead { color: var(--text-muted); margin-bottom: var(--sp-8); }
+  &-form { display: grid; gap: var(--sp-5); }
+  &-alert { margin-bottom: var(--sp-6); }
+
+  &-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    font-size: 0.875rem;
+
+    &.end { justify-content: flex-end; }
+  }
+
+  &-guest {
+    margin-top: var(--sp-8);
+    padding-top: var(--sp-6);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    font-size: 0.875rem;
+  }
+
+  &-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-5);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+
+    a:hover { color: var(--c-ink); }
+  }
+
+  // The image side
+  &-aside {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+
+    .media { height: 100%; }
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  &-card {
+    position: absolute;
+    left: var(--sp-8);
+    bottom: var(--sp-8);
+    width: min(360px, calc(100% - var(--sp-16)));
+    padding: var(--sp-8);
+    background: var(--c-paper);
+
+    h2 { margin: var(--sp-4) 0 var(--sp-5); }
+    ul { display: grid; gap: var(--sp-3); font-size: 0.875rem; }
+    li { display: flex; gap: 12px; align-items: flex-start; }
+    .icon { color: var(--accent-strong); margin-top: 1px; flex: none; }
+  }
+
+  // A finished step: "Check your inbox", "Email confirmed"
+  &-sent {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: var(--sp-4);
+
+    .empty-icon { color: var(--c-success); border-color: var(--c-success-bg); background: var(--c-success-bg); }
+
+    &.failed .empty-icon { color: var(--c-danger); border-color: var(--c-danger-bg); background: var(--c-danger-bg); }
+  }
+
+  @media (max-width: 1024px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    &-aside { display: none; }
+    &-body { padding-block: var(--sp-8); }
+  }
+}
+
+// Password strength
+.strength {
+  display: grid;
+  gap: 8px;
+
+  &-bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+
+    i { height: 3px; background: var(--c-oat); transition: background var(--dur) var(--ease); }
+  }
+
+  &[data-level='1'] i:nth-child(-n + 1) { background: var(--c-danger); }
+  &[data-level='2'] i:nth-child(-n + 2) { background: var(--c-warning); }
+  &[data-level='3'] i:nth-child(-n + 3) { background: var(--c-pine-500); }
+  &[data-level='4'] i { background: var(--c-success); }
+
+  &-rules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+
+    li { display: inline-flex; align-items: center; gap: 6px; }
+    li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--c-stone); }
+    li.is-met { color: var(--c-success); }
+    li.is-met::before { background: var(--c-success); border-color: var(--c-success); }
+  }
+}

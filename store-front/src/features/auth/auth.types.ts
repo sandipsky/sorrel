@@ -1,15 +1,25 @@
+import type { ICustomer } from '@/types';
+
 export interface ILoginBody {
-  username: string;
+  email: string;
   password: string;
 }
 
-export interface IUser {
-  id: number;
-  name: string;
-  username: string;
+export interface IRegisterBody {
+  email: string;
+  password: string;
+  firstName: string;
+  lastName: string;
+  /** Opted in to the newsletter. */
+  marketing: boolean;
 }
 
-export interface ILoginResponse {
+export interface IResetPasswordBody {
   token: string;
-  user: IUser;
+  password: string;
+}
+
+/** GET /me: `customer` is null for a guest. */
+export interface IMeResponse {
+  customer: ICustomer | null;
 }

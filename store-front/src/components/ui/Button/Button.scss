@@ -1,0 +1,96 @@
+// From mockup/assets/css/components.css — "Button"
+// Shape rule: actions are rectangles (2px radius); selections are pills and circles.
+
+.btn {
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-paper);
+  --btn-bd: var(--c-ink);
+  --btn-bg-h: var(--c-sorrel-600);
+  --btn-fg-h: var(--c-white);
+  --btn-bd-h: var(--c-sorrel-600);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 28px;
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 1px solid var(--btn-bd);
+  border-radius: var(--radius-1);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur-fast) var(--ease);
+
+  &:hover { background: var(--btn-bg-h); color: var(--btn-fg-h); border-color: var(--btn-bd-h); }
+  &:active { transform: translateY(1px); }
+  .icon { width: 16px; height: 16px; }
+
+  // Variants
+  &.secondary {
+    --btn-bg: transparent; --btn-fg: var(--c-ink); --btn-bd: var(--c-ink);
+    --btn-bg-h: var(--c-ink); --btn-fg-h: var(--c-paper); --btn-bd-h: var(--c-ink);
+  }
+  &.accent {
+    --btn-bg: var(--c-sorrel-600); --btn-fg: var(--c-white); --btn-bd: var(--c-sorrel-600);
+    --btn-bg-h: var(--c-sorrel-700); --btn-bd-h: var(--c-sorrel-700);
+  }
+  &.ghost {
+    --btn-bg: transparent; --btn-fg: var(--c-ink); --btn-bd: transparent;
+    --btn-bg-h: var(--c-bone); --btn-fg-h: var(--c-ink); --btn-bd-h: transparent;
+  }
+  &.inverse {
+    --btn-bg: var(--c-paper); --btn-fg: var(--c-ink); --btn-bd: var(--c-paper);
+    --btn-bg-h: var(--c-sorrel-300); --btn-fg-h: var(--c-ink); --btn-bd-h: var(--c-sorrel-300);
+  }
+  &.inverse-outline {
+    --btn-bg: transparent; --btn-fg: var(--inverse-text); --btn-bd: var(--inverse-border);
+    --btn-bg-h: var(--c-paper); --btn-fg-h: var(--c-ink); --btn-bd-h: var(--c-paper);
+  }
+
+  // Sizes
+  &.sm { height: 36px; padding: 0 16px; font-size: 0.6875rem; gap: 8px; }
+  &.lg { height: 56px; padding: 0 36px; }
+  &.block { width: 100%; }
+
+  &:disabled,
+  &[aria-disabled="true"],
+  &.is-disabled {
+    background: var(--c-oat);
+    color: var(--c-stone);
+    border-color: var(--c-oat);
+    cursor: not-allowed;
+    transform: none;
+  }
+  &.secondary:disabled,
+  &.secondary.is-disabled { background: transparent; border-color: var(--c-sand); }
+
+  &.is-loading {
+    color: transparent !important;
+    pointer-events: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid var(--btn-fg);
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: btn-spin 0.7s linear infinite;
+    }
+  }
+}
+
+@keyframes btn-spin { to { transform: rotate(360deg); } }

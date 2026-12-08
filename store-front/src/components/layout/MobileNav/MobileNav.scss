@@ -1,0 +1,50 @@
+// From mockup/assets/css/layout.css — "Mobile navigation (drawer, left)"
+
+.mnav {
+  &-list {
+    a,
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      border-bottom: 1px solid var(--border);
+      list-style: none;
+      cursor: pointer;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary .icon { transition: transform var(--dur) var(--ease); }
+    details[open] summary .icon { transform: rotate(90deg); }
+  }
+
+  &-sub {
+    padding: var(--sp-3) 0 var(--sp-4);
+    border-bottom: 1px solid var(--border);
+
+    .mnav-list & a {
+      font-family: var(--font-sans);
+      font-size: var(--fs-base);
+      letter-spacing: 0;
+      padding: 8px 0;
+      border: 0;
+      color: var(--text-muted);
+    }
+  }
+
+  &-foot {
+    display: grid;
+    gap: var(--sp-3);
+    font-size: var(--fs-sm);
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+}

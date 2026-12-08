@@ -1,0 +1,46 @@
+// From mockup/assets/css/pages/static.css — "404"
+
+.lost {
+  padding-block: clamp(3rem, 8vw, 7rem);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sp-8) var(--gutter);
+  align-items: center;
+
+  &-code {
+    grid-column: 1 / 7;
+    font-family: var(--font-display);
+    font-size: clamp(8rem, 24vw, 22rem);
+    font-weight: 300;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+
+    em { color: var(--accent-strong); font-weight: 300; }
+  }
+
+  &-body { grid-column: 8 / 13; display: grid; gap: var(--sp-5); justify-items: start; }
+
+  &-links {
+    display: grid;
+    width: 100%;
+    border-top: 1px solid var(--border);
+    margin-top: var(--sp-3);
+
+    a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      transition:
+        padding var(--dur) var(--ease),
+        color var(--dur-fast) var(--ease);
+    }
+    a:hover { color: var(--accent-strong); padding-left: 8px; }
+  }
+
+  @media (max-width: 1024px) {
+    &-code,
+    &-body { grid-column: 1 / -1; }
+  }
+}

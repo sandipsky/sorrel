@@ -1,6 +1,7 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from '@tanstack/react-router';
-import { queryClient, router } from '@/lib';
+import { queryClient } from '@/lib';
+import { router } from '@/lib/router';
 
 // Every app-wide provider lives here so main.tsx stays a one-liner.
 export const AppProviders = () => {

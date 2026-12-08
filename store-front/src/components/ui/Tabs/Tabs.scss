@@ -1,0 +1,38 @@
+// From mockup/assets/css/components.css — "Tabs"
+
+.tabs {
+  display: flex;
+  gap: var(--sp-8);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  &.bare {
+    border-bottom: 0;
+    gap: var(--sp-6);
+    .tab { padding: 4px 0; }
+  }
+}
+
+.tab {
+  position: relative;
+  flex: none;
+  padding: 14px 0;
+  margin-bottom: -1px;
+  font-size: 0.875rem;
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  border-bottom: 1px solid transparent;
+  transition:
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+
+  &:hover { color: var(--c-ink); }
+  &[aria-selected='true'],
+  &.is-active {
+    color: var(--c-ink);
+    border-bottom-color: var(--c-ink);
+  }
+}

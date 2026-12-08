@@ -1,0 +1,76 @@
+// From mockup/assets/css/pages/checkout.css — "Cart page"
+
+.cart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+
+  @media (max-width: 1024px) { grid-template-columns: minmax(0, 1fr); }
+
+  &-meter {
+    margin-bottom: var(--sp-8);
+    padding: var(--sp-4) var(--sp-5);
+  }
+
+  &-cols {
+    display: grid;
+    grid-template-columns: 1fr 130px 90px;
+    gap: var(--sp-6);
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--c-ink);
+
+    span:last-child { text-align: right; }
+
+    @media (max-width: 720px) { display: none; }
+  }
+
+  &-extras {
+    margin-top: var(--sp-10);
+    border-top: 0;
+  }
+  &-extras-title { gap: 12px; }
+
+  &-aside {
+    position: sticky;
+    top: calc(var(--header-h) + var(--sp-6));
+
+    @media (max-width: 1024px) { position: static; }
+  }
+
+  &-summary {
+    display: grid;
+    gap: var(--sp-5);
+    padding: var(--sp-8);
+
+    @media (max-width: 720px) { padding: var(--sp-6); }
+  }
+
+  &-blocked { color: var(--c-danger); margin-top: calc(var(--sp-3) * -1); }
+
+  &-trust {
+    display: grid;
+    gap: var(--sp-4);
+    margin-top: var(--sp-6);
+    padding: 0 var(--sp-2);
+    font-size: 0.875rem;
+    line-height: 1.5;
+
+    li { display: grid; grid-template-columns: 20px 1fr; gap: var(--sp-4); }
+    strong { font-weight: var(--fw-medium); }
+  }
+
+  &-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-3);
+  }
+
+  &-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+  }
+}

@@ -1,0 +1,16 @@
+// From mockup/assets/css/pages/shop.css — ".subcats"
+
+.subcats {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: var(--sp-6);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  @media (max-width: 720px) {
+    margin-inline: calc(var(--page-pad) * -1);
+    padding-inline: var(--page-pad);
+  }
+}

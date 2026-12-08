@@ -1,0 +1,157 @@
+// From mockup/assets/css/pages/checkout.css — "Order confirmation"
+
+.confirm {
+  &-hero {
+    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--sp-8) var(--gutter);
+    align-items: end;
+
+    @media (max-width: 1024px) {
+      .confirm-hero-copy,
+      .confirm-hero-actions { grid-column: 1 / -1; }
+      .confirm-hero-actions { flex-direction: row; flex-wrap: wrap; }
+    }
+
+    @media (max-width: 720px) {
+      .confirm-hero-actions .btn { flex: 1 1 100%; }
+    }
+  }
+
+  &-hero-copy {
+    grid-column: 1 / 9;
+
+    .display-l { margin: var(--sp-5) 0; }
+    .lead { max-width: 52ch; }
+  }
+
+  &-hero-actions {
+    grid-column: 9 / 13;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    align-items: stretch;
+
+    .link { align-self: center; display: inline-flex; align-items: center; gap: 6px; }
+  }
+
+  &-check {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    background: var(--c-success);
+    color: var(--c-white);
+    border-radius: 50%;
+    margin-bottom: var(--sp-6);
+    animation: confirm-pop 520ms var(--ease) both;
+
+    .icon {
+      width: 26px;
+      height: 26px;
+      stroke-width: 2;
+      stroke-dasharray: 30;
+      stroke-dashoffset: 30;
+      animation: confirm-draw 480ms 260ms var(--ease) forwards;
+    }
+
+    &.pending { background: var(--c-info-bg); color: var(--c-info); }
+    &.pending .icon { stroke-dashoffset: 0; animation: none; }
+  }
+
+  &-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+    padding-bottom: var(--section);
+
+    @media (max-width: 1024px) { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  &-main { display: grid; gap: var(--sp-6); }
+
+  &-aside {
+    position: sticky;
+    top: calc(var(--header-h) + var(--sp-6));
+    display: grid;
+    gap: var(--sp-6);
+
+    @media (max-width: 1024px) { position: static; }
+  }
+
+  &-items {
+    .line-item.mini {
+      grid-template-columns: 72px 1fr;
+      padding: var(--sp-4) 0;
+      border-bottom: 1px solid var(--border);
+
+      &:last-child { border-bottom: 0; padding-bottom: 0; }
+    }
+
+    .line-item-qty-badge { display: none; }
+  }
+
+  &-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-6);
+
+    h3 { margin-bottom: var(--sp-3); color: var(--text-muted); }
+    p { font-size: 0.875rem; line-height: 1.6; }
+
+    @media (max-width: 720px) { grid-template-columns: 1fr; }
+  }
+
+  &-account {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-8);
+    align-items: center;
+    padding: var(--sp-8);
+
+    @media (max-width: 720px) { grid-template-columns: 1fr; }
+  }
+
+  &-help {
+    display: grid;
+    gap: var(--sp-3);
+    font-size: 0.875rem;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+
+      &:hover { color: var(--accent-strong); }
+      .icon:last-child { margin-left: auto; }
+    }
+  }
+}
+
+@keyframes confirm-pop {
+  from { transform: scale(0.4); opacity: 0; }
+}
+
+@keyframes confirm-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm-check,
+  .confirm-check .icon { animation: none; stroke-dashoffset: 0; }
+}
+
+@media print {
+  .announce,
+  .header,
+  .footer,
+  .confirm-hero-actions,
+  .confirm-account,
+  .confirm-more,
+  .drawer,
+  .search { display: none !important; }
+}
