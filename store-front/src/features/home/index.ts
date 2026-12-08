@@ -1,1 +1,1 @@
-export { Home } from './components/Home';
+export { HomePage } from './components/HomePage';

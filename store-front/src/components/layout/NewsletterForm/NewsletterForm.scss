@@ -1,0 +1,44 @@
+// From mockup/assets/css/layout.css — "Footer" (.news-form)
+
+.news-form {
+  display: flex;
+  align-items: center;
+  margin-top: var(--sp-8);
+  border-bottom: 1px solid var(--inverse-text);
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font-size: var(--fs-md);
+
+    &::placeholder { color: var(--inverse-muted); }
+  }
+
+  button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    font-size: 0.75rem;
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    transition: color var(--dur-fast) var(--ease), gap var(--dur) var(--ease);
+
+    &:hover { color: var(--c-sorrel-300); gap: 14px; }
+  }
+
+  // The message under the field: an error, or the thank-you. Not in the mockup, which used a toast.
+  &-msg {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-sm);
+
+    &:empty { margin-top: 0; } // kept in the DOM, not hidden, so the live region announces reliably
+    &.error { color: var(--c-sorrel-300); }
+  }
+}

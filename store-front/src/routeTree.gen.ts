@@ -9,16 +9,12 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root';
-import { Route as AuthenticatedRouteImport } from './routes/_authenticated';
+import { Route as ShopRouteImport } from './routes/_shop';
 import { Route as LoginRouteImport } from './routes/login';
-import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index';
-import { Route as AuthenticatedProductsIndexRouteImport } from './routes/_authenticated/products/index';
-import { Route as AuthenticatedProductsAddRouteImport } from './routes/_authenticated/products/add';
-import { Route as AuthenticatedProductsProductIdIndexRouteImport } from './routes/_authenticated/products/$productId/index';
-import { Route as AuthenticatedProductsProductIdEditRouteImport } from './routes/_authenticated/products/$productId/edit';
+import { Route as ShopIndexRouteImport } from './routes/_shop/index';
 
-const AuthenticatedRoute = AuthenticatedRouteImport.update({
-  id: '/_authenticated',
+const ShopRoute = ShopRouteImport.update({
+  id: '/_shop',
   getParentRoute: () => rootRouteImport,
 } as any);
 const LoginRoute = LoginRouteImport.update({
@@ -26,102 +22,46 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any);
-const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
+const ShopIndexRoute = ShopIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AuthenticatedRoute,
+  getParentRoute: () => ShopRoute,
 } as any);
-const AuthenticatedProductsIndexRoute =
-  AuthenticatedProductsIndexRouteImport.update({
-    id: '/products/',
-    path: '/products/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any);
-const AuthenticatedProductsAddRoute =
-  AuthenticatedProductsAddRouteImport.update({
-    id: '/products/add',
-    path: '/products/add',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any);
-const AuthenticatedProductsProductIdIndexRoute =
-  AuthenticatedProductsProductIdIndexRouteImport.update({
-    id: '/products/$productId/',
-    path: '/products/$productId/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any);
-const AuthenticatedProductsProductIdEditRoute =
-  AuthenticatedProductsProductIdEditRouteImport.update({
-    id: '/products/$productId/edit',
-    path: '/products/$productId/edit',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any);
 
 export interface FileRoutesByFullPath {
-  '/': typeof AuthenticatedIndexRoute;
+  '/': typeof ShopIndexRoute;
   '/login': typeof LoginRoute;
-  '/products/add': typeof AuthenticatedProductsAddRoute;
-  '/products/': typeof AuthenticatedProductsIndexRoute;
-  '/products/$productId/edit': typeof AuthenticatedProductsProductIdEditRoute;
-  '/products/$productId/': typeof AuthenticatedProductsProductIdIndexRoute;
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute;
-  '/': typeof AuthenticatedIndexRoute;
-  '/products/add': typeof AuthenticatedProductsAddRoute;
-  '/products': typeof AuthenticatedProductsIndexRoute;
-  '/products/$productId/edit': typeof AuthenticatedProductsProductIdEditRoute;
-  '/products/$productId': typeof AuthenticatedProductsProductIdIndexRoute;
+  '/': typeof ShopIndexRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
-  '/_authenticated': typeof AuthenticatedRouteWithChildren;
+  '/_shop': typeof ShopRouteWithChildren;
   '/login': typeof LoginRoute;
-  '/_authenticated/': typeof AuthenticatedIndexRoute;
-  '/_authenticated/products/add': typeof AuthenticatedProductsAddRoute;
-  '/_authenticated/products/': typeof AuthenticatedProductsIndexRoute;
-  '/_authenticated/products/$productId/edit': typeof AuthenticatedProductsProductIdEditRoute;
-  '/_authenticated/products/$productId/': typeof AuthenticatedProductsProductIdIndexRoute;
+  '/_shop/': typeof ShopIndexRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths:
-    | '/'
-    | '/login'
-    | '/products/add'
-    | '/products/'
-    | '/products/$productId/edit'
-    | '/products/$productId/';
+  fullPaths: '/' | '/login';
   fileRoutesByTo: FileRoutesByTo;
-  to:
-    | '/login'
-    | '/'
-    | '/products/add'
-    | '/products'
-    | '/products/$productId/edit'
-    | '/products/$productId';
-  id:
-    | '__root__'
-    | '/_authenticated'
-    | '/login'
-    | '/_authenticated/'
-    | '/_authenticated/products/add'
-    | '/_authenticated/products/'
-    | '/_authenticated/products/$productId/edit'
-    | '/_authenticated/products/$productId/';
+  to: '/login' | '/';
+  id: '__root__' | '/_shop' | '/login' | '/_shop/';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren;
+  ShopRoute: typeof ShopRouteWithChildren;
   LoginRoute: typeof LoginRoute;
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_authenticated': {
-      id: '/_authenticated';
+    '/_shop': {
+      id: '/_shop';
       path: '';
       fullPath: '/';
-      preLoaderRoute: typeof AuthenticatedRouteImport;
+      preLoaderRoute: typeof ShopRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/login': {
@@ -131,68 +71,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    '/_authenticated/': {
-      id: '/_authenticated/';
+    '/_shop/': {
+      id: '/_shop/';
       path: '/';
       fullPath: '/';
-      preLoaderRoute: typeof AuthenticatedIndexRouteImport;
-      parentRoute: typeof AuthenticatedRoute;
-    };
-    '/_authenticated/products/': {
-      id: '/_authenticated/products/';
-      path: '/products';
-      fullPath: '/products/';
-      preLoaderRoute: typeof AuthenticatedProductsIndexRouteImport;
-      parentRoute: typeof AuthenticatedRoute;
-    };
-    '/_authenticated/products/add': {
-      id: '/_authenticated/products/add';
-      path: '/products/add';
-      fullPath: '/products/add';
-      preLoaderRoute: typeof AuthenticatedProductsAddRouteImport;
-      parentRoute: typeof AuthenticatedRoute;
-    };
-    '/_authenticated/products/$productId/': {
-      id: '/_authenticated/products/$productId/';
-      path: '/products/$productId';
-      fullPath: '/products/$productId/';
-      preLoaderRoute: typeof AuthenticatedProductsProductIdIndexRouteImport;
-      parentRoute: typeof AuthenticatedRoute;
-    };
-    '/_authenticated/products/$productId/edit': {
-      id: '/_authenticated/products/$productId/edit';
-      path: '/products/$productId/edit';
-      fullPath: '/products/$productId/edit';
-      preLoaderRoute: typeof AuthenticatedProductsProductIdEditRouteImport;
-      parentRoute: typeof AuthenticatedRoute;
+      preLoaderRoute: typeof ShopIndexRouteImport;
+      parentRoute: typeof ShopRoute;
     };
   }
 }
 
-interface AuthenticatedRouteChildren {
-  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute;
-  AuthenticatedProductsAddRoute: typeof AuthenticatedProductsAddRoute;
-  AuthenticatedProductsIndexRoute: typeof AuthenticatedProductsIndexRoute;
-  AuthenticatedProductsProductIdEditRoute: typeof AuthenticatedProductsProductIdEditRoute;
-  AuthenticatedProductsProductIdIndexRoute: typeof AuthenticatedProductsProductIdIndexRoute;
+interface ShopRouteChildren {
+  ShopIndexRoute: typeof ShopIndexRoute;
 }
 
-const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
-  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
-  AuthenticatedProductsAddRoute: AuthenticatedProductsAddRoute,
-  AuthenticatedProductsIndexRoute: AuthenticatedProductsIndexRoute,
-  AuthenticatedProductsProductIdEditRoute:
-    AuthenticatedProductsProductIdEditRoute,
-  AuthenticatedProductsProductIdIndexRoute:
-    AuthenticatedProductsProductIdIndexRoute,
+const ShopRouteChildren: ShopRouteChildren = {
+  ShopIndexRoute: ShopIndexRoute,
 };
 
-const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
-  AuthenticatedRouteChildren,
-);
+const ShopRouteWithChildren = ShopRoute._addFileChildren(ShopRouteChildren);
 
 const rootRouteChildren: RootRouteChildren = {
-  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  ShopRoute: ShopRouteWithChildren,
   LoginRoute: LoginRoute,
 };
 export const routeTree = rootRouteImport

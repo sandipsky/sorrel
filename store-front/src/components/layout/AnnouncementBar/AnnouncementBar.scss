@@ -1,0 +1,52 @@
+// From mockup/assets/css/layout.css — "Announcement bar"
+
+.announce {
+  height: var(--announce-h);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+
+  &-inner {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--sp-6);
+
+    @media (max-width: 1024px) { grid-template-columns: 1fr; }
+  }
+
+  // The link groups either side of the messages
+  &-side {
+    display: flex;
+    gap: var(--sp-5);
+    color: var(--inverse-muted);
+
+    a:hover { color: var(--inverse-text); }
+    &:last-child { justify-content: flex-end; }
+
+    @media (max-width: 1024px) { display: none; }
+  }
+
+  // The rotating messages: each slides up into view, then up and out
+  &-msgs {
+    position: relative;
+    height: 18px;
+    min-width: min(420px, 80vw);
+    overflow: hidden;
+    text-align: center;
+
+    p {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateY(100%);
+      transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
+      white-space: nowrap;
+
+      &.is-active { opacity: 1; transform: none; }
+      &.is-leaving { opacity: 0; transform: translateY(-100%); }
+    }
+
+    a { text-decoration: underline; text-underline-offset: 3px; }
+  }
+}

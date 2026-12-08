@@ -1,0 +1,78 @@
+// From mockup/assets/css/layout.css — "Footer". The newsletter form's own rules are in NewsletterForm.scss.
+
+.footer {
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+  overflow: hidden;
+
+  // Newsletter on the left (5 of 12 columns), link columns on the right (7 to 12)
+  &-top {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--sp-12) var(--gutter);
+  }
+
+  &-news {
+    grid-column: span 5;
+    max-width: 30rem;
+
+    .eyebrow { display: flex; line-height: 1.4; } // same line box as the column labels, so the tops align
+    .h2 { margin: var(--sp-5) 0 var(--sp-4); }
+
+    @media (max-width: 1024px) { grid-column: 1 / -1; }
+  }
+
+  &-consent {
+    margin-top: var(--sp-3);
+    font-size: 0.75rem;
+    color: var(--inverse-muted);
+
+    a { text-decoration: underline; text-underline-offset: 3px; }
+  }
+
+  &-cols {
+    grid-column: 7 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-8) var(--gutter);
+
+    @media (max-width: 1024px) { grid-column: 1 / -1; }
+    @media (max-width: 720px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  &-col {
+    h3 { margin-bottom: var(--sp-5); color: var(--inverse-muted); }
+    li + li { margin-top: 10px; }
+    address { font-style: normal; line-height: 1.7; }
+    .small { color: var(--inverse-muted); }
+
+    a {
+      transition: color var(--dur-fast) var(--ease);
+      &:hover { color: var(--c-sorrel-300); }
+    }
+  }
+
+  // The bar along the bottom: legal links, payment marks, locale and social links
+  &-bottom {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4) var(--sp-8);
+    padding-block: var(--sp-5);
+    border-top: 1px solid var(--inverse-border);
+    background: var(--inverse-bg);
+    font-size: 0.75rem;
+    color: var(--inverse-muted);
+
+    // :not(.pay-marks) — PayMarks is a <ul> too, and keeps its own 6px gap
+    ul:not(.pay-marks) { display: flex; flex-wrap: wrap; gap: var(--sp-5); }
+    a:hover { color: var(--inverse-text); }
+
+    @media (max-width: 720px) { flex-direction: column; align-items: flex-start; }
+  }
+
+  &-social { display: flex; gap: 2px; color: var(--inverse-text); }
+  &-locale { display: inline-flex; align-items: center; gap: 8px; color: var(--inverse-text); }
+}

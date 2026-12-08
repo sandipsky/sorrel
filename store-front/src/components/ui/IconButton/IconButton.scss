@@ -1,0 +1,48 @@
+// From mockup/assets/css/components.css — "Icon-only button"
+
+.icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  color: inherit;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+
+  &:hover { background: var(--surface-sunken); }
+
+  // Variants
+  &.bordered {
+    border: 1px solid var(--border);
+    &:hover { border-color: var(--c-ink); background: transparent; }
+  }
+  &.solid { background: var(--c-paper); }
+  &.sm { width: 32px; height: 32px; }
+
+  // After the variants, so it still wins on dark backgrounds
+  .on-dark &:hover { background: rgba(255, 255, 255, 0.1); }
+
+  &[aria-pressed="true"] .icon { fill: var(--c-sorrel-500); stroke: var(--c-sorrel-500); }
+
+  // The badge in the corner: bag and wishlist counts
+  &-count {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    display: grid;
+    place-items: center;
+    background: var(--c-ink);
+    color: var(--c-paper);
+    font-size: 10px;
+    font-weight: var(--fw-semibold);
+    line-height: 1;
+    border-radius: var(--radius-pill);
+    font-variant-numeric: tabular-nums;
+
+    &:empty { display: none; }
+  }
+}

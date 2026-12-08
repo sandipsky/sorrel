@@ -1,0 +1,27 @@
+import { HrefLink } from '../HrefLink';
+import './Logo.scss';
+
+export interface ILogoProps {
+  size?: 'md' | 'lg';
+  /** Makes the logo a link. */
+  href?: string;
+  className?: string;
+}
+
+/** The wordmark: live text, not an image. */
+export const Logo = ({ size = 'md', href, className }: ILogoProps) => {
+  const classes = ['logo', size === 'lg' && 'lg', className].filter(Boolean).join(' ');
+  const mark = (
+    <>
+      Sorrel<i>.</i>
+    </>
+  );
+
+  if (!href) return <span className={classes}>{mark}</span>;
+
+  return (
+    <HrefLink className={classes} href={href} aria-label="Sorrel — home">
+      {mark}
+    </HrefLink>
+  );
+};

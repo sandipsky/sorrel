@@ -1,0 +1,70 @@
+// From mockup/assets/css/layout.css — "Header"
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  transition: transform var(--dur) var(--ease);
+
+  // Three zones: logo left, links centred, tools right. Two below 1024px, where the links hide.
+  &-inner {
+    height: var(--header-h);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+    gap: var(--sp-6);
+
+    @media (max-width: 1024px) { grid-template-columns: 1fr auto; }
+  }
+
+  &-left { display: flex; align-items: center; gap: var(--sp-2); }
+  &-burger { align-self: center; margin-left: -10px; }
+  &-logo { align-self: center; }
+
+  &-nav {
+    display: flex;
+
+    > ul { display: flex; align-items: stretch; gap: clamp(1rem, 2.2vw, 2rem); }
+    > ul > li { display: flex; }
+
+    // Underline the link being hovered or focused
+    li:hover > .header-link::after,
+    li:focus-within > .header-link::after { transform: scaleX(1); }
+  }
+
+  &-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    font-weight: var(--fw-medium);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 22px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--dur) var(--ease);
+    }
+
+    // The router sets aria-current="page" on the link to the current page
+    &[aria-current="page"]::after { transform: scaleX(1); }
+  }
+
+  &-tools {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    margin-right: -10px;
+  }
+}

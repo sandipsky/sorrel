@@ -59,7 +59,7 @@ The mock API is not inside `store-front/`. It is `mock-server/` at the root of t
 ```
 src/
 ├── main.tsx                      renders <AppProviders /> and imports index.scss            (starter)
-├── index.scss                    loads styles/fonts.css, tokens.css, base.css — nothing else (starter, changes)
+├── index.scss                    loads styles/fonts.css, _tokens.scss, _base.scss — nothing else (starter, changes)
 ├── routeTree.gen.ts              generated from routes/ by the router plugin; never edited   (starter)
 │
 ├── config/                       start-up settings                        section 3
@@ -99,7 +99,7 @@ constants/
 ├── httpStatus.ts                                                                              (starter)
 ├── httpErrorMessages.ts                                                                       (starter)
 ├── storageKeys.ts                localStorage and sessionStorage keys: guest wishlist, checkout draft, consent, grid density, units
-├── breakpoints.ts                720 · 1024 …, for the few places JavaScript needs them; mirrors _variables.scss
+├── breakpoints.ts                720 · 1024, for the few places JavaScript needs them; mirrors the media queries in the .scss files
 └── index.ts                      barrel                                                       (starter, changes)
 
 types/                            shapes used by more than one folder. A shape one feature uses lives in that feature.
@@ -136,9 +136,8 @@ stores/                           app-wide Zustand stores. A store one feature u
 
 styles/
 ├── fonts.css                     @font-face for public/fonts; maps to --font-display and --font-sans
-├── tokens.css                    copied from mockup/assets/css, unchanged
-├── base.css                      copied from mockup/assets/css, unchanged
-└── _variables.scss               Sass-only values: breakpoints for @media                     (starter, changes)
+├── _tokens.scss                  from mockup/assets/css/tokens.css, as SCSS: the CSS custom properties
+└── _base.scss                    from mockup/assets/css/base.css, as SCSS, with BEM names dropped (plan §4.3)
 ```
 
 ## 4. Routes
@@ -638,6 +637,7 @@ The starter's example app is removed before the first feature is built.
 | `routes/login.tsx` | Moves to `routes/_auth/login.tsx` |
 | `src/assets/react.svg`, `src/assets/vite.svg` | Template images |
 | `public/icons.svg` | The Vite template's social-media icons. The shop's icons are in `components/ui/Icon/icons.ts` |
+| `styles/_variables.scss` | The starter's demo colours. Colours and spacing are custom properties in `_tokens.scss`; the two breakpoints are written in each media query |
 
 The other starter files that change are marked **(starter, changes)** above; [plan §4.4](IMPLEMENTATION_PLAN.md#44-changes-to-the-starter) says what changes in each.
 
