@@ -26,7 +26,7 @@ This plan turns the HTML mockup into a production React storefront. It is ordere
 
 1. **Keep the CSS.** It is already written, token-driven and checked at three breakpoints. Port it as it is; don't re-express it in a utility framework.
 2. **Build bottom-up, then one slice top-down.** Tokens → primitives → components, then a thin end-to-end purchase on mock data before polishing any single page.
-3. **Put a seam in front of the backend.** The interface talks to a small `commerce` interface. A mock implementation, seeded from the mockup's `data.js`, comes first; the real backend replaces it without changing a component.
+3. **Put a seam in front of the backend.** Components call hooks; only each feature's `*.api.ts` file talks HTTP, through one Axios instance. The contract is [`API_ENDPOINTS.md`](API_ENDPOINTS.md), and `mock-server/` already implements it with data seeded from the mockup, so the real backend replaces it by changing one URL, without changing a component.
 4. **Put the same seam in front of payments.** One `PaymentProvider` interface, one adapter per gateway.
 5. **Let the mockup be the test.** Every React page is compared, by screenshot, against the mockup page it came from.
 
@@ -36,14 +36,14 @@ This plan turns the HTML mockup into a production React storefront. It is ordere
 |---|---|---|---|
 | App | **React** with **Vite** and **TypeScript** in strict mode — a client-rendered single-page app | Fast builds, no server to run, and the output is static files that any host or CDN can serve | — |
 | Routing | **TanStack Router**, file-based, with its Vite plugin | Routes, params and search params are fully typed; search params are validated with Zod, which suits a listing page whose whole state lives in the URL; loaders work hand in hand with TanStack Query |
-| Styling | **The existing CSS**, split into one file per component, with the same class names | Zero visual drift from the mockup, nothing to learn, and BEM naming already prevents collisions | CSS Modules, if you later want hard scoping. Not Tailwind — it would mean rewriting finished work. |
+| Styling | **The existing CSS**, split into one `.scss` file per component, with the same class names | Zero visual drift from the mockup, nothing to learn, and BEM naming already prevents collisions. The starter compiles SCSS, and plain CSS is valid SCSS, so the rules copy across unchanged | CSS Modules, if you later want hard scoping. Not Tailwind — it would mean rewriting finished work. |
 | Accessible behaviour | **Radix Primitives** for Dialog (drawer, modal) and Tabs; native elements for everything else | Focus trapping, scroll locking and focus return are easy to get subtly wrong. The rest of the mockup already uses native `<details>`, radios and checkboxes, which are accessible as they are. | React Aria Components |
 | Server data | **TanStack Query** for everything that comes from the API — products, listings, bag, wishlist, account | Caching, retries, background refresh and optimistic updates without hand-rolled state |
-| HTTP | **Axios** — one configured instance in `lib/http.ts` | One place for the base URL, cookies (`withCredentials`), timeouts and turning API errors into typed `CommerceError`s |
+| HTTP | **Axios** — one configured instance in `lib/apiClient.ts` | One place for the base URL, cookies (`withCredentials`), the CSRF header, timeouts and turning every API error into one shape |
 | Page metadata | React 19's built-in `<title>`, `<meta>` and `<link>` — rendered inside any component, hoisted to `<head>` automatically | Per-page titles, descriptions and canonical URLs with no extra library | `react-helmet-async` on older React |
 | Client state | **Zustand**, small stores only: open overlay, toasts, guest wishlist (with the `persist` middleware) | Server data stays in TanStack Query; Zustand holds only what the server doesn't know |
 | Forms | **React Hook Form** + **Zod** (through `@hookform/resolvers`) | Validation on blur, focus on first error and preserved input (CHK-06, CHK-07) come almost free; the same schemas type the form, the search params and the API responses |
-| Mock API | **MSW** (Mock Service Worker) | The same mock serves development, component tests and end-to-end tests | A local JSON server |
+| Mock API | **`mock-server/`**, a dependency-free Node server in this repository that implements [`API_ENDPOINTS.md`](API_ENDPOINTS.md) | Same paths, JSON, cookies and CSRF rules as the Django API, so switching is a change of base URL. Seeded from the mockup; serves development and end-to-end tests | MSW, for tests that must run without a server |
 | Tests | **Vitest** + Testing Library for units and components; **Playwright** for end-to-end, visual comparison and accessibility scans | One tool covers the three checks that matter most for a shop | Cypress |
 | Icons | Port the mockup's sprite as an `<Icon>` component | 65 icons, no dependency, pixel-identical | `lucide-react` — see the [appendix](#12-appendix-icon-names) |
 | Quality | ESLint, Prettier, `tsc --noEmit` and tests in CI on every pull request | | |
@@ -60,13 +60,13 @@ Not decided here, because they depend on choices in [REQUIREMENTS §13](REQUIREM
 
 | In the mockup | In React |
 |---|---|
-| `assets/css/tokens.css`, `base.css` | Imported once in `main.tsx`, unchanged |
-| A block in `components.css` (e.g. everything starting `.btn`) | `components/ui/Button/Button.css`, imported by `Button.tsx` |
+| `assets/css/tokens.css`, `base.css` | Copied to `src/styles/`, unchanged, and loaded once by `src/index.scss` |
+| A block in `components.css` or `layout.css` (e.g. everything starting `.btn`) | `components/ui/Button/Button.scss`, imported by `Button.tsx` |
 | A modifier class (`.btn--secondary`, `.btn--lg`) | A prop (`variant="secondary"`, `size="lg"`) |
 | A state class (`.is-loading`, `.is-invalid`, `.is-open`) | A prop or internal state that toggles the same class |
 | A template in `layout.js` (`S.tpl.productCard`) | A component (`<ProductCard>`) rendering the same markup |
 | A `data-` hook (`data-open="cart-drawer"`, `data-quick-add`) | An event handler or a store action |
-| A page stylesheet in `css/pages/` | CSS files next to that page's section components |
+| A page stylesheet in `css/pages/` | `.scss` files next to that page's section components, in `features/<area>/components/` |
 | `window.SORREL` helpers | Hooks and utilities — see below |
 
 | Mockup helper | Becomes |
@@ -76,7 +76,7 @@ Not decided here, because they depend on choices in [REQUIREMENTS §13](REQUIREM
 | `S.toast(html)` | `toast({ message, action? })` from the UI store |
 | `S.open(id)` / `S.close()` | Each `<Drawer>` / `<Modal>` controlled by its own `open` prop; the bag drawer through `useUI().openCart()` |
 | `S.validate(form)` | A Zod schema passed to React Hook Form |
-| `S.pick('best', 4)`, `data-products="…"` | `commerce.listProducts({ sort: 'best', limit: 4 })` inside a `<ProductRail>` |
+| `S.pick('best', 4)`, `data-products="…"` | `useProducts({ sort: 'best', limit: 4 })` from `@/features/catalog`, feeding a `<ProductRail>` |
 | `S.money(n)` | `formatMoney(money, locale)` built on `Intl.NumberFormat` |
 | `S.icon('heart')` | `<Icon name="heart" />` |
 
@@ -91,108 +91,246 @@ Not decided here, because they depend on choices in [REQUIREMENTS §13](REQUIREM
 
 ## 4. Project structure
 
+The storefront is `store-front/`, created from the team's React starter. This section keeps the starter's conventions and shows where each part of the plan goes within them. During development the app talks to `mock-server/`, which sits beside it in the repository. Every file, folder by folder — each route, component, feature and test — is listed in [`STOREFRONT_STRUCTURE.md`](STOREFRONT_STRUCTURE.md).
+
 ```
-index.html                    Vite entry: fonts, favicon, <div id="root">
-vite.config.ts                React plugin + TanStack Router plugin (generates the route tree)
-src/
-├── main.tsx                  imports tokens.css + base.css; creates the QueryClient and the router
-├── routeTree.gen.ts          generated by the router plugin — never edited by hand
-│
-├── routes/                   one file per URL; the file name is the path
-│   ├── __root.tsx                    providers' outlet, toaster, error and not-found screens  ← 404.html
-│   ├── _shop.tsx                     layout: announcement bar, header, <Outlet />, footer, bag drawer, search
-│   ├── _shop/index.tsx               /                       ← index.html
-│   ├── _shop/shop.tsx                /shop?gender=&category= ← shop.html (search too: ?q=)
-│   ├── _shop/products.$slug.tsx      /products/$slug         ← product.html
-│   ├── _shop/cart.tsx                /cart                   ← cart.html
-│   ├── _shop/wishlist.tsx            /wishlist               ← wishlist.html
-│   ├── _shop/about.tsx · help.tsx    /about, /help           ← about.html, help.html
-│   ├── _shop/account.tsx             layout: account navigation; redirects to /login if signed out
-│   ├── _shop/account/index.tsx · orders.tsx · orders.$id.tsx · addresses.tsx · profile.tsx   ← account.html
-│   ├── _checkout.tsx                 layout: minimal header and footer, no navigation
-│   ├── _checkout/checkout.tsx        /checkout               ← checkout.html
-│   ├── _checkout/checkout.payment.tsx   /checkout/payment    ← payment.html (processing / declined)
-│   ├── _checkout/order.$id.confirmed.tsx  /order/$id/confirmed ← order-confirmation.html
-│   ├── _auth.tsx                     layout: split sign-in frame
-│   ├── _auth/login.tsx · forgot-password.tsx · reset-password.tsx
-│   └── design-system.tsx             ← design-system.html (development builds only)
-│
-├── components/
-│   ├── ui/            primitives with no knowledge of commerce: Button, Field, Drawer …
-│   ├── commerce/      ProductCard, Price, LineItem, Totals …
-│   └── layout/        Header, Footer, CartDrawer …
-│
-├── features/          one folder per area; page sections, hooks and schemas live together
-│   ├── home/ · catalog/ · product/ · cart/ · checkout/ · account/ · auth/ · wishlist/ · content/
-│
-├── lib/
-│   ├── commerce/      types.ts · index.ts (the interface) · adapters/mock · adapters/<backend>
-│   ├── payments/      types.ts · adapters/<gateway>
-│   ├── http.ts        the single Axios instance
-│   ├── queries.ts     queryOptions() factories shared by route loaders and hooks
-│   ├── analytics.ts   one track() function; events from REQUIREMENTS §11
-│   └── format.ts      money, dates, plurals
-│
-├── stores/            ui.ts (overlays, toasts) · wishlist.ts (guest)
-├── styles/            tokens.css · base.css
-└── mocks/             MSW handlers + seed data converted from the mockup's data.js
+sorrel/
+├── docs/            requirements, this plan, API endpoints, the backend and admin plans
+├── mockup/          the HTML mockup: the visual reference for every page and every screenshot test
+├── mock-server/     stand-in for the Django API; implements API_ENDPOINTS.md at http://localhost:4000/api/v1
+└── store-front/     the React storefront
 ```
 
-Files starting with `_` are layout routes: they wrap their children but add nothing to the URL. `$slug` is a path parameter. Route files stay thin — they declare the path, its search params and its data, then render a page component from `features/`.
+### 4.1 Inside `store-front/`
+
+```
+store-front/
+├── index.html                    Vite entry: fonts, favicon, <div id="root">
+├── vite.config.ts                TanStack Router plugin (before react()), React Compiler, the @/ → src/ alias
+├── .env.example                  VITE_APP_ENV · VITE_API_BASE_URL · VITE_API_TIMEOUT; copy it to .env
+├── public/                       served as they are: favicon, robots.txt
+└── src/
+    ├── main.tsx                  renders <AppProviders /> and imports index.scss; nothing else
+    ├── index.scss                the global stylesheet: loads styles/tokens.css and styles/base.css
+    ├── routeTree.gen.ts          generated by the router plugin; never edited by hand
+    │
+    ├── config/env.ts             validates the VITE_ variables with Zod at start-up; exports `config`
+    ├── constants/                httpStatus.ts · httpErrorMessages.ts · index.ts
+    ├── types/                    the shared data model from REQUIREMENTS §8, and the API's envelope
+    │   ├── apiResponse.types.ts          cursor page { results, nextCursor, total } · error { code, message, fields? }
+    │   └── money.types.ts · product.types.ts · cart.types.ts · order.types.ts · customer.types.ts
+    │
+    ├── lib/                      shared infrastructure, exported through index.ts
+    │   ├── apiClient.ts                  the single Axios instance: base URL, cookies, CSRF header, error messages
+    │   ├── queryClient.ts                the QueryClient and its defaults
+    │   ├── router.ts                     createRouter with { queryClient } as context; registers the router's types
+    │   ├── format.ts                     formatMoney, formatDateRange, plurals
+    │   └── analytics.ts                  one track() function; events from REQUIREMENTS §11
+    ├── hooks/                    generic hooks: useDebouncedValue, useMediaQuery, useLocalStorage
+    ├── providers/AppProviders.tsx    QueryClientProvider + RouterProvider
+    ├── stores/                   app-wide Zustand stores
+    │   └── ui.store.ts · consent.store.ts   which overlay is open and the toast queue · cookie consent
+    ├── styles/
+    │   ├── tokens.css · base.css         copied from mockup/assets/css, unchanged
+    │   └── _variables.scss               Sass-only values, such as breakpoints for media queries
+    │
+    ├── routes/                   one file per URL; see 4.2
+    │
+    ├── components/               used on more than one page; one folder per component
+    │   ├── ui/                           primitives with no knowledge of commerce: Button, Field, Drawer … (§5.1–5.5)
+    │   │   ├── Button/                   Button.tsx · Button.scss · Button.test.tsx · index.ts
+    │   │   └── index.ts                  barrel
+    │   ├── commerce/                     ProductCard, ProductRail, LineItem, Totals … (§5.6)
+    │   └── layout/                       Header, Footer, CartDrawer, MinimalHeader … (§5.7)
+    │
+    └── features/                 one folder per area: its API calls, queries, schemas, stores and page sections
+        ├── home/ · catalog/ · product/ · cart/ · wishlist/ · checkout/ · account/ · auth/ · content/ · design-system/
+        │
+        └── cart/                         every feature has the same shape:
+            ├── components/               the page and the sections used once: CartPage, CartLine, GiftAndNote … each with its .scss
+            ├── cart.api.ts               plain async functions, one per endpoint; the only file that knows the URLs
+            ├── cart.query.ts             query keys, queryOptions() factories, useCart() and its mutations
+            ├── cart.schemas.ts           Zod: form values, search params, response parsing
+            ├── cart.types.ts             types only this feature uses: request bodies, view models
+            └── index.ts                  barrel: the only path other folders import from
+```
+
+A few features add files of their own:
+
+| Feature | Adds |
+|---|---|
+| `catalog/` | Listing and search. `catalog.schemas.ts` holds `listingSearchSchema`, the search params shared by every listing URL |
+| `wishlist/` | `wishlist.store.ts`: the guest wishlist, a Zustand store with `persist` |
+| `auth/` | No store. `auth.query.ts` exports `customerQuery()` and `useCustomer()` on `GET /me`, and the sign-in, register and password mutations |
+| `checkout/` | `payments/`: `payment.types.ts` (the `PaymentProvider` interface, §6.3) and one file per method: `card.ts`, `paypal.ts`, `wallet.ts`, `cod.ts` |
+| `content/` | About, help, contact, and the not-found screen used by `__root.tsx` |
+| `design-system/` | The `/design-system` page, showing every component in `components/` in every state |
+
+### 4.2 Routes
+
+```
+routes/
+├── __root.tsx                          router context { queryClient }; toaster; error and not-found screens  ← 404.html
+├── _shop.tsx                           layout: announcement bar, header, <Outlet />, footer, bag drawer, search
+├── _shop/
+│   ├── index.tsx                       /                                ← index.html
+│   ├── shop/index.tsx                  /shop                            ← shop.html
+│   ├── shop/$department/index.tsx      /shop/$department                ← shop.html?gender=women
+│   ├── shop/$department/$category.tsx  /shop/$department/$category      ← shop.html?gender=…&category=…
+│   ├── shop/sale.tsx                   /shop/sale                       ← shop.html?sale=1
+│   ├── search.tsx                      /search?q=                       ← shop.html?q=wool
+│   ├── products/$slug.tsx              /products/$slug?color=           ← product.html
+│   ├── cart.tsx                        /cart                            ← cart.html
+│   ├── wishlist.tsx                    /wishlist                        ← wishlist.html
+│   ├── about.tsx · help.tsx            /about, /help                    ← about.html, help.html
+│   ├── legal/$page.tsx                 /legal/$page                     (new screen: REQUIREMENTS §14)
+│   ├── account.tsx                     layout: account navigation; sends signed-out visitors to /login
+│   └── account/
+│       ├── index.tsx                   /account                         ← account.html
+│       ├── orders/index.tsx            /account/orders
+│       ├── orders/$orderNumber.tsx     /account/orders/$orderNumber     (new screen: REQUIREMENTS §14)
+│       └── addresses.tsx · profile.tsx /account/addresses, /account/profile
+├── _checkout.tsx                       layout: minimal header and footer, no navigation
+├── _checkout/
+│   ├── checkout/index.tsx              /checkout                        ← checkout.html
+│   ├── checkout/payment.tsx            /checkout/payment?order=&token=  ← payment.html (processing / declined)
+│   └── order/$orderNumber/confirmed.tsx   /order/$orderNumber/confirmed?token= ← order-confirmation.html
+├── _auth.tsx                           layout: split sign-in frame
+├── _auth/
+│   ├── login.tsx                       /login?redirect=                 ← login.html
+│   ├── forgot-password.tsx             /forgot-password                 ← forgot-password.html
+│   ├── reset-password.tsx              /reset-password?token=           (new screen: REQUIREMENTS §14)
+│   └── verify-email.tsx                /verify-email?token=             (new screen; see STOREFRONT_STRUCTURE §9)
+└── design-system.tsx                   /design-system, development only ← design-system.html
+```
+
+How to read it, as in the starter:
+
+- A name starting with `_` is a layout route: it wraps its children but adds nothing to the URL.
+- A file next to a folder of the same name (`account.tsx` beside `account/`) is that folder's layout. `index.tsx` is the folder's own URL.
+- `$slug` and `$orderNumber` are path parameters. Orders are addressed by their number (`SR-48231`), as in the API.
+- A fixed segment beats a parameter, so `/shop/sale` reaches `shop/sale.tsx`, not `shop/$department/`.
+
+The URLs are the ones in [REQUIREMENTS §4](REQUIREMENTS.md#4-sitemap-and-routes). The four `/shop…` routes and `/search` all render `ListingPage` from `features/catalog`; they differ only in the fixed filters they pass to it — department, category, sale or search term.
+
+### 4.3 Conventions
+
+These come from the starter and apply everywhere.
+
+- **Route files stay thin.** They declare the path, its search params, its loader and any guard; read the URL; and pass what they read as props to a page component from a feature.
+- **Import through barrels and the `@/` alias**: `@/features/cart`, `@/components/ui`, `@/lib`. Never import from inside another feature's folder.
+- **Imports point one way.** Routes use features; features use components; everything may use `lib`, `types`, `constants` and `config`. `components/ui` never imports a feature. `components/commerce` and `components/layout` may call a feature's hooks through its barrel — the bag drawer needs `useCart()`. Nothing imports from `routes/`.
+- **Feature files are named `<feature>.<role>.ts`**, where the role is `api`, `query`, `schemas`, `store` or `types`.
+- **Interfaces carry an `I` prefix** (`IProduct`, `ICart`), as in the starter. The rest of this plan writes the bare names for readability.
+- **Only `config/env.ts` reads `import.meta.env`.** Everything else imports `config`.
+- **Styles sit next to what they style**, as `.scss` files that keep the mockup's class names. The mockup's CSS is valid SCSS, so each block copies across unchanged.
+
+### 4.4 Changes to the starter
+
+The starter came with an example app — a sign-in page and a product list with add and edit — and settings for its own mock API. Make these changes in phase 0, before the first feature.
+
+| In the starter | Change | Why |
+|---|---|---|
+| `features/products/`, `features/home/`, `routes/_authenticated.tsx`, `routes/_authenticated/`, `routes/login.tsx` | Delete; build the routes and features above | They are the starter's example pages |
+| `features/auth/auth.store.ts` and the bearer token | Delete. Signed-in state comes from `useCustomer()`, a query on `GET /me` | The API signs in with an http-only session cookie (API_ENDPOINTS §1, NFR-15). A token in `localStorage` can be read by any script on the page |
+| `lib/apiClient.ts` | Drop the `Authorization` interceptor. Add `withCredentials: true`, `withXSRFToken: true`, `xsrfCookieName: 'csrftoken'`, `xsrfHeaderName: 'X-CSRFToken'`. On a 401, invalidate the customer query instead of logging out | Cookies and the CSRF header are how both the mock server and Django authenticate |
+| — | Call `GET /auth/csrf` once at start-up, before the first write | It sets the `csrftoken` cookie that Axios copies into the header |
+| `types/apiResponse.types.ts` | Replace `IPaginatedResponse` and `IResponseError` with the API's cursor page and its `{ code, message, fields? }` error | The starter's shapes belong to a different API |
+| `.env.example`, `.env` | `VITE_API_BASE_URL=http://localhost:4000/api/v1` | Where `mock-server` listens |
+| `package.json` | Point `mock-api` at `npm --prefix ../mock-server start`; remove `express` and `cors` | The starter's own Express mock isn't in this repository; `mock-server/` replaces it |
+| `tsconfig.app.json` | Add `"strict": true` | The plan assumes strict mode; the starter leaves it off |
+| `lib/router.ts`, `routes/__root.tsx` | Add `context: { queryClient }` and `createRootRouteWithContext` (below) | Loaders reach the query cache through the router |
+| `index.scss`, `styles/_variables.scss` | Replace the demo styles (`.btn`, `.field`, `.table` …) with the mockup's tokens and base; keep only Sass-only values in `_variables.scss` | The demo classes share names with the mockup's and would override them |
+| `src/assets/react.svg`, `src/assets/vite.svg`, `public/icons.svg` | Delete | Template leftovers |
+
+### 4.5 What the code looks like
+
+```ts
+// features/catalog/catalog.schemas.ts — filters, sort and loaded pages, kept in the URL
+export const listingSearchSchema = z.object({
+  size: z.array(z.string()).optional(),
+  color: z.array(z.string()).optional(),
+  priceMin: z.number().int().optional(),             // minor units, as the API takes them
+  priceMax: z.number().int().optional(),
+  inStock: z.boolean().optional(),
+  sort: z.enum(['featured', 'newest', 'price_asc', 'price_desc', 'rating']).default('featured'),
+  page: z.number().int().min(1).default(1),          // how many "Load more" pages are showing
+});
+export type IListingSearch = z.infer<typeof listingSearchSchema>;
+```
 
 ```tsx
-// routes/_shop/shop.tsx — the listing: its whole state is the URL
-const listingSearch = z.object({
-  gender: z.enum(['women', 'men', 'unisex']).optional(),
-  category: z.string().optional(),
-  size: z.array(z.string()).optional(),
-  price: z.array(z.string()).optional(),
-  sale: z.boolean().optional(),
-  q: z.string().optional(),
-  sort: z.enum(['featured', 'new', 'price-asc', 'price-desc']).default('featured'),
-});
+// routes/_shop/shop/$department/$category.tsx — thin: path, search params and data, then the page
+import { createFileRoute } from '@tanstack/react-router';
+import { ListingPage, listingQuery, listingSearchSchema } from '@/features/catalog';
 
-export const Route = createFileRoute('/_shop/shop')({
-  validateSearch: listingSearch,                       // typed, validated, bad values dropped
+export const Route = createFileRoute('/_shop/shop/$department/$category')({
+  validateSearch: listingSearchSchema,                 // typed, validated, bad values dropped
   loaderDeps: ({ search }) => search,
-  loader: ({ context, deps }) => context.queryClient.ensureQueryData(listingQuery(deps)),
-  component: ListingPage,
+  loader: ({ context, params, deps }) =>
+    context.queryClient.ensureInfiniteQueryData(listingQuery({ ...params, ...deps })),
+  component: CategoryListingRoute,
 });
 
-// inside ListingPage
-const search = Route.useSearch();
-const navigate = Route.useNavigate();
-const { data } = useSuspenseQuery(listingQuery(search));
-const toggleSale = () => navigate({ search: (prev) => ({ ...prev, sale: !prev.sale }), replace: true });
+function CategoryListingRoute() {
+  // the route reads the URL; the page gets props
+  return <ListingPage filters={Route.useParams()} search={Route.useSearch()} />;
+}
+```
+
+```tsx
+// features/catalog/components/ListingPage.tsx — one page for every listing URL
+export const ListingPage = ({ filters, search }: { filters: IListingFilters; search: IListingSearch }) => {
+  const navigate = useNavigate();
+  const { data } = useSuspenseInfiniteQuery(listingQuery({ ...filters, ...search }));
+  const toggleInStock = () =>
+    navigate({ to: '.', search: (prev) => ({ ...prev, inStock: !prev.inStock }), replace: true });
+  // …
+};
 ```
 
 ```tsx
 // routes/_shop/account.tsx — a guarded layout
+import { createFileRoute, redirect } from '@tanstack/react-router';
+import { AccountLayout } from '@/features/account';
+import { customerQuery } from '@/features/auth';
+
 export const Route = createFileRoute('/_shop/account')({
   beforeLoad: async ({ context, location }) => {
-    const customer = await context.queryClient.ensureQueryData(customerQuery());
-    if (!customer) throw redirect({ to: '/login', search: { next: location.href } });
+    const { customer } = await context.queryClient.ensureQueryData(customerQuery());   // GET /me
+    if (!customer) throw redirect({ to: '/login', search: { redirect: location.href } });
   },
   component: AccountLayout,
 });
 ```
 
-```tsx
-// main.tsx
-const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 60_000 } } });
-const router = createRouter({
+```ts
+// lib/router.ts — the starter's file, plus the router context
+import { createRouter } from '@tanstack/react-router';
+import { routeTree } from '@/routeTree.gen';
+import { queryClient } from './queryClient';
+
+export const router = createRouter({
   routeTree,
   context: { queryClient },        // loaders reach the query cache through this
   defaultPreload: 'intent',        // hovering a link preloads its code and data
+  defaultPreloadStaleTime: 0,      // TanStack Query, not the router, decides when data is stale
   scrollRestoration: true,
 });
 ```
 
-The router is at version 1 and its API has moved in small ways between releases — the plugin's import name and a few option names among them. Treat the snippets above as the shape, and confirm exact names against the [TanStack Router docs](https://tanstack.com/router/latest) when you set the project up.
+```tsx
+// routes/__root.tsx
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  component: RootLayout,           // <Outlet />, <Toaster />, router devtools in development
+  notFoundComponent: NotFound,     // from @/features/content  ← 404.html
+  errorComponent: ErrorScreen,
+});
+```
+
+The router is at version 1 and its API has moved in small ways between releases — the plugin's import name and a few option names among them. Treat the snippets above as the shape, and confirm exact names against the [TanStack Router docs](https://tanstack.com/router/latest) as you build.
 
 One thing a single-page app needs that a multi-page site gets for free: the host must serve `index.html` for every path (a "rewrite all to index" rule), or a refresh on `/products/…` returns a 404.
-
-Each component is a folder: `Button/Button.tsx`, `Button.css`, `Button.test.tsx`, `index.ts`.
 
 ## 5. Component inventory
 
@@ -270,7 +408,7 @@ Every reusable piece in the mockup, the CSS it comes from, and the props it need
 | `Alert` | `.alert` | `tone`, `title`, children, `role?` | |
 | `EmptyState` | `.empty` | `icon`, `title`, children, `action` | |
 | `Tooltip` | `[data-tip]` | `text`, children | CSS-only is enough for icon labels |
-| `Toaster`, `toast()` | `.toast-region`, `.toast` | `message`, `action?`, `duration?` | One live region mounted in `main.tsx` |
+| `Toaster`, `toast()` | `.toast-region`, `.toast` | `message`, `action?`, `duration?` | One live region, mounted once in `routes/__root.tsx` |
 | `Drawer` | `.drawer` | `open`, `onClose`, `side: right·left`, `title`, `footer?` | Radix Dialog |
 | `Modal` | `.modal` | `open`, `onClose`, `title`, `width?`, `footer?` | Radix Dialog; bottom sheet under 720px |
 
@@ -338,66 +476,69 @@ The six-digit code entry on `payment.html` (`.otp`) is **not** on this list: in 
 | The signed-in customer | An http-only session cookie; read through `useCustomer()` | NFR-15 |
 | Grid density; inches or centimetres | `localStorage` | Small preferences |
 
-### 6.2 The commerce seam
+### 6.2 The API seam
 
-Components never call Axios or `fetch`. They call hooks built on TanStack Query, and those hooks call this interface, and only this:
+Components never call Axios or `fetch`. They call hooks built on TanStack Query; the hooks call their feature's `*.api.ts` functions; and only those touch `apiClient`. The contract they code against is [`API_ENDPOINTS.md`](API_ENDPOINTS.md). `mock-server/` implements it now and the Django backend will later, so switching is a change of `VITE_API_BASE_URL`, not of code.
 
 ```ts
-// lib/commerce/index.ts
-export interface Commerce {
-  listProducts(q: ListingQuery): Promise<ListingResponse>;
-  getProduct(slug: string): Promise<Product | null>;
-  getReviews(slug: string, q: ReviewQuery): Promise<Page<Review>>;
-  suggest(term: string): Promise<ProductSummary[]>;
+// features/cart/cart.api.ts — one function per endpoint in API_ENDPOINTS §2.4
+import { apiClient } from '@/lib';
+import { cartSchema } from './cart.schemas';
 
-  getCart(): Promise<Cart>;
-  addLine(variantId: string, quantity: number): Promise<Cart>;
-  updateLine(lineId: string, quantity: number): Promise<Cart>;
-  removeLine(lineId: string): Promise<Cart>;
-  applyPromo(code: string): Promise<Cart>;      // throws CommerceError('promo_invalid')
-  removePromo(): Promise<Cart>;
+// Every bag endpoint returns the whole updated Cart, totals included.
+const toCart = (res: { data: unknown }) => cartSchema.parse(res.data);
 
-  setContact(email: string, marketing: boolean): Promise<Cart>;
-  setAddress(shipping: Address, billing?: Address): Promise<Cart>;
-  getShippingMethods(): Promise<ShippingMethod[]>;
-  setShippingMethod(id: string): Promise<Cart>;
-  completeCheckout(input: { paymentMethod: string; idempotencyKey: string }): Promise<CheckoutResult>;
-  getOrderStatus(id: string, token?: string): Promise<Order>;
+export const getCart = async () => toCart(await apiClient.get('/cart'));
+export const addLine = async (variantId: string, quantity: number) =>
+  toCart(await apiClient.post('/cart/lines', { variantId, quantity }));
+export const updateLine = async (lineId: string, quantity: number) =>
+  toCart(await apiClient.patch(`/cart/lines/${lineId}`, { quantity }));
+export const removeLine = async (lineId: string) => toCart(await apiClient.delete(`/cart/lines/${lineId}`));
+export const applyPromo = async (code: string) => toCart(await apiClient.post('/cart/promo', { code }));   // 422 promo_invalid
+export const removePromo = async () => toCart(await apiClient.delete('/cart/promo'));
+```
 
-  // auth, account, wishlist, content … same pattern
-}
+```ts
+// features/cart/cart.query.ts
+export const cartKeys = { all: ['cart'] as const };
 
-export const commerce: Commerce = createAdapter(import.meta.env.VITE_COMMERCE_ADAPTER);  // 'mock' | '<backend>'
+// Shared by route loaders (ensureQueryData) and components (useQuery): one key, one fetcher.
+export const cartQuery = () => queryOptions({ queryKey: cartKeys.all, queryFn: getCart, staleTime: 0 });
+
+export const useCart = () => {
+  const queryClient = useQueryClient();
+  const cart = useQuery(cartQuery());
+  const add = useMutation({
+    mutationFn: ({ variantId, quantity }: { variantId: string; quantity: number }) => addLine(variantId, quantity),
+    onSuccess: (next) => queryClient.setQueryData(cartKeys.all, next),   // the server's totals win
+  });
+  // update, remove, applyPromo, removePromo: the same pattern, optimistic where it helps
+  return { cart, add /* … */ };
+};
 ```
 
 The layers, from the screen down:
 
 | Layer | File | Job |
 |---|---|---|
-| Component | `features/cart/CartDrawer.tsx` | Renders; calls a hook |
-| Hook | `features/cart/useCart.ts` | `useQuery` / `useMutation`, optimistic updates, invalidation |
-| Query options | `lib/queries.ts` | One `queryOptions()` factory per resource, so loaders and hooks share the same key and fetcher |
-| Interface | `lib/commerce/index.ts` | The `Commerce` contract above |
-| Adapter | `lib/commerce/adapters/<backend>.ts` | Maps the backend's JSON to our types; validates responses with Zod |
-| HTTP | `lib/http.ts` | The single Axios instance |
+| Component | `features/cart/components/CartLine.tsx` | Renders; calls a hook |
+| Hook and query options | `features/cart/cart.query.ts` | Query keys and `queryOptions()` factories, shared by route loaders and hooks; `useQuery` / `useMutation`, optimistic updates, invalidation |
+| API | `features/cart/cart.api.ts` | One function per endpoint; parses each response with the Zod schemas in `cart.schemas.ts` |
+| HTTP | `lib/apiClient.ts` | The single Axios instance |
+| Contract | [`API_ENDPOINTS.md`](API_ENDPOINTS.md) | Implemented by `mock-server/` now, by Django later |
 
 ```ts
-// lib/http.ts
-export const http = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+// lib/apiClient.ts — the starter's file, switched from a bearer token to cookies (§4.4)
+export const apiClient = axios.create({
+  baseURL: config.api.baseUrl,       // http://localhost:4000/api/v1 in development
+  timeout: config.api.timeout,
   withCredentials: true,             // session and bag cookies are http-only; the browser sends them
-  timeout: 15_000,
+  withXSRFToken: true,               // send the CSRF header to the API's origin too
+  xsrfCookieName: 'csrftoken',
+  xsrfHeaderName: 'X-CSRFToken',
 });
-http.interceptors.response.use(
-  (res) => res,
-  (err) => Promise.reject(toCommerceError(err)),   // one error shape for the whole app
-);
-
-// lib/queries.ts
-export const productQuery = (slug: string) =>
-  queryOptions({ queryKey: ['product', slug], queryFn: () => commerce.getProduct(slug) });
-export const cartQuery = () =>
-  queryOptions({ queryKey: ['cart'], queryFn: () => commerce.getCart(), staleTime: 0 });
+// The starter's response interceptor stays: every error gets a readable `message`
+// (the API's own, else HTTP_ERROR_MESSAGES). Forms also read `code` and `fields` from the body.
 ```
 
 Rules that keep the three state libraries from overlapping:
@@ -406,16 +547,16 @@ Rules that keep the three state libraries from overlapping:
 - **TanStack Router owns everything in the URL.** Filters, sort, search term, selected colour. Never mirror it in a store.
 - **Zustand owns the little that is left:** which overlay is open, the toast queue, the guest wishlist. Select single values (`useUI((s) => s.cartOpen)`) so components re-render only when theirs changes.
 - **React Hook Form owns form values while they are being edited.** They leave the form only on a valid submit.
-- **Zod schemas are written once** in `features/*/schemas.ts` and reused for the form resolver, the route's search params and the adapter's response parsing.
+- **Zod schemas are written once** in `features/<area>/<area>.schemas.ts` and reused for the form resolver, the route's search params and the API function's response parsing.
 
-The **mock adapter** is built first. Convert the mockup's `data.js` into seed data shaped like the types in [REQUIREMENTS §8](REQUIREMENTS.md#8-data-model) — expand each product's `colors × sizes` into variants, with `stock: 0` for the sizes listed in `soldOut`. Copy the totals arithmetic from `S.cart.totals` in `app.js` and the promo code `WELCOME10`. Keep the mockup's test behaviours: a card ending `0002` is declined; the password `wrong` fails.
+The **mock backend already exists.** `mock-server/` holds the mockup's 25 products, with a variant for every colour and size — some on sale, some low on stock, some sold out — and keeps the mockup's test behaviours: `WELCOME10` and other promo codes apply, and a card ending `0002` is declined. `/__mock/accounts` lists the test accounts, codes and cards; adding `?__delay=3000` or `?__status=500` to any request shows loading and error states. See [`mock-server/README.md`](../mock-server/README.md).
 
-The mock adapter is not throwaway. It stays as the backend for component tests, end-to-end tests and preview deployments.
+It is not throwaway. It stays as the backend for end-to-end tests, and for local development after Django exists.
 
 ### 6.3 The payment seam
 
 ```ts
-// lib/payments/types.ts
+// features/checkout/payments/payment.types.ts
 export interface PaymentProvider {
   id: string;                                          // 'card' | 'paypal' | 'wallet' | 'cod'
   label: string;
@@ -455,7 +596,9 @@ Effort is in working days for one developer who knows React, and is a planning e
 
 - [ ] Settle decisions 1–3 in [REQUIREMENTS §13](REQUIREMENTS.md#13-decisions-needed): market, backend, gateway. (The framework is settled: React with Vite.)
 - [ ] Open sandbox accounts with the chosen backend and gateway. **Spend half a day making one test payment with the gateway's own sample code** — this exposes most integration surprises before they can affect the design.
-- [ ] Create the project with Vite's React + TypeScript template; add TanStack Router (with its Vite plugin), TanStack Query, Axios, Zustand, React Hook Form, Zod, TypeScript strict mode, ESLint, Prettier, Vitest, Playwright.
+- [x] Create the project: `store-front/`, from the team's React starter — Vite, TanStack Router (with its Vite plugin), TanStack Query, Axios, Zustand, React Hook Form, Zod, ESLint.
+- [ ] Add what the starter lacks: Radix Primitives, Prettier, Vitest, Testing Library, Playwright, `@axe-core/playwright`.
+- [ ] Make the [changes to the starter](#44-changes-to-the-starter), including TypeScript strict mode.
 - [ ] CI on every pull request: type-check, lint, unit tests, build. Preview deployment per branch.
 - [ ] Copy the mockup into the repository as `/mockup` — it's the visual reference for tests.
 
@@ -463,7 +606,7 @@ Effort is in working days for one developer who knows React, and is a planning e
 
 ### Phase 1 — Foundations
 
-- [ ] Import `tokens.css` and `base.css` in `main.tsx`, unchanged.
+- [ ] Copy `tokens.css` and `base.css` into `src/styles/`, unchanged, and load them from `index.scss` in place of the starter's demo styles.
 - [ ] Self-host Fraunces and Source Sans 3 as variable fonts; map them to `--font-display` and `--font-sans`; preload.
 - [ ] `Icon` (port `icons.js`), `Logo`, `Container`, `Section`, `SectionHead`, `Heading`, `Eyebrow`, `Media`.
 - [ ] Start the `/design-system` route with colour, type and spacing sections. It can read the same tokens the mockup's page does.
@@ -481,14 +624,14 @@ Effort is in working days for one developer who knows React, and is a planning e
 
 ### Phase 3 — Data seam and site frame
 
-- [ ] Write the types from REQUIREMENTS §8 and the `Commerce` interface.
-- [ ] Build the mock adapter and MSW handlers from `data.js`.
+- [ ] Write the types from REQUIREMENTS §8 in `src/types/`.
+- [ ] Run `mock-server/` and point `apiClient` at it with cookies and CSRF ([§4.4](#44-changes-to-the-starter)); write `catalog.api.ts`, `catalog.schemas.ts` and `catalog.query.ts`.
 - [ ] `formatMoney`, `formatDateRange`.
 - [ ] `Price`, `Badge` logic (CARD-02), `Rating`, `ProductCard`, `ProductGrid`, `ProductRail`, `WishlistButton` (guest store only for now).
 - [ ] `AnnouncementBar`, `Header`, `MobileNav`, `SearchPanel`, `Footer`, `NewsletterForm`; `ShopLayout`.
 - [ ] UI store: open overlay, toasts.
 
-**Done when:** a temporary page shows the full header and footer around a grid of products from the mock adapter; the mobile menu and search work by keyboard; resizing through 1024px swaps navigation for the burger.
+**Done when:** a temporary page shows the full header and footer around a grid of products from `mock-server`; the mobile menu and search work by keyboard; resizing through 1024px swaps navigation for the burger.
 
 ### Phase 4 — Browsing
 
@@ -528,7 +671,7 @@ Effort is in working days for one developer who knows React, and is a planning e
 ### Phase 7 — Accounts
 
 - [ ] Sign-in, registration, forgot password, reset password (new screen — REQUIREMENTS §14).
-- [ ] Session handling; `?next=` return path; route protection for `/account`.
+- [ ] Session handling; `?redirect=` return path; route protection for `/account`.
 - [ ] Merge guest bag and wishlist on sign-in.
 - [ ] Account layout and the four sections; order detail page.
 - [ ] Checkout pre-fills from the default address (CHK-18).
@@ -548,7 +691,7 @@ Effort is in working days for one developer who knows React, and is a planning e
 
 ### Phase 9 — Real backend and gateway
 
-- [ ] Write the real `Commerce` adapter, one method group at a time: catalogue → bag → checkout → account. Run the existing end-to-end tests against it after each group.
+- [ ] Point `VITE_API_BASE_URL` at the Django staging API and run the end-to-end suite. Fix any differences in the features' `*.api.ts` and `*.schemas.ts` files, one area at a time: catalogue → bag → checkout → account.
 - [ ] Write the real `PaymentProvider`(s): hosted card fields styled with the design tokens, redirect methods. The **webhook endpoint lives on the backend**, not in this app — a browser-only app cannot receive one or hold a secret key. Confirm the backend verifies the signature and exposes order status for the return page to poll.
 - [ ] Transactional emails.
 - [ ] Load real products and photography.
@@ -571,13 +714,13 @@ Effort is in working days for one developer who knows React, and is a planning e
 
 | Layer | Tool | What it covers |
 |---|---|---|
-| Unit | Vitest | `formatMoney`, date ranges, badge priority, Zod schemas, the mock adapter's totals |
+| Unit | Vitest | `formatMoney`, date ranges, badge priority, Zod schemas |
 | Component | Vitest + Testing Library | Each primitive: variants render, keyboard works, accessible name present |
-| End-to-end | Playwright against the mock adapter | The four flows in REQUIREMENTS §5; filters round-tripping through the URL; bag merge on sign-in |
+| End-to-end | Playwright against `mock-server/` | The four flows in REQUIREMENTS §5; filters round-tripping through the URL; bag merge on sign-in |
 | Visual | Playwright screenshots | Each route at 390, 900 and 1440 pixels, compared with the same capture of the mockup page |
 | Accessibility | `@axe-core/playwright` | Every route, plus each overlay while open |
 | Performance | Lighthouse CI | Budgets from NFR-01 on home, listing, product, checkout |
-| Contract | The end-to-end suite run against the real adapter on staging | That the real backend behaves as the mock promised |
+| Contract | The end-to-end suite run against the Django staging API | That the real backend behaves as the mock promised |
 
 Three tests are worth writing before any others, because they protect revenue: **guest purchase succeeds**, **declined payment recovers**, **double submit creates one order**.
 
@@ -602,12 +745,12 @@ A page is done when:
 
 | Risk | Likelihood | What reduces it |
 |---|---|---|
-| The backend decision drags on and blocks the interface | High | The mock adapter (phase 3). Interface work never waits. |
+| The backend decision drags on and blocks the interface | High | `mock-server/`, which already implements the API contract. Interface work never waits. |
 | The gateway behaves differently from the mockup's payment screens | High | The half-day spike in phase 0; the `PaymentProvider` seam; REQUIREMENTS §7.1 already separates what you build from what the gateway renders |
 | Shared links show no preview, or pages are indexed late, because the app renders in the browser | High unless handled | Pre-rendering in phase 8; test with each network's link-preview debugger before launch |
 | A secret key ends up in the browser bundle | Medium | Only `VITE_`-prefixed variables reach the client — never give a secret that prefix. Payment secrets, webhook verification and price calculation stay on the backend |
 | The React build drifts visually from the mockup | Medium | CSS ported unchanged; screenshot comparison in CI |
-| The real backend's data doesn't fit the types (variants, facets, totals) | Medium | Write the adapter's catalogue methods early in phase 9 and adjust types once, in one place |
+| The real backend's data doesn't fit the types (variants, facets, totals) | Medium | Run the catalogue against staging early in phase 9 and adjust `src/types/` and the schemas once, in one place |
 | Scope grows — reviews, journal, returns | Medium | Priorities in REQUIREMENTS; anything S or C needs a conscious decision to pull forward |
 | Slow pages from large photographs | Medium | `Media` enforces sizes and lazy loading from day one; image CDN in phase 9 |
 | Hosted card fields don't match the design | Low | Most gateways accept font, colour, border and radius settings; pass the token values |
@@ -625,7 +768,7 @@ A page is done when:
 - [ ] Domain, HTTPS and redirects (www, trailing slashes) in place
 - [ ] Sitemap submitted; private routes `noindex`
 - [ ] 404 and 500 pages in place; error tracking receiving events
-- [ ] Mock adapter and `/design-system` excluded from the production build
+- [ ] `/design-system` excluded from the production build; `VITE_API_BASE_URL` points at the live API, not `mock-server`
 - [ ] Support inbox monitored; FAQ answers reviewed by whoever answers the emails
 - [ ] Rollback plan: the previous deployment can be restored in one step
 
